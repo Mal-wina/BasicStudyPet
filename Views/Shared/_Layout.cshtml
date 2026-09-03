@@ -9,12 +9,11 @@
     <link rel="stylesheet" href="~/LearningPlatform.styles.css" asp-append-version="true" />
 </head>
 <body>
-   <div class="main-layout">
+    <aside class="sidebar-top">
 
-    <aside class="left-sidebar">
-
-        <div class="logo">
-            <h1>StudyPet</h1>
+        <div class="sidebar-top">
+            <div class="logo">
+                <h1>StudyPet</h1>
         </div>
 
         <div class="profile-card">
@@ -27,6 +26,12 @@
                 asp-action="Index">
                 Dashboard
             </a>
+
+            <a asp-controller="Home"
+                asp-action="Index">
+                Profile
+            </a>
+
 
             <a asp-controller="Home"
                 asp-action="Index">
@@ -44,6 +49,13 @@
             </a>
 
         </nav>
+    </div>
+
+    <div class="streak-card">
+        <h3>Study Streak</h3>
+        <p class="streak-number"> @Model.CurrentStreak </p>
+        <p>Days!</p>
+    </div>
     </aside>
 
     <div class="container">
