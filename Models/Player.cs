@@ -6,8 +6,11 @@ namespace BasicStudyPet.Models
         public int Coins { get; set; }
         public int CurrentStreak { get; set; }
         public DateTime? LastQuestCompletedDate { get; set; }
-        public List<QuestCompletion> QuestCompletions { get; set; } = new();
+        public List<QuestAttempt> QuestAttempts { get; set; } = new();
         public List<PlayerModuleProgress> ModuleProgress { get; set; } = new();
+    }
 }
+
+
 
 
