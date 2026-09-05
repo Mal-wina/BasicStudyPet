@@ -8,6 +8,7 @@ namespace BasicStudyPet.Models
         public DateTime? LastQuestCompletedDate { get; set; }
         public List<QuestAttempt> QuestAttempts { get; set; } = new();
         public List<PlayerModuleProgress> ModuleProgress { get; set; } = new();
+        public string? ProfileImagePath { get; set;}
     }
 }
 
