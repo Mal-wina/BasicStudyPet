@@ -100,6 +100,10 @@
   border-left-color: #D39A39;
 }
 
+.mobile-menu{
+  display:none;
+}
+
 /* streak card */
 
 .streak-card {
@@ -156,4 +160,88 @@
   background-color:  #080B14;
   color: #E9DFC9;
   padding: 24px;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 190px;
+    padding: 14px 10px;
+  }
+
+  .logo h1{
+    font-size: 16px;
+  }
+
+  .profile-picture{
+    width: 50px;
+    height: 50px;
+  }
+
+  .profile-info h2{
+    font-size 16px;
+  }
+
+  .side-nav{
+    font-size: 17px;
+    gap: 5px;
+  }
+
+  .side-nav ::deep a{
+    padding: 10px 6x;
+  }
+
+  .streak-card h3{
+    font-size: 15px;
+  }
+
+  .streak-number {
+    font-size: 21px;
+  }
+
+  .streak-days {
+    font-size: 12px;
+  }
+
+  .footer-image{
+    width: 150px;
+  }
+}
+
+@media (max-width: 700px) {
+  .mobile-menu {
+    display:block;
+    position:fixed;
+    top: 12px;
+    left:12px;
+    z-index: 1001;
+    transition: left 0.3s;
+    background-color: #1D1B38;
+    color: #F1D79C;
+    border: 1px solid #6A4779;
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-size: 22px;
+  }
+
+  .mobile-menu.open {
+    left: 180px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -230px;
+    width: 230px;
+    height: 100vh;
+    transition: left 0.3s;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .page-content {
+    padding-top:75px;
+  }
 }
