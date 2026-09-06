@@ -1,0 +1,52 @@
+.module-journey{
+    width:100%;
+    min-height: 230px;
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 6px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.module-header {
+    margin-bottom: 20px;
+}
+
+.module-header ::deep h2 {
+font-family: "Cinzel", serif;
+font-size: 20px;
+color: #D9C8A4;
+margin: 6px 0 0 0;
+}
+
+.modules {
+    display:flex;
+    gap:10px;
+    padding-right: 300px;
+}
+
+.module-card{
+    text-align: center;
+    width:72px;
+    min-height: 105px;
+}
+
+.module-number {
+    font-family: "Cinzel", serif;
+    font-size: 20px;
+}
+
+.module-picture{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width:280px;
+}
+
+.module-picture img{
+    width:100%;
+    height: auto;
+    display:block;
+}
+
