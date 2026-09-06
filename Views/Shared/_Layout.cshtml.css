@@ -178,7 +178,7 @@
   }
 
   .profile-info h2{
-    font-size 16px;
+    font-size: 16px;
   }
 
   .side-nav{
@@ -191,7 +191,7 @@
   }
 
   .streak-card h3{
-    font-size: 15px;
+    font-size: 20px;
   }
 
   .streak-number {
@@ -199,7 +199,7 @@
   }
 
   .streak-days {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .footer-image{
