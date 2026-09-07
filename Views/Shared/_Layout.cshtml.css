@@ -243,5 +243,7 @@
 
   .page-content {
     padding-top:75px;
+    height:100vh;
+    overflow: hidden;
   }
 }
