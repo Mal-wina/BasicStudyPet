@@ -166,12 +166,12 @@ margin: 6px 0 0 0;
 
 .quest-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     background-color: #1D1B38;
     border: 1px solid #4A355E;
     border-radius: 6px;
-    padding: 12px;
+    padding: 10px 12px;
+    gap: 14px;
 }
 
 .quest-item p {
@@ -183,3 +183,96 @@ margin: 6px 0 0 0;
     color: #E0A93B;
 }
 
+.quest-reward {
+    color: #E0A93B;
+    font-family: "Cinzel", serif;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.quest-picture{
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.quest-info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.quest-title {
+    margin: 0;
+    color: #F3E8D0;
+    font-family: "Cinzel", serif;
+    font-size: 14px;
+}
+
+.quest-progress {
+    margin: 4px 0 0 0;
+    color: #B8A8C9;
+    font-family: "Cinzel", serif;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+
+    .module-journey {
+        width: 100%;
+        min-height: auto;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    .modules {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-right: 0;
+        justify-content: center;
+    }
+
+    .module-card {
+        width: 70px;
+        min-height: 105px;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .module-picture{
+        display: none;
+    }
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        gap: 16px;
+    }
+
+    .pet-main-page{
+        grid-row: auto;
+    }
+
+
+    .pet-main-page,
+    .daily-quests-dashboard,
+    .leaderboard-dashboard,
+    .achievements-dashboard,
+    .progress-dashboard {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        min-width: 0;
+        overflow: visible;
+    }
+
+    .pet-image {
+        width: 170px;
+    }
+}

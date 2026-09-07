@@ -242,8 +242,8 @@
   }
 
   .page-content {
-    padding-top:75px;
-    height:100vh;
-    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 }
