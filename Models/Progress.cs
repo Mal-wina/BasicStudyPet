@@ -2,10 +2,10 @@ namespace BasicStudyPet.Models
 {
     public class Progress
     {
-        public int module_id { get; set; }
-        public int user_id { get; set; }
-        public int progress { get; set; }
-        public DateTime? completed_at { get; set; }
+        public int ModuleId { get; set; }
+        public int UserId { get; set; }
+        public int Progress { get; set; }
+        public DateTime? CompletedAt { get; set; }
 
     }
 }
