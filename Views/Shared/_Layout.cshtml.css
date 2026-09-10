@@ -104,42 +104,6 @@
   display:none;
 }
 
-/* streak card */
-
-.streak-card {
-  margin-top: 70px;
-  border-radius: 5px;
-  padding: 16px 10px;
-  text-align: center;
-}
-
-.streak-card h3{
-  margin: 0 0 12px 0;
-  color: #F1D79C;
-  font-family: "Cinzel", serif;
-  font-size: 20px;
-}
-
-.streak-content{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.streak-number {
-  margin: 0;
-  color: #D7A9FF;
-  font-family: "Press Start 2P", cursive;
-  font-size: 25px;
-}
-
-.streak-days{
-  margin:0;
-  color:#D9C8A4;
-  font-family: "Cinzel", serif;
-  font-size: 16px;
-}
 
 .sidebar-footer {
   margin-top: auto;
@@ -156,10 +120,15 @@
 /* main page content */
 .page-content{
   flex: 1;
-  min-height: 100vh;
   background-color:  #080B14;
   color: #E9DFC9;
   padding: 24px;
+  height: 100vh;
+  max-width: 100%;
+  min-width: 0;
+  padding: 24px;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 @media (max-width: 900px) {
@@ -188,18 +157,6 @@
 
   .side-nav ::deep a{
     padding: 10px 6x;
-  }
-
-  .streak-card h3{
-    font-size: 20px;
-  }
-
-  .streak-number {
-    font-size: 21px;
-  }
-
-  .streak-days {
-    font-size: 14px;
   }
 
   .footer-image{
