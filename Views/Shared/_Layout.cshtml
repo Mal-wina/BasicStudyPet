@@ -13,7 +13,12 @@
 </head>
 <body>
     <div class="app-layout">
-        <aside class="sidebar">
+
+        <button class="mobile-menu" id="menuButton">
+            <i class="bi bi-list"></i>
+        </button>
+    
+        <aside class="sidebar" id="sidebar">
 
             <div class="sidebar-top">
                 <div class="logo">
@@ -58,27 +63,13 @@
 
                 <a class="sidebar-link" asp-controller="Home"
                     asp-action="Index">
-                    <i class="bi bi-award-fill"></i>
-                    <span>Achievements</span>
-                </a>
-
-                <a class="sidebar-link" asp-controller="Home"
-                    asp-action="Index">
                     <i class="bi bi-question-circle-fill"></i>
                     <span>Help & Support</span> 
                 </a>
 
             </nav>
         </div>
-
-        <div class="streak-card">
-            <h3>Study Streak</h3>
-            <div class="streak-content">
-                <p class="streak-number">0</p>
-             @*<p class="streak-number"> @Model.CurrentStreak </p> *@
-                <p class="streak-days">Days!</p>
-            </div>
-        </div>
+        
         <footer class="sidebar-footer">
         <img src="/images/footer-books.png"
             alt="Picture of books and lanterns"

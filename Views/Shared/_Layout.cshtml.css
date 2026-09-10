@@ -79,7 +79,7 @@
 .side-nav i {
   color: #E0A93B;
   margin-right: 10px;
-  width: 20px;
+  width: 24px;
   text-align: center;
 }
 
@@ -100,42 +100,10 @@
   border-left-color: #D39A39;
 }
 
-/* streak card */
-
-.streak-card {
-  margin-top: 70px;
-  border-radius: 5px;
-  padding: 16px 10px;
-  text-align: center;
+.mobile-menu{
+  display:none;
 }
 
-.streak-card h3{
-  margin: 0 0 12px 0;
-  color: #F1D79C;
-  font-family: "Cinzel", serif;
-  font-size: 20px;
-}
-
-.streak-content{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.streak-number {
-  margin: 0;
-  color: #D7A9FF;
-  font-family: "Press Start 2P", cursive;
-  font-size: 25px;
-}
-
-.streak-days{
-  margin:0;
-  color:#D9C8A4;
-  font-family: "Cinzel", serif;
-  font-size: 16px;
-}
 
 .sidebar-footer {
   margin-top: auto;
@@ -152,8 +120,87 @@
 /* main page content */
 .page-content{
   flex: 1;
-  min-height: 100vh;
   background-color:  #080B14;
   color: #E9DFC9;
   padding: 24px;
+  height: 100vh;
+  max-width: 100%;
+  min-width: 0;
+  padding: 24px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 190px;
+    padding: 14px 10px;
+  }
+
+  .logo h1{
+    font-size: 16px;
+  }
+
+  .profile-picture{
+    width: 50px;
+    height: 50px;
+  }
+
+  .profile-info h2{
+    font-size: 16px;
+  }
+
+  .side-nav{
+    font-size: 17px;
+    gap: 5px;
+  }
+
+  .side-nav ::deep a{
+    padding: 10px 6x;
+  }
+
+  .footer-image{
+    width: 150px;
+  }
+}
+
+@media (max-width: 700px) {
+  .mobile-menu {
+    display:block;
+    position:fixed;
+    top: 12px;
+    left:12px;
+    z-index: 1001;
+    transition: left 0.3s;
+    background-color: #1D1B38;
+    color: #F1D79C;
+    border: 1px solid #6A4779;
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-size: 22px;
+  }
+
+  .mobile-menu.open {
+    left: 180px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -230px;
+    width: 230px;
+    height: 100vh;
+    transition: left 0.3s;
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .page-content {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
 }
