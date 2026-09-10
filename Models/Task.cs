@@ -1,6 +1,6 @@
 namespace BasicStudyPet.Models
 {
-    public class Quest
+    public class Task
     {
         public int Id { get; set; }
 
