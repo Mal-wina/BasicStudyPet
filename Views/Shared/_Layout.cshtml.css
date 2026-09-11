@@ -1,6 +1,8 @@
 ﻿.app-layout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
 }
 
 /* sidebar */
@@ -119,15 +121,17 @@
 
 /* main page content */
 .page-content{
+  display: flex;
+  flex-direction: column;
   flex: 1;
   background-color:  #080B14;
   color: #E9DFC9;
-  padding: 24px;
+  padding: 14px 24px;
   height: 100vh;
   max-width: 100%;
   min-width: 0;
   padding: 24px;
-  overflow-x: hidden;
+  overflow: hidden;
   box-sizing: border-box;
 }
 
