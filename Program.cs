@@ -1,7 +1,16 @@
+using BasicStudyPet.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<StudyPetDbContext>(options =>
+{
+    options.UseSqlite(
+        builder.Configuration["ConnectionStrings:StudyPetDbContextConnection"]);
+});
 
 var app = builder.Build();
 
