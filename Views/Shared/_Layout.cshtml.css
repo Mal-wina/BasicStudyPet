@@ -121,16 +121,14 @@
 
 /* main page content */
 .page-content{
+  flex: 1;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  min-width: 0;
   background-color:  #080B14;
   color: #E9DFC9;
   padding: 14px 24px;
   height: 100vh;
-  max-width: 100%;
-  min-width: 0;
-  padding: 24px;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -169,6 +167,13 @@
 }
 
 @media (max-width: 700px) {
+
+  .app-layout {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  
   .mobile-menu {
     display:block;
     position:fixed;
@@ -203,8 +208,8 @@
   }
 
   .page-content {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
   }
 }
