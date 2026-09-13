@@ -150,15 +150,37 @@ margin: 6px 0 0 0;
 }
 
 .leaderboard-dashboard {
-    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+}
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    flex:1;
+    gap: 10px;
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
+    padding:  6px 0;
+    margin-bottom: 10px;
+    font-family: "Cinzel", serif;
 }
 
-.leaderboard-row {
-    display: flex;
-    justify-content: space-between;
-    padding:  6px 0;
+.rank {
+    color: #E0A93B;
+    font-size: 24px;
+    padding-left: 10px;
+}
+
+.pet-name {
     color: #F3E8D0;
-    font-family: "Cinzel", serif;
+    font-size: 17px;
+}
+
+.pet-weight-rank {
+    color: #F1D79C;
+    font-size: 17px;
+    padding-right: 10px;
 }
 
 .progress-dashboard {
@@ -196,6 +218,21 @@ margin: 6px 0 0 0;
 .progess-bar {
     height: 100%;
     background-color: #E0A93B;
+}
+
+::deep .view-more-btn {
+    margin-top: 10px;
+    display: inline-block;
+    background-color: #E0A93B;
+    color: #15172E;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    align-self: flex-end;
+    font-family: "Cinzel", serif;
 }
 
 
