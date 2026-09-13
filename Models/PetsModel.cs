@@ -1,4 +1,4 @@
-namespace LearningPlatform.Models
+namespace BasicStudyPet.Models
 {
     public class Pet
     {

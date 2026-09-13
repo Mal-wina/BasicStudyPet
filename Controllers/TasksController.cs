@@ -1,8 +1,7 @@
 using BasicStudyPet.Models;
-using LearningPlatform.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace LearningPlatform.Controllers;
+namespace BasicStudyPet.Controllers;
 
 public class TasksController : Controller
 {
