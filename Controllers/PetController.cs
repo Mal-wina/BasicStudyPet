@@ -1,7 +1,7 @@
-using LearningPlatform.Models;
+using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace LearningPlatform.Controllers;
+namespace BasicStudyPet.Controllers;
 
 public class PetController : Controller
 {

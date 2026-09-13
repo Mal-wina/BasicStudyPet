@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using LearningPlatform.Models;
+using BasicStudyPet.Models;
 
-namespace LearningPlatform.Controllers;
+namespace BasicStudyPet.Controllers;
 
 public class HomeController : Controller
 {

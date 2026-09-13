@@ -1,6 +1,6 @@
 using BasicStudyPet.Models;
 
-namespace LearningPlatform.Models
+namespace BasicStudyPet.Models
 {
     public class Tasks
     {
