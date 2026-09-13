@@ -102,23 +102,30 @@
         <h2>Leaderboard</h2>
 
         <div class="leaderboard-row">
-            <span>1. Luna</span>
-            <span>12kg</span>
+            <span class="rank">1. </span>
+            <span class="pet-name">Luna</span>
+            <span class="pet-weight-rank">12kg</span>
         </div>
 
         <div class="leaderboard-row">
-            <span>2. Andarna</span>
-            <span>10kg</span>
+            <span class="rank">2. </span>
+            <span class="pet-name">Tairn</span>
+            <span class="pet-weight-rank">10kg</span>
         </div>
 
         <div class="leaderboard-row">
-            <span>3. Tairn</span>
-            <span>12kg</span>
+            <span class="rank">3. </span>
+            <span class="pet-name">Andarna</span>
+            <span class="pet-weight-rank">9kg</span>
         </div>
+
+        <a asp-controller="Leaderboard" asp-action="Index" class="view-more-btn">View more...</a>
     </section>
 
     <section class="progress-dashboard">
         <h2>Progress in Your Journey</h2>
+
+        <img src="/images/progress-books.png" class="progress-picture" alt="A picture of books"/>
 
         <p> 5/12 Modules Completed</p>
 
