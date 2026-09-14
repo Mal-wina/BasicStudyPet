@@ -149,10 +149,6 @@ margin: 6px 0 0 0;
     background-color: #F4CE72;
 }
 
-.leaderboard-dashboard {
-    display: flex;
-    flex-direction: column;
-}
 .leaderboard-row {
     display: grid;
     grid-template-columns: 40px 1fr auto;
