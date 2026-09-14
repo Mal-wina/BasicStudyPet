@@ -1,11 +1,11 @@
-using BasicStudypet.Enums;
+using BasicStudyPet.Enums;
 
 namespace BasicStudypet.Models
 {
     class Difficulty
     {
       
-        public DifficultyLevel difficulty { get; set;}
+        public int Difficulty { get; set; }
         
         public int CoinsGranted { get; set; }
 
