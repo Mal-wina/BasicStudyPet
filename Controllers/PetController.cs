@@ -1,10 +1,20 @@
+using BasicStudyPet.Data;
 using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BasicStudyPet.Controllers;
 
+
+
 public class PetController : Controller
 {
+    private readonly StudyPetDbContext _context;
+
+    public PetController(StudyPetDbContext context)
+    {
+        _context = context;
+    }
+
     public IActionResult Details()
     {
         var pet = GetUsersPetMock();
@@ -23,5 +33,26 @@ public class PetController : Controller
 
         return pet1;
     }
+
+    public IActionResult Create()
+    {
+        return View(new Pet());
+    }
+
+//this will work when db is ready
+
+    /*[HttpPost]
+/*public async Task<IActionResult> Create(Pet pet)
+{
+    if (!ModelState.IsValid)
+    {
+        return View(pet);
+    }
+
+    _context.Pet.Add(pet);
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction(nameof(Details));
+}*/
 
 }
