@@ -47,7 +47,7 @@
 
 .form-group label {
     color: #F3E8D0;
-    font-size: 16px;
+    font-size: 20px;
 }
 
 .form-group input {
@@ -57,7 +57,7 @@
     border-radius: 5px;
     padding: 10px 12px;
     font-family: "Cinzel", serif;
-    font-size: 15px;
+    font-size: 17px;
 }
 
 .create-pet-button {
