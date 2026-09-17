@@ -1,5 +1,6 @@
 using BasicStudyPet.Data;
 using BasicStudyPet.Models;
+using BasicStudyPet.Enums;
 using Microsoft.EntityFrameworkCore;
 
 public static class DbSeeder
@@ -29,14 +30,24 @@ public static class DbSeeder
 
             db.Modules.Add(module);
             await db.SaveChangesAsync();
-
         }
 
         if (await db.Users.AnyAsync())
         {
-            var user = new User { };
-            var pet = new Pet { };
-
+            var user = new User
+            {
+                Nickname = "Calypso",
+                Role = Role.USER,
+                Wallet = 30,
+                time_of_last_completed_task = DateTime.Now
+            };
+            var pet = new Pet
+            {
+                UserId = 1,
+                Name = "Cookie",
+                Weight = 4.3f,
+                IconUrl = "/images/pet-picture.png"
+            };
 
             db.Users.Add(user);
             db.Pets.Add(pet);
