@@ -1,27 +1,25 @@
 @model BasicStudyPet.Models.Pet
 
+@{
+    ViewData["Title"] = "Create Pet";
+}
+
+<section class="create-pet">
 <h1>Create Pet</h1>
 
+<div class="pet-preview">
+    <img src="/images/pet-picture.png" class="create-pet-picture" alt="Owl" />
+
+    <h2>Owl</h2>
+</div>
 <form asp-action="Create" method="post">
-    <div>
-        <label asp-for="Name"></label>
-        <input asp-for="Name" />
+    <div class="form-group">
+        <label asp-for="Name">Name your pet</label>
+        <input asp-for="Name" placeholder="Enter a name" />
+        <span asp-validation-for="Name"></span>
     </div>
 
-    <div>
-        <label asp-for="IconUrl"></label>
-        <input asp-for="IconUrl" />
-    </div>
 
-    <div>
-        <label asp-for="Weight"></label>
-        <input asp-for="Weight" />
-    </div>
-
-    <div>
-        <label asp-for="UserId"></label>
-        <input asp-for="UserId" />
-    </div>
-
-    <button type="submit">Create</button>
-</form>
+    <button type="submit" class="create-pet-button">Create Pet</button>
+ </form>
+</section>
