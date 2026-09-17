@@ -28,7 +28,7 @@ public class PetController : Controller
             Id = 1,
             Name = "Pizza",
             Weight = 150,
-            PetType = "Delicious Italian dish with a thin crust topped with tomato sauce, cheese, and various toppings.",
+            IconUrl = "Delicious Italian dish with a thin crust topped with tomato sauce, cheese, and various toppings.",
         };
 
         return pet1;
