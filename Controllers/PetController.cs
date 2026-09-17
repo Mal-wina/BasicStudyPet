@@ -69,4 +69,15 @@ public IActionResult Edit(int id)
         return View(pet);
     }
 
+[HttpGet]
+    public IActionResult Delete(int id)
+    {
+        var pet = _context.Pets.Find(id);
+        if (pet == null)
+        {
+            return NotFound();
+        }
+        return View(pet);
+    }    
+
 }
