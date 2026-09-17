@@ -22,6 +22,13 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+//Database seeding
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<StudyPetDbContext>();
+    await DbSeeder.SeedAsync(db);
+}
+
 app.UseHttpsRedirection();
 app.UseRouting();
 
