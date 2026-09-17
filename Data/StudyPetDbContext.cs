@@ -15,11 +15,25 @@ public class StudyPetDbContext : DbContext
         modelBuilder.Entity<Progress>().HasKey(p => new { p.ModuleId, p.UserId });
 
         modelBuilder.Entity<Difficulty>().HasData(
+            new Difficulty { Id = 1, DifficultyLevel = 1 },
+            new Difficulty { Id = 2, DifficultyLevel = 2 },
+            new Difficulty { Id = 3, DifficultyLevel = 3 }
 
         );
 
         modelBuilder.Entity<Module>().HasData(
-
+            new Module { Id = 1, CoinsGranted = 50 },
+            new Module { Id = 2, CoinsGranted = 50 },
+            new Module { Id = 3, CoinsGranted = 50 },
+            new Module { Id = 4, CoinsGranted = 50 },
+            new Module { Id = 5, CoinsGranted = 50 },
+            new Module { Id = 6, CoinsGranted = 50 },
+            new Module { Id = 7, CoinsGranted = 50 },
+            new Module { Id = 8, CoinsGranted = 50 },
+            new Module { Id = 9, CoinsGranted = 50 },
+            new Module { Id = 10, CoinsGranted = 50 },
+            new Module { Id = 11, CoinsGranted = 50 },
+            new Module { Id = 12, CoinsGranted = 50 }
         );
 
         modelBuilder.Entity<Tasks>().HasData(

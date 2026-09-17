@@ -11,6 +11,5 @@ namespace BasicStudyPet.Models
 
         public List<Progress> AllProgress { get; set; } = [];
 
-
     }
 }
