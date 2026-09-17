@@ -1,6 +1,6 @@
 using BasicStudyPet.Enums;
 
-namespace BasicStudypet.Models
+namespace BasicStudyPet.Models
 {
     class Difficulty
     {
