@@ -13,7 +13,7 @@ public static class DbSeeder
             var module = new Module
             {
                 CoinsGranted = 50,
-                Tasks = new List<Tasks>
+                AllTasks = new List<Tasks>
                 {
                     new Tasks
                     {
@@ -40,7 +40,7 @@ public static class DbSeeder
                 Role = Role.USER,
                 Wallet = 30,
                 time_of_last_completed_task = DateTime.Now,
-                Pet = new Pet
+                UserPet = new Pet
                 {
                     Name = "Tortellini",
                     Weight = 4.3f,
@@ -54,7 +54,7 @@ public static class DbSeeder
                 Role = Role.USER,
                 Wallet = 25,
                 time_of_last_completed_task = DateTime.Now,
-                Pet = new Pet
+                UserPet = new Pet
                 {
                     Name = "Tagliatelle",
                     Weight = 2.3f,
@@ -68,7 +68,7 @@ public static class DbSeeder
                 Role = Role.USER,
                 Wallet = 930,
                 time_of_last_completed_task = DateTime.Now,
-                Pet = new Pet
+                UserPet = new Pet
                 {
                     UserId = 3,
                     Name = "Fusilli",
