@@ -11,6 +11,7 @@ namespace BasicStudyPet.Models
 
         public int CoinsGranted { get; set; }
 
+        public List<Tasks> AllTasks { get; set; } = [];
 
     }
 }
