@@ -9,7 +9,7 @@
 
 .sidebar {
   width: 230px;
-  min-height: 100vh;
+  height: 100vh;
   background-color: #15172E;
   border-right: 2px solid #6A4779;
   padding: 18px 12px;
@@ -128,9 +128,6 @@
   color: #E9DFC9;
   padding: 14px 24px;
   height: 100vh;
-  max-width: 100%;
-  min-width: 0;
-  padding: 24px;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -203,8 +200,8 @@
   }
 
   .page-content {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
   }
 }

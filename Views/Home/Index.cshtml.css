@@ -24,12 +24,10 @@ margin: 6px 0 0 0;
 
 .modules {
     display:grid;
-    grid-template-columns: repeat(12, minmax(0,1fr));
+    grid-template-columns: repeat(12, 1fr);
     gap:10px;
-    padding-right: 220px;
-    width: 100%;
+    padding-right: 200px;
     min-width: 0;
-    box-sizing: border-box;
 }
 
 .module-card{
@@ -75,8 +73,7 @@ margin: 6px 0 0 0;
     position: absolute;
     right: 8px;
     bottom: 0;
-    width:18%;
-    max-width: 220px;
+    width:160px;
 }
 
 .module-picture img{
@@ -106,6 +103,8 @@ margin: 6px 0 0 0;
     padding: 20px;
     min-width: 0;
     box-sizing: border-box;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .pet-main-page h2,
@@ -114,6 +113,7 @@ margin: 6px 0 0 0;
     margin-top: 0;
     color: #F1D79C;
     font-family: "Cinzel", serif;
+    font-size: 28px;
 }
 
 /* pet section on dashboard */
@@ -123,21 +123,22 @@ margin: 6px 0 0 0;
     flex-direction: column;
     text-align: center;
     align-items: center;
-    justify-content: center;
-    padding: 35px 25px;
+    justify-content: center
 }
 
 .pet-image {
-    width: 220px;
-    height: auto;
-    max-width: 100%;
+    width: auto;
+    max-width: 45%;
+    height: 25vh;
+    max-height: 220px;
+    object-fit: contain;
     margin-bottom: 17px;
 }
 
 .pet-weight {
     color: #D9C8A4;
     font-family: "Cinzel", serif;
-    margin-bottom: 0 0 12px 0;
+    margin: 0 0 12px 0;
     font-size:20px;
 }
 
@@ -145,7 +146,7 @@ margin: 6px 0 0 0;
     color:#E0A93B;
     font-family: "Cinzel", serif;
     font-size: 18px;
-    margin-bottom: 0 0 15px 0;
+    margin: 0 0 15px 0;
 }
 
 .pet-button {
@@ -164,29 +165,72 @@ margin: 6px 0 0 0;
 }
 
 .leaderboard-dashboard {
-    min-height: 170px;
+    display: flex;
+    flex-direction: column;
 }
 
 .leaderboard-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
     padding:  6px 0;
     color: #F3E8D0;
     font-family: "Cinzel", serif;
 }
 
+.leaderboard-dashboard h2 {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.rank {
+    color: #E0A93B;
+    font-size: 20px;
+    padding-left: 10px;
+}
+
+.pet-name {
+    color: #F3E8D0;
+    font-size: 17px;
+}
+
+.pet-weight-rank {
+    color: #F1D79C;
+    font-size: 17px;
+    padding-right: 10px;
+}
+
 .progress-dashboard {
-    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.progress-dashboard h2 {
+    margin-bottom: 8px;
+    text-align: center;
 }
 
 .progress-dashboard p {
+    text-align: center;
     color: #D9C8A4;
     font-family: "Cinzel", serif;
+    margin: 10px 0 18px 0;
+    font-size: 18px;
+}
+
+.progress-picture {
+    width: 100px;
+    height: auto;
+    margin-bottom: 17px;
 }
 
 .player-progress {
-    width: 100%;
+    flex-shrink: 0;
+    width: 80%;
     height: 18px;
     background-color: #32214F;
     border: 1px solid #6A4779;
@@ -195,14 +239,13 @@ margin: 6px 0 0 0;
     box-sizing: border-box;
 }
 
-.progess-bar {
+.progress-bar {
     height: 100%;
     background-color: #E0A93B;
     border-radius: 10px;
 }
 
-
-@media (max-width: 700px) {
+@media (max-width: 600px) {
 
     .module-journey {
         width: 100%;
