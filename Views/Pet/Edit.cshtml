@@ -1,0 +1,28 @@
+@model BasicStudyPet.Models.Pet
+
+@{
+    ViewData["Title"] = "Edit Pet";
+}
+
+<section class="edit-pet">
+    <h1>Edit your pet</h1>
+
+    <div class="pet-preview">
+        <img src="/images/pet-picture.png" class="create-pet-picture" alt="Owl" />
+        <h2>Owl</h2>
+    </div>
+
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="Id" />
+        <div class="form-group">
+            <label asp-for="Name">Pet name</label>
+            <input asp-for="Name"/>
+            <span asp-validation-for="Name"></span>
+        </div>
+
+        <button type="submit" class="edit-pet-button">
+            Save Changes
+        </button>
+    </form>
+</section>
