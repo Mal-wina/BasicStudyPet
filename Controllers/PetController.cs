@@ -39,17 +39,19 @@ public class PetController : Controller
         return View(new Pet());
     }
 
-//this will work when db is ready
 
-    /*[HttpPost]
-/*public async Task<IActionResult> Create(Pet pet)
+
+
+
+[HttpPost]
+public async Task<IActionResult> Create(Pet pet)
 {
     if (!ModelState.IsValid)
     {
         return View(pet);
     }
 
-    _context.Pet.Add(pet);
+    _context.Pets.Add(pet);
     await _context.SaveChangesAsync();
 
     return RedirectToAction(nameof(Details));
@@ -93,5 +95,6 @@ public IActionResult Edit(int id)
 
         return RedirectToAction("Create", "Pet");
     } 
+    }    
 
 }

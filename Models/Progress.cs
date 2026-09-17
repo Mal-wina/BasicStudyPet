@@ -7,5 +7,9 @@ namespace BasicStudyPet.Models
         public int CompletedModules { get; set; }
         public DateTime? CompletedAt { get; set; }
 
+        //null! means that it will be set later
+        public User ProgressUser { get; set; } = null!;
+        public Module ProgressModule { get; set; } = null!;
+
     }
 }

@@ -5,12 +5,13 @@ namespace BasicStudyPet.Models
     public class Difficulty
     {
 
-        public int DifficultyId { get; set; }
+        public int Id { get; set; }
 
         public int DifficultyLevel { get; set; }
 
         public int CoinsGranted { get; set; }
 
+        public List<Tasks> AllTasks { get; set; } = [];
 
     }
 }
