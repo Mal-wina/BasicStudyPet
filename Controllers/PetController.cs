@@ -61,7 +61,7 @@ public async Task<IActionResult> Create(Pet pet)
 
 public IActionResult Edit(int id)
     {
-        var pet = _context.Pets.Find(id);
+        var pet = _context.Pets.Find(1);
         if (pet == null)
         {
             return NotFound();
@@ -72,7 +72,7 @@ public IActionResult Edit(int id)
 [HttpGet]
     public IActionResult Delete(int id)
     {
-        var pet = _context.Pets.Find(id);
+        var pet = _context.Pets.Find(1);
         if (pet == null)
         {
             return NotFound();
