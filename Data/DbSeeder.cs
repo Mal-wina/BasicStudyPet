@@ -32,26 +32,53 @@ public static class DbSeeder
             await db.SaveChangesAsync();
         }
 
-        if (await db.Users.AnyAsync())
+        if (!await db.Users.AnyAsync())
         {
             var user = new User
             {
                 Nickname = "Calypso",
                 Role = Role.USER,
                 Wallet = 30,
-                time_of_last_completed_task = DateTime.Now
+                time_of_last_completed_task = DateTime.Now,
+                Pet = new Pet
+                {
+                    Name = "Tortellini",
+                    Weight = 4.3f,
+                    IconUrl = "/images/pet-picture.png"
+                }
             };
-            var pet = new Pet
+
+            var user2 = new User
             {
-                UserId = 1,
-                Name = "Cookie",
-                Weight = 4.3f,
-                IconUrl = "/images/pet-picture.png"
+                Nickname = "Poseidon",
+                Role = Role.USER,
+                Wallet = 25,
+                time_of_last_completed_task = DateTime.Now,
+                Pet = new Pet
+                {
+                    Name = "Tagliatelle",
+                    Weight = 2.3f,
+                    IconUrl = "/images/pet-picture.png"
+                }
             };
 
-            db.Users.Add(user);
-            db.Pets.Add(pet);
+            var user3 = new User
+            {
+                Nickname = "Zeus",
+                Role = Role.USER,
+                Wallet = 930,
+                time_of_last_completed_task = DateTime.Now,
+                Pet = new Pet
+                {
+                    UserId = 3,
+                    Name = "Fusilli",
+                    Weight = 10.2f,
+                    IconUrl = "/images/pet-picture.png"
+                }
+            };
 
+
+            db.Users.AddRange(user, user2, user3);
             await db.SaveChangesAsync();
         }
 
