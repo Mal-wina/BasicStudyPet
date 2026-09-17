@@ -53,6 +53,45 @@ public class PetController : Controller
     await _context.SaveChangesAsync();
 
     return RedirectToAction(nameof(Details));
-}*/
+}
+
+[HttpGet]
+
+public IActionResult Edit(int id)
+    {
+        var pet = _context.Pets.Find(1);
+        if (pet == null)
+        {
+            return NotFound();
+        }
+        return View(pet);
+    }
+
+[HttpGet]
+    public IActionResult Delete(int id)
+    {
+        var pet = _context.Pets.Find(1);
+        if (pet == null)
+        {
+            return NotFound();
+        }
+        return View(pet);
+    }   
+
+    [HttpPost]
+    public IActionResult DeleteConfirmed(int id)
+    {
+        var pet = _context.Pets.Find(id);
+
+        if (pet == null)
+        {
+            return NotFound();
+        }
+
+        _context.Pets.Remove(pet);
+        _context.SaveChanges();
+
+        return RedirectToAction("Create", "Pet");
+    } 
 
 }
