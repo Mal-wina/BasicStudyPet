@@ -23,7 +23,7 @@ public class StudyPetDbContext : DbContext
         );
 
         modelBuilder.Entity<StudyTask>().HasData(
-            
+
         );
     }
 
