@@ -78,6 +78,23 @@ public IActionResult Edit(int id)
             return NotFound();
         }
         return View(pet);
+    }   
+
+    [HttpPost]
+    public IActionResult DeleteConfirmed(int id)
+    {
+        var pet = _context.Pets.Find(id);
+
+        if (pet == null)
+        {
+            return NotFound();
+        }
+
+        _context.Pets.Remove(pet);
+        _context.SaveChanges();
+
+        return RedirectToAction("Create", "Pet");
+    } 
     }    
 
 }

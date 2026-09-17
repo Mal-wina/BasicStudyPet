@@ -1,5 +1,34 @@
-@model Pet
+@model BasicStudyPet.Models.Pet
 
-<h1>@Model.Name</h1>
-<h1>@Model.Weight</h1>
-<h1>@Model.IconUrl</h1>
+@{
+    ViewData["Title"] = "Pet";
+}
+
+<section class="pet-details">
+    <h1>Your Pet</h1>
+    
+    <div class="pet-details-info">
+        <img src="/images/pet-picture.png" alt="Owl" />
+
+        <h2>@Model.Name</h2>
+
+        <p>Weight: @Model.Weight KG</p>
+
+        <div class="pet-options">
+
+            <a asp-controller="Pet"
+            asp-action="Edit"
+            asp-route-id="@Model.Id"
+            class="edit-pet-btn">
+            Edit Pet 
+            </a>
+
+            <a asp-controller="Pet"
+            asp-action="Delete"
+            asp-route-id="@Model.Id"
+            class="delete-pet-btn">
+            Delete Pet 
+            </a> 
+        </div>
+    </div>
+</section>
