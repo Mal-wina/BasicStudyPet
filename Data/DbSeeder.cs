@@ -12,17 +12,17 @@ public static class DbSeeder
             var module = new Module
             {
                 CoinsGranted = 50,
-                Tasks = new List<StudyTask>
+                Tasks = new List<Tasks>
                 {
-                    new StudyTask
+                    new Tasks
                     {
                         DifficultyId = 2,
                         Question = "What is the '.gitignore' file used for",
                         CorrectAnswer = "A file that defines which folders and files that should be excluded from git version control",
-                        Option1 = "It is a Git config file that defines which users to ignore",
-                        Option2 = "It defines the files that will be deleted from your computer when the program runs",
-                        Option3 = "Used to set secret environment variables that other contributors should not see",
-                        Option4 = "A file that defines which folders and files that should be excluded from git version control"
+                        Option_1 = "It is a Git config file that defines which users to ignore",
+                        Option_2 = "It defines the files that will be deleted from your computer when the program runs",
+                        Option_3 = "Used to set secret environment variables that other contributors should not see",
+                        Option_4 = "A file that defines which folders and files that should be excluded from git version control"
                     }
                 }
             };

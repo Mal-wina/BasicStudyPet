@@ -22,7 +22,7 @@ public class StudyPetDbContext : DbContext
 
         );
 
-        modelBuilder.Entity<StudyTask>().HasData(
+        modelBuilder.Entity<Tasks>().HasData(
 
         );
     }
@@ -31,7 +31,7 @@ public class StudyPetDbContext : DbContext
     public DbSet<Progress> ProgressEntries => Set<Progress>();
     public DbSet<Pet> Pets => Set<Pet>();
     public DbSet<Module> Modules => Set<Module>();
-    public DbSet<StudyTask> Tasks => Set<StudyTask>();
+    public DbSet<Tasks> Tasks => Set<Tasks>();
     public DbSet<Difficulty> Difficulties => Set<Difficulty>();
 
 

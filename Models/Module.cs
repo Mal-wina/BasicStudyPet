@@ -1,11 +1,13 @@
-namespace BasicStudypet.Models
+namespace BasicStudyPet.Models
 {
-    class Module
+    public class Module
     {
-      
+
         public int ModuleId { get; set; }
-        
+
         public int CoinsGranted { get; set; }
+
+        public List<Tasks> Tasks { get; set; } = [];
 
 
     }
