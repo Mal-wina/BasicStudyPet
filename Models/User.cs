@@ -1,3 +1,5 @@
+using BasicStudyPet.Enums;
+
 namespace BasicStudyPet.Models
 {
     public class User
