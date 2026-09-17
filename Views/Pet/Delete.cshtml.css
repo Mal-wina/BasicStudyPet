@@ -1,0 +1,31 @@
+.delete-pet {
+    width:100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Cinzel", serif;
+}
+
+.delete-pet h1 {
+    color: #F1D79C;
+    margin-bottom: 20px;
+}
+
+.delete-pet-info {
+    width: 100%;
+    max-width: 500px;
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 7px;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.delete-pet-picture{
+    width: 170px;
+    height: auto;
+    margin-bottom: 15px;
+}
