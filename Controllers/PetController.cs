@@ -95,6 +95,4 @@ public IActionResult Edit(int id)
 
         return RedirectToAction("Create", "Pet");
     } 
-    }    
-
-}
+}    
