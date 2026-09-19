@@ -2,7 +2,7 @@ using BasicStudyPet.Models;
 
 namespace BasicStudyPet.Models
 {
-    public class Tasks
+    public class TaskItem
     {
         public int Id { get; set; }
 

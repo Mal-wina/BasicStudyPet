@@ -11,7 +11,7 @@ public static class DbSeeder
         if (!await db.Tasks.AnyAsync())
         {
             db.Tasks.AddRange(
-                new Tasks
+                new TaskItem
                 {
                     ModuleId = 1,
                     DifficultyId = 2,

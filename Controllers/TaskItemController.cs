@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BasicStudyPet.Controllers;
 
-public class TasksController : Controller
+public class TaskItemController : Controller
 {
     public IActionResult Details()
     {
@@ -11,9 +11,9 @@ public class TasksController : Controller
         return View(task);
     }
 
-    private Tasks GetTaskMock()
+    private TaskItem GetTaskMock()
     {
-        var task1 = new Tasks
+        var task1 = new TaskItem
         {
             Id = 1,
             DifficultyId = 1,
