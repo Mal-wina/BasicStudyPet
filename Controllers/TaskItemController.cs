@@ -1,15 +1,27 @@
 using BasicStudyPet.Models;
+using BasicStudyPet.Data;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BasicStudyPet.Controllers;
 
 public class TaskItemController : Controller
 {
-    public IActionResult Details()
+    private readonly StudyPetDbContext _context;
+
+    public TaskItemController(StudyPetDbContext context)
     {
-        var task = GetTaskMock();
-        return View(task);
+        _context = context;
     }
+    public IActionResult Details(int id)
+    {
+        List<TaskItem> items = _context.Tasks.ToList();
+        var item = items.FirstOrDefault(i => i.Id == id);
+        if (item == null)
+            return NotFound();
+        return View(item);
+    }
+    
+    
 
     private TaskItem GetTaskMock()
     {
