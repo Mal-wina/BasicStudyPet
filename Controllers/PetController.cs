@@ -39,10 +39,6 @@ public class PetController : Controller
         return View(new Pet());
     }
 
-
-
-
-
 [HttpPost]
 public async Task<IActionResult> Create(Pet pet)
 {
@@ -68,6 +64,18 @@ public IActionResult Edit(int id)
         }
         return View(pet);
     }
+
+[HttpPost]
+    public IActionResult Edit(Pet pet)
+    {
+        if (ModelState.IsValid)
+        {
+            _context.Pets.Update(pet);
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Details));
+        }
+        return View(pet);
+    }    
 
 [HttpGet]
     public IActionResult Delete(int id)
