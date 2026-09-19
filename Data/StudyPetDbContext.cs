@@ -36,7 +36,7 @@ public class StudyPetDbContext : DbContext
             new Module { Id = 12, CoinsGranted = 50 }
         );
 
-        modelBuilder.Entity<Tasks>().HasData(
+        modelBuilder.Entity<TaskItem>().HasData(
 
         );
     }
@@ -45,7 +45,7 @@ public class StudyPetDbContext : DbContext
     public DbSet<Progress> ProgressEntries => Set<Progress>();
     public DbSet<Pet> Pets => Set<Pet>();
     public DbSet<Module> Modules => Set<Module>();
-    public DbSet<Tasks> Tasks => Set<Tasks>();
+    public DbSet<TaskItem> Tasks => Set<TaskItem>();
     public DbSet<Difficulty> Difficulties => Set<Difficulty>();
 
 

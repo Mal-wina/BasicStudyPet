@@ -7,7 +7,7 @@ namespace BasicStudyPet.Models
 
         public int CoinsGranted { get; set; }
 
-        public List<Tasks> AllTasks { get; set; } = [];
+        public List<TaskItem> AllTasks { get; set; } = [];
 
         public List<Progress> AllProgress { get; set; } = [];
 
