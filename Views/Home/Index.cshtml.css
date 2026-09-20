@@ -28,6 +28,10 @@ margin: 6px 0 0 0;
     padding-right: 200px;
 }
 
+.modules ::deep a {
+    text-decoration: none;
+}
+
 .modules ::deep .module-card{
     text-align: center;
     background-color: #1D1B38;
@@ -211,7 +215,7 @@ margin: 6px 0 0 0;
     overflow: hidden;
 }
 
-.progess-bar {
+.player-progress .progress-bar {
     height: 100%;
     background-color: #E0A93B;
 }

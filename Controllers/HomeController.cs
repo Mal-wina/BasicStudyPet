@@ -18,12 +18,21 @@ public class HomeController : Controller
 
     public IActionResult Index()
     { 
+        int userId = 1;
 
         var model = new DashboardViewModel
         {    
-            Modules = _context.Modules.ToList(),
-            Pets = _context.Pets.ToList(),
+            CurrentUser = _context.Users.Find(userId),
+
+            CurrentPet = _context.Pets.FirstOrDefault(p => p.UserId == userId),
+
+            TopPets = _context.Pets.OrderByDescending(p => p.Weight)
+                        .Take(3).ToList(),
+            Modules = _context.Modules.OrderBy(m => m.Id).ToList(),
+            CompletedModules = 5,
+            TotalModules = _context.Modules.Count()
         };
+
         return View(model);
     }   
 
