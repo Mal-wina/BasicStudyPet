@@ -13,6 +13,8 @@ public class ModuleController : Controller
         _context = context;
     }
 
+    
+
     public IActionResult Details(int id)
     {
         var module = _context.Modules.FirstOrDefault(i => i.Id == id);
