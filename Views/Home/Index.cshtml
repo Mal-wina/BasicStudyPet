@@ -85,11 +85,18 @@
 
         <img src="/images/progress-books.png" class="progress-picture" alt="A picture of books"/>
 
-        <p> 5/12 Modules Completed</p>
+        <p> @Model.CompletedModules/@Model.TotalModules Modules Completed</p>
 
+        @{
+            double progressPercent = 0;
+            if (Model.TotalModules > 0)
+            {
+                progressPercent = (double)Model.CompletedModules / Model.TotalModules * 100;
+            }
+        }
         <div class="player-progress">
             <div class="progress-bar"
-                style="width:25%">
+                style="width: @(progressPercent)%">
             </div>
         </div>
     </section>

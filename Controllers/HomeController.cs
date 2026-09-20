@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.Models;
 using BasicStudyPet.Data;
+using BasicStudyPet.ViewModels;
 
 namespace BasicStudyPet.Controllers;
 
@@ -18,7 +19,7 @@ public class HomeController : Controller
     public IActionResult Index()
     { 
 
-        var model = new IndexViewModel
+        var model = new DashboardViewModel
         {    
             Modules = _context.Modules.ToList(),
             Pets = _context.Pets.ToList(),
