@@ -1,4 +1,5 @@
-﻿@{
+﻿
+@{
     ViewData["Title"] = "Dashboard";
 }
 
@@ -8,78 +9,19 @@
     </div>
 
     <div class="modules">
-        <div class="module-card">
-        <span class="module-number">1</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
+        @foreach (var module in Model.Modules)
+        {
+            <a asp-controller="Module"
+                asp-action="Details"
+                asp-route-id="@module.Id"
+                class="module-card">
 
-    <div class="module-card">
-        <span class="module-number">2</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
+                <span class="module-number">@module.Id</span>
+                <i class="bi bi-code-slash"></i>
+                <p>Module @module.Id</p>
+            </a>
+        }
     </div>
-
-    <div class="module-card">
-        <span class="module-number">3</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">4</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">5</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">6</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">7</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">8</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">9</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">10</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">11</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-
-    <div class="module-card">
-        <span class="module-number">12</span>
-        <i class="bi bi-code-slash"></i>
-        <p>HTML Basics</p>
-    </div>
-</div>
 
 <div class="module-picture">
     <img src="/images/module-wolf.png" alt="Picture of wolf and a castle" />

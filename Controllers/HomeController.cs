@@ -1,15 +1,30 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.Models;
+using BasicStudyPet.Data;
 
 namespace BasicStudyPet.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+
+    private readonly StudyPetDbContext _context;
+
+    public HomeController(StudyPetDbContext context)
     {
-        return View();
+        _context = context;
     }
+
+    public IActionResult Index()
+    { 
+
+        var model = new IndexViewModel
+        {    
+            Modules = _context.Modules.ToList(),
+            Pets = _context.Pets.ToList(),
+        };
+        return View(model);
+    }   
 
     public IActionResult Privacy()
     {
