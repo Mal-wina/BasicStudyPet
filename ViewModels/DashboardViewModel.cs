@@ -9,5 +9,7 @@ namespace BasicStudyPet.ViewModels
         public List<Pet> TopPets { get; set; } = new();
         public int CompletedModules { get; set; }
         public int TotalModules { get; set; }
+
+        public List<Module> Modules { get; set; } = new();
     }
 }

@@ -28,7 +28,7 @@ margin: 6px 0 0 0;
     padding-right: 200px;
 }
 
-.module-card{
+.modules ::deep .module-card{
     text-align: center;
     background-color: #1D1B38;
     border:1px solid #E0A93B;
