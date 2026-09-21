@@ -1,0 +1,59 @@
+.task-details {
+    width: 100%;
+    font-family: "Cinzel", serif;
+}
+
+.task-details h1 {
+    color: #F1D79C;
+    margin-bottom: 20px;
+}
+
+.task-question {
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.task-question h2 {
+   color: #F1D79C;
+   font-size: 22px;
+   margin-bottom: 20px; 
+}
+
+.task-option {
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 10px;
+    color: #F3E8D0;
+    font-size: 15px;
+}
+
+.task-option label {
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.answer-btn {
+    margin-top: 10px;
+    background-color: #E0A93B;
+    color: #15172E;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: "Cinzel", serif;
+}
+
+.answer-btn:hover {
+    background-color: #F4CE72;
+}
+
+.answer-feedback {
+    color: #E0A93B;
+    font-size: 17px;
+    margin-bottom: 15px;
+}

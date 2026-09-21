@@ -1,10 +1,48 @@
-@model TaskItem
+@model BasicStudyPet.Models.TaskItem
 
-<h1>@Model.Id</h1>
-<h1>@Model.DifficultyId</h1>
-<h1>@Model.ModuleId</h1>
-<h1>@Model.Question</h1>
-<h1>@Model.Option_1</h1>
-<h1>@Model.Option_2</h1>
-<h1>@Model.Option_3</h1>
-<h1>@Model.Option_4</h1>
+@{
+    ViewData["Title"] = "Task";
+}
+
+<section class="task-details">
+    <h1>Task @Model.Id</h1>
+
+    <div class="task-question">
+        <h2>@Model.Question</h2>
+
+        @if (TempData["AnswerFeedback"] != null)
+        {
+            <p class="answer-feedback">@TempData["AnswerFeedback"]</p>
+        }
+
+        <form asp-controller="TaskItem"
+            asp-action="SubmitAnswer"
+            method="post">
+            <input type="hidden"
+                    name="taskId"
+                    value="@Model.Id" />
+
+            <div class="task-option">
+                <input type="radio" name="selectedAnswer" value="A" required />
+                <label>A. @Model.Option_1</label>
+            </div>
+
+            <div class="task-option">
+                <input type="radio" name="selectedAnswer" value="B" required />
+                <label>B. @Model.Option_2</label>
+            </div>
+
+            <div class="task-option">
+                <input type="radio" name="selectedAnswer" value="C" required />
+                <label>C. @Model.Option_2</label>
+            </div>
+            
+            <div class="task-option">
+                <input type="radio" name="selectedAnswer" value="D" required />
+                <label>D. @Model.Option_1</label>
+            </div>
+
+            <button type="submit" class="answer-btn">Submit Answer</button>
+        </form>
+    </div>
+</section>

@@ -16,11 +16,43 @@ public class TaskItemController : Controller
     {
         List<TaskItem> items = _context.Tasks.ToList();
         var item = items.FirstOrDefault(i => i.Id == id);
-        if (item == null)
+        if (item == null) {
             return NotFound();
+        }
         return View(item);
     }
+
     
+    [HttpPost]
+    public IActionResult SubmitAnswer(int taskId, string selectedAnswer)
+    {
+        Console.WriteLine($"SUBMITTED: taskId={taskId}, answer={selectedAnswer}");
+        var task = _context.Tasks.Find(taskId);
+
+        if (task == null)
+        {
+            return NotFound();
+        }
+
+        string answer = selectedAnswer switch
+        {
+            "A" => task.Option_1,
+            "B" => task.Option_2,
+            "C" => task.Option_3,
+            "D" => task.Option_4,
+            _ => ""
+        };
+
+        if (answer == task.CorrectAnswer)
+        {
+            TempData["AnswerFeedback"] = "Correct answer!";
+        }
+        else
+        {
+            TempData["AnswerFeedback"] = "Incorrect answer.";
+        }
+        return RedirectToAction("Details", new { id = taskId});
+    }
     
 
     private TaskItem GetTaskMock()
@@ -30,12 +62,12 @@ public class TaskItemController : Controller
             Id = 1,
             DifficultyId = 1,
             ModuleId = 3,
-            CorrectAnswer = "Yes",
-            Question = "Pizza?",
-            Option_1 = "Yes",
-            Option_2 = "Yes",
-            Option_3 = "Yes",
-            Option_4 = "Yes",
+            CorrectAnswer = "B",
+            Question = "2+2?",
+            Option_1 = "3",
+            Option_2 = "4",
+            Option_3 = "5",
+            Option_4 = "6",
         };
 
         return task1;
