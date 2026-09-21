@@ -4,38 +4,37 @@
     ViewData["Title"] = "Module";
 }
 
+<section class="module-details">
 
-<h1>@Model.Id</h1>
-<h2>Tasks</h2>
+    <h1>Module @Model.Id</h1>
+    <h2>Tasks</h2>
 
-@if (Model.AllTasks.Count == 0)
-{
-    <p>This module has no tasks yet.</p>
-}
-else
-{
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-        @foreach (var task in Model.AllTasks)
-        {
-            <div class="col">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h3 class="card-title">Task @task.Id</h3>
-                        <p class="card-text">@task.Question</p>
-                        <ul>
-                            <li>@task.Option_1</li>
-                            <li>@task.Option_2</li>
-                            <li>@task.Option_3</li>
-                            <li>@task.Option_4</li>
-                        </ul>
-                        <a asp-controller="TaskItem"
-                           asp-action="Details"
-                           asp-route-id="@task.Id">
-                            View task
-                        </a>
-                    </div>
+    @if (Model.AllTasks.Count == 0)
+    {
+        <p>This module has no tasks yet.</p>
+    }
+    else
+    {
+        <div class="task-list">
+            @foreach (var task in Model.AllTasks)
+            {
+                <div class="task-card">
+                            <h3>Task @task.Id</h3>
+                            <p>@task.Question</p>
+                            <ul>
+                                <li>@task.Option_1</li>
+                                <li>@task.Option_2</li>
+                                <li>@task.Option_3</li>
+                                <li>@task.Option_4</li>
+                            </ul>
+                            <a asp-controller="TaskItem"
+                                asp-action="Details"
+                                asp-route-id="@task.Id"
+                                class="task-button">
+                                View task
+                            </a>
+                        </div>
+                    }
                 </div>
-            </div>
-        }
-    </div>
-}
+            }
+</section>
