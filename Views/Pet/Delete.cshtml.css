@@ -29,3 +29,17 @@
     height: auto;
     margin-bottom: 15px;
 }
+.delete-pet ::deep .delete-btn,
+.delete-pet ::deep .cancel-delete-btn {
+ margin-top: 10px;
+    display: inline-block;
+    background-color: #E0A93B;
+    color: #15172E;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: "Cinzel", serif;
+}
