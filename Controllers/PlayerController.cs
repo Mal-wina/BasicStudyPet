@@ -16,7 +16,7 @@ public class PlayerController : Controller
     }
     public IActionResult Index()
     {
-        int userId = 1;
+        int userId = 3;
 
         var user = _context.Users
         .Include(u => u.UserPet)

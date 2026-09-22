@@ -15,49 +15,64 @@ public class PetController : Controller
         _context = context;
     }
 
-    public IActionResult Details()
+    public IActionResult Index()
     {
-        var pet = GetUsersPetMock();
+        const int userId = 3;
+        var pet = _context.Pets.FirstOrDefault(p => p.UserId == userId);
+        if (pet == null)
+            return NotFound();
+        return RedirectToAction(nameof(Details), new { id = pet.Id });
+    }
+
+    public IActionResult Details(int id)
+    {
+        var pet = _context.Pets.Find(id);
+        if (pet == null)
+            return NotFound();
         return View(pet);
     }
 
-    private Pet? GetUsersPetMock()
-    {
-        var pet1 = new Pet
-        {
-            Id = 1,
-            Name = "Pizza",
-            Weight = 150,
-            IconUrl = "Delicious Italian dish with a thin crust topped with tomato sauce, cheese, and various toppings.",
-        };
-
-        return pet1;
-    }
-
+        
     public IActionResult Create()
     {
         return View(new Pet());
     }
 
-[HttpPost]
-public async Task<IActionResult> Create(Pet pet)
-{
-    if (!ModelState.IsValid)
+    [HttpPost]
+    public async Task<IActionResult> Create(string name)
+    // public async Task<IActionResult> Create(Pet pet)
     {
-        return View(pet);
+    //    if (!ModelState.IsValid)
+    //     {
+    //        return View(pet);
+    //    }
+
+        const int userId = 3;
+        var user = await _context.Users.FindAsync(userId);
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        Pet pet = new Pet
+        {
+            Name = name,
+            Weight = 5,
+            IconUrl = "/images/pet-picture.png",
+            UserId = userId
+        };
+
+        _context.Pets.Add(pet);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction(nameof(Details), new { id = pet.Id });
     }
 
-    _context.Pets.Add(pet);
-    await _context.SaveChangesAsync();
+    [HttpGet]
 
-    return RedirectToAction(nameof(Details));
-}
-
-[HttpGet]
-
-public IActionResult Edit(int id)
+    public IActionResult Edit(int id)
     {
-        var pet = _context.Pets.Find(1);
+        var pet = _context.Pets.Find(id);
         if (pet == null)
         {
             return NotFound();
@@ -65,7 +80,7 @@ public IActionResult Edit(int id)
         return View(pet);
     }
 
-[HttpPost]
+    [HttpPost]
     public IActionResult Edit(Pet pet)
     {
         if (ModelState.IsValid)
@@ -75,18 +90,18 @@ public IActionResult Edit(int id)
             return RedirectToAction(nameof(Details));
         }
         return View(pet);
-    }    
+    }
 
-[HttpGet]
+    [HttpGet]
     public IActionResult Delete(int id)
     {
-        var pet = _context.Pets.Find(1);
+        var pet = _context.Pets.Find(id);
         if (pet == null)
         {
             return NotFound();
         }
         return View(pet);
-    }   
+    }
 
     [HttpPost]
     public IActionResult DeleteConfirmed(int id)
@@ -102,5 +117,5 @@ public IActionResult Edit(int id)
         _context.SaveChanges();
 
         return RedirectToAction("Create", "Pet");
-    } 
-}    
+    }
+}

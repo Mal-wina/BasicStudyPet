@@ -48,7 +48,21 @@
                 asp-route-id="@Model.CurrentPet.Id"
                 method="post">
                 <button type="button" class="pet-button">Feed @Model.CurrentPet.Name</button>
-                </form>
+            </form>
+
+            <a asp-controller="Pet"
+                asp-action="Edit"
+                asp-route-id="@Model.CurrentPet.Id"
+                class="pet-button">
+                Edit @Model.CurrentPet.Name
+            </a>
+
+            <a asp-controller="Pet"
+                asp-action="Delete"
+                asp-route-id="@Model.CurrentPet.Id"
+                class="pet-button">
+                Delete @Model.CurrentPet.Name
+            </a>
         }
         else
         {
