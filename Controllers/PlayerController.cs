@@ -27,7 +27,7 @@ public class PlayerController : Controller
             return NotFound();
         }
 
-        ViewBag.CompletedModules = 5;
+        ViewBag.CompletedModules = 5; // testing only
         ViewBag.TotalModules = _context.Modules.Count();
         return View(user);
     }
