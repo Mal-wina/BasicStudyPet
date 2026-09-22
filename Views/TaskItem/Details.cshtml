@@ -10,10 +10,7 @@
     <div class="task-question">
         <h2>@Model.Question</h2>
 
-        @if (TempData["AnswerFeedback"] != null)
-        {
-            <p class="answer-feedback">@TempData["AnswerFeedback"]</p>
-        }
+       
 
         <form asp-controller="TaskItem"
             asp-action="SubmitAnswer"
@@ -34,13 +31,18 @@
 
             <div class="task-option">
                 <input type="radio" name="selectedAnswer" value="C" required />
-                <label>C. @Model.Option_2</label>
+                <label>C. @Model.Option_3</label>
             </div>
             
             <div class="task-option">
                 <input type="radio" name="selectedAnswer" value="D" required />
-                <label>D. @Model.Option_1</label>
+                <label>D. @Model.Option_4</label>
             </div>
+            
+            @if (TempData["AnswerFeedback"] != null)
+            {
+                <p class="answer-feedback">@TempData["AnswerFeedback"]</p>
+            }
 
             <button type="submit" class="answer-btn">Submit Answer</button>
         </form>

@@ -1,5 +1,16 @@
+@model BasicStudyPet.Models.User
 @{
     ViewData["Title"] ="Profile";
+
+    int completedModules = ViewBag.CompletedModules;
+    int totalModules = ViewBag.TotalModules;
+
+    double progressPercent = 0;
+
+    if(totalModules > 0)
+    {
+        progressPercent = (double)completedModules/totalModules * 100;
+    }
 }
 
 
@@ -9,17 +20,27 @@
     <div class="profile-info">
         <div class="profile-first-row">
             <img src="/images/profile-placeholder.png" class="profile-picture" alt="Profile picture"/>
-            <h2>MALWINA</h2>
+            <h2>@Model.Nickname</h2>
         </div>
         
         <div class="profile-second-row">
             <div class="profile-pet">
                 <h3>Pet</h3>
                 <div class="profile-content">
+                    @if(Model.UserPet != null)
+                    {
                     <img src="/images/pet-picture.png" class="profile-pet-picture" alt="Owl" />
 
-                    <h3>Orin the Owl</h4>
-                    <p>Weight: 5KG</p>
+                    <h3>@Model.UserPet.Name the Owl</h3>
+                    <p>Weight: @Model.UserPet.Weight KG</p>
+                    }
+                    else
+                    {
+                        <p>You don't have a pet yet!</p>
+                        <a asp-controller="Pet" asp-action="Create">
+                            Create Pet
+                        </a>
+                    }
                 </div>
             </div>
 
@@ -27,7 +48,7 @@
                 <h3>Coins</h3>
                 <div class="profile-content">
                     <i class="bi bi-coin coin-icon"></i>
-                    <p class="coins-number">120</p>
+                    <p class="coins-number">@Model.Wallet</p>
                     <p class="coins-text">COINS</p>
                 </div>
             </div>
@@ -36,10 +57,10 @@
                 <h3>Modules completed</h3>
                 <div class="profile-content">
                     <img src="/images/progress-books.png" class="profile-modules-picture" alt="Books" />
-                    <p class="modules-completed">5/12</p>
+                    <p class="modules-completed">@completedModules/@totalModules</p>
 
                     <div class="profile-progress">
-                        <div class="profile-progress-bar" style="width:25%"></div>
+                        <div class="profile-progress-bar" style="width: @(progressPercent)%"></div>
                     </div>
                 </div>
             </div> 

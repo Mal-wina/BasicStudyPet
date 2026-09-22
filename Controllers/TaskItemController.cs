@@ -26,7 +26,6 @@ public class TaskItemController : Controller
     [HttpPost]
     public IActionResult SubmitAnswer(int taskId, string selectedAnswer)
     {
-        Console.WriteLine($"SUBMITTED: taskId={taskId}, answer={selectedAnswer}");
         var task = _context.Tasks.Find(taskId);
 
         if (task == null)

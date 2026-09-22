@@ -128,6 +128,11 @@
     border-radius: 10px;
 }
 
+.profile-progress-bar {
+    height: 100%;
+    background-color: #E0A93B;
+}
+
 @media (max-width: 700px) {
     .profile-first-row {
         flex-direction: column;

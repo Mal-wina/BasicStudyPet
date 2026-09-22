@@ -12,13 +12,6 @@
     font-family: "Cinzel", serif;
 }
 
-
-.leaderboard-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
 .leaderboard-tier {
     display: grid;
     grid-template-columns: 40px 1fr auto;

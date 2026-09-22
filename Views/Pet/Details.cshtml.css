@@ -1,0 +1,43 @@
+.pet-details {
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 7px;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: "Cinzel", serif;
+}
+
+.profile-pet-picture {
+    width: 45%;
+    max-width: 450px;
+    height: auto;
+    margin-bottom: 17px;
+}
+
+.pet-details-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pet-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pet-options ::deep .edit-pet-btn,
+.pet-options ::deep .delete-pet-btn {
+    margin-top: 10px;
+    display: inline-block;
+    background-color: #E0A93B;
+    color: #15172E;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: "Cinzel", serif;
+}
