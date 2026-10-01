@@ -2,13 +2,13 @@
 @{
     ViewData["Title"] = "Dashboard";
 }
+<section class="dashboard">
+    <section class="module-journey">
+        <div class="module-header">
+            <h2>Module Journey</h2>
+        </div>
 
-<section class="module-journey">
-    <div class="module-header">
-        <h2>Module Journey</h2>
-    </div>
-
-    <div class="modules">
+        <div class="modules">
 
         @foreach (var module in Model.Modules)
         {
@@ -24,15 +24,15 @@
             </a>
         }
         
-    </div>
+        </div>
 
-    <div class="module-picture">
-    <img src="/images/module-wolf.png" alt="Picture of wolf and a castle" />
-    </div>
-</section>
+        <div class="module-picture">
+        <img src="/images/module-wolf.png" alt="Picture of wolf and a castle" />
+        </div>
+    </section>
 
-<section class="dashboard-grid">
-    <section class="pet-main-page">
+    <section class="dashboard-grid">
+        <section class="pet-main-page">
 
         @if (Model.CurrentPet != null)
         {
@@ -49,20 +49,6 @@
                 method="post">
                 <button type="button" class="pet-button">Feed @Model.CurrentPet.Name</button>
             </form>
-
-            <a asp-controller="Pet"
-                asp-action="Edit"
-                asp-route-id="@Model.CurrentPet.Id"
-                class="pet-button">
-                Edit @Model.CurrentPet.Name
-            </a>
-
-            <a asp-controller="Pet"
-                asp-action="Delete"
-                asp-route-id="@Model.CurrentPet.Id"
-                class="pet-button">
-                Delete @Model.CurrentPet.Name
-            </a>
         }
         else
         {
@@ -72,9 +58,9 @@
             class="pet-button">
             Create Pet</a>
         }
-    </section> 
+        </section> 
 
-    <section class="leaderboard-dashboard">
+        <section class="leaderboard-dashboard">
         <h2>Leaderboard</h2>
 
         @{
@@ -91,9 +77,9 @@
             rank++;
         }
         <a asp-controller="Leaderboard" asp-action="Index" class="view-more-btn">View more...</a>
-    </section>
+        </section>
 
-    <section class="progress-dashboard">
+        <section class="progress-dashboard">
         <h2>Progress in Your Journey</h2>
 
         <img src="/images/progress-books.png" class="progress-picture" alt="A picture of books"/>
@@ -107,10 +93,11 @@
                 progressPercent = (double)Model.CompletedModules / Model.TotalModules * 100;
             }
         }
-        <div class="player-progress">
-            <div class="progress-bar"
-                style="width: @(progressPercent)%">
+            <div class="player-progress">
+                <div class="progress-bar"
+                    style="width: @(progressPercent)%">
+                </div>
             </div>
-        </div>
+        </section>
     </section>
 </section>

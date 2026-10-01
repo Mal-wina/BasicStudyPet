@@ -1,13 +1,14 @@
+.dashboard {
+    font-family: "Cinzel", serif;
+}
+/* module section on the dashboard */
 .module-journey{
-    width: 100%;
     background-color: #15172E;
     border: 1px solid #6A4779;
     border-radius: 6px;
     padding: 20px;
     position: relative;
     overflow: hidden;
-    box-sizing: border-box;
-    flex-shrink: 0;
 }
 
 .module-header {
@@ -15,10 +16,9 @@
 }
 
 .module-header ::deep h2 {
-font-family: "Cinzel", serif;
-font-size: 20px;
-color: #D9C8A4;
-margin: 6px 0 0 0;
+    font-size: 20px;
+    color: #D9C8A4;
+    margin: 6px 0 0 0;
 }
 
 .modules {
@@ -42,11 +42,9 @@ margin: 6px 0 0 0;
 
 
 .module-number {
-    font-family: "Cinzel", serif;
     font-size: 20px;
     color: #F1D79C;
     margin-bottom: 5px;
-    display: block;
 }
 
 .module-card i{
@@ -59,9 +57,7 @@ margin: 6px 0 0 0;
 .module-card p{
     margin: 0;
     color: #F3E8D0;
-    font-family: "Cinzel", serif;
     font-size:12px;
-    line-height: 17px;
 }
 
 .module-picture{
@@ -72,11 +68,9 @@ margin: 6px 0 0 0;
 }
 
 .module-picture img{
-    width:100%;
-    height: auto;
-    display:block;
+    width: 100%;
 }
-
+ /* dashboard layout */ 
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr 1.45fr;
@@ -84,7 +78,6 @@ margin: 6px 0 0 0;
     gap:14px;
     margin-top: 14px;
     flex: 1;
-    min-height: 0;
 }
 
 /* shared styles */
@@ -95,7 +88,6 @@ margin: 6px 0 0 0;
     border: 1px solid #6A4779;
     border-radius: 7px;
     padding: 20px;
-    box-sizing: border-box;
 }
 
 .pet-main-page h2,
@@ -103,7 +95,6 @@ margin: 6px 0 0 0;
 .progress-dashboard h2{
     margin-top: 0;
     color: #F1D79C;
-    font-family: "Cinzel", serif;
 }
 
 /* pet section on dashboard */
@@ -126,14 +117,12 @@ margin: 6px 0 0 0;
 
 .pet-weight {
     color: #D9C8A4;
-    font-family: "Cinzel", serif;
     margin-bottom: 0 0 12px 0;
     font-size:20px;
 }
 
 .feed-cost {
     color:#E0A93B;
-    font-family: "Cinzel", serif;
     font-size: 18px;
     margin-bottom: 0 0 15px 0;
 }
@@ -144,7 +133,6 @@ margin: 6px 0 0 0;
     border:none;
     border-radius: 5px;
     padding: 10px 16px;
-    font-family: "Cinzel", serif;
     cursor: pointer;
     font-size: 15px;
 }
@@ -157,13 +145,11 @@ margin: 6px 0 0 0;
     display: grid;
     grid-template-columns: 40px 1fr auto;
     align-items: center;
-    flex:1;
     gap: 10px;
     background-color: #1D1B38;
     border: 1px solid #4A355E;
     padding:  6px 0;
     margin-bottom: 10px;
-    font-family: "Cinzel", serif;
 }
 
 .rank {
@@ -190,10 +176,8 @@ margin: 6px 0 0 0;
 }
 
 .progress-dashboard p {
-    align-self: stretch;
     text-align: center;
     color: #D9C8A4;
-    font-family: "Cinzel", serif;
     margin: 10px 0 18px 0;
     font-size: 22px;
 }
@@ -232,10 +216,9 @@ margin: 6px 0 0 0;
     text-decoration: none;
     cursor: pointer;
     font-size: 13px;
-    align-self: flex-end;
-    font-family: "Cinzel", serif;
 }
 
+/* responsive on different screens */
 
 @media (max-width: 1200px) {
     .module-picture{
@@ -251,10 +234,7 @@ margin: 6px 0 0 0;
 @media (max-width: 600px) {
 
     .module-journey {
-        width: 100%;
-        min-height: auto;
-        padding: 16px;
-        box-sizing: border-box;
+        padding: 16px;   
     }
 
     .modules {
@@ -267,38 +247,22 @@ margin: 6px 0 0 0;
 
     .module-card {
         width: 70px;
-        min-height: 105px;
         margin: 0;
-        flex-shrink: 0;
     }
 
     .module-picture{
         display: none;
     }
+
     .dashboard-grid {
         display: grid;
         grid-template-columns: 1fr;
         grid-template-rows: auto;
-        width: 100%;
-        max-width: 100%;
-        height: auto;
         gap: 16px;
     }
 
     .pet-main-page{
         grid-row: auto;
-    }
-
-
-    .pet-main-page,
-    .leaderboard-dashboard,
-    .achievements-dashboard,
-    .progress-dashboard {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        min-width: 0;
-        overflow: visible;
     }
 
     .pet-image {

@@ -3,13 +3,12 @@
     border: 1px solid #6A4779;
     border-radius: 7px;
     padding: 20px;
-    box-sizing: border-box;
+    font-family: "Cinzel", serif;
 }
 
 .leaderboard h1 {
     margin-top: 0;
     color: #F1D79C;
-    font-family: "Cinzel", serif;
 }
 
 .leaderboard-tier {
@@ -21,7 +20,6 @@
     border: 1px solid #4A355E;
     padding:  6px 0;
     margin-bottom: 10px;
-    font-family: "Cinzel", serif;
 }
 
 .leaderboard-rank {

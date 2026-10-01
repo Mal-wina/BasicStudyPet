@@ -50,8 +50,6 @@
 }
 
 .task-card ::deep .task-button {
-    display: inline-block;
-    align-self: flex-start;
     margin-top: auto;
     background-color: #E0A93B;
     color: #15172E;

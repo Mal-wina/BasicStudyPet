@@ -20,7 +20,6 @@
     border: 1px solid #6A4779;
     border-radius: 7px;
     padding: 25px;
-    box-sizing: border-box;
     text-align: center;
 }
 
@@ -29,6 +28,7 @@
     height: auto;
     margin-bottom: 15px;
 }
+
 .delete-pet ::deep .delete-btn,
 .delete-pet ::deep .cancel-delete-btn {
  margin-top: 10px;
@@ -41,5 +41,4 @@
     text-decoration: none;
     cursor: pointer;
     font-size: 14px;
-    font-family: "Cinzel", serif;
 }
