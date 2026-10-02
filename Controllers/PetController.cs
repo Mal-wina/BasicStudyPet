@@ -32,7 +32,7 @@ public class PetController : Controller
         return View(pet);
     }
 
-        
+
     public IActionResult Create()
     {
         return View(new Pet());
@@ -42,10 +42,10 @@ public class PetController : Controller
     public async Task<IActionResult> Create(string name)
     // public async Task<IActionResult> Create(Pet pet)
     {
-    //    if (!ModelState.IsValid)
-    //     {
-    //        return View(pet);
-    //    }
+        //    if (!ModelState.IsValid)
+        //     {
+        //        return View(pet);
+        //    }
 
         const int userId = 3;
         var user = await _context.Users.FindAsync(userId);
@@ -81,15 +81,24 @@ public class PetController : Controller
     }
 
     [HttpPost]
-    public IActionResult Edit(Pet pet)
+    public IActionResult Edit(int id, string name)
     {
-        if (ModelState.IsValid)
+
+
+        var petEntity = _context.Pets.Find(id);
+        if (petEntity == null)
         {
-            _context.Pets.Update(pet);
-            _context.SaveChanges();
-            return RedirectToAction(nameof(Details));
+            return NotFound();
         }
-        return View(pet);
+
+        if (!ModelState.IsValid)
+        {
+            return View(petEntity);
+        }
+
+        petEntity.Name = name;
+        _context.SaveChanges();
+        return RedirectToAction(nameof(Details), new { id });
     }
 
     [HttpGet]
