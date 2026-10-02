@@ -4,7 +4,7 @@ namespace BasicStudyPet.Models
     {
         public int Id { get; set; }
 
-        public int UserId {get; set; }
+        public int UserId { get; set; }
 
         public string Name { get; set; } = "";
 
@@ -13,7 +13,7 @@ namespace BasicStudyPet.Models
         public string IconUrl { get; set; } = "";
 
         //null! means that it will be set later
-        public User PetUser {get; set; } = null!;
+        public User PetUser { get; set; } = null!;
 
     }
 }
