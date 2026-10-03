@@ -9,10 +9,12 @@ namespace BasicStudyPet.Controllers;
 public class PetController : Controller
 {
     private readonly StudyPetDbContext _context;
+    private readonly ILogger<PetController> _logger;
 
-    public PetController(StudyPetDbContext context)
+    public PetController(StudyPetDbContext context, ILogger<PetController> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     public IActionResult Index()
@@ -51,7 +53,9 @@ public class PetController : Controller
         var user = await _context.Users.FindAsync(userId);
         if (user == null)
         {
+            _logger.LogError("No pet found.");
             return NotFound();
+            
         }
 
         Pet pet = new Pet
@@ -64,7 +68,7 @@ public class PetController : Controller
 
         _context.Pets.Add(pet);
         await _context.SaveChangesAsync();
-
+        _logger.LogInformation("Pet created!");
         return RedirectToAction(nameof(Details), new { id = pet.Id });
     }
 
