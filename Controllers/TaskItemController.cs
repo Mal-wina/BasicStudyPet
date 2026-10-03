@@ -16,13 +16,14 @@ public class TaskItemController : Controller
     {
         List<TaskItem> items = _context.Tasks.ToList();
         var item = items.FirstOrDefault(i => i.Id == id);
-        if (item == null) {
+        if (item == null)
+        {
             return NotFound();
         }
         return View(item);
     }
 
-    
+
     [HttpPost]
     public IActionResult SubmitAnswer(int taskId, string selectedAnswer)
     {
@@ -45,14 +46,25 @@ public class TaskItemController : Controller
         if (answer == task.CorrectAnswer)
         {
             TempData["AnswerFeedback"] = "Correct answer!";
+            var player = _context.Users.Find(3);
+            if (player != null)
+            {
+                var difficulty = _context.Difficulties.Find(task.DifficultyId);
+                if (difficulty != null)
+                {
+                    player.Wallet += difficulty.CoinsGranted;
+                    _context.SaveChanges();
+                }
+
+            }
         }
         else
         {
             TempData["AnswerFeedback"] = "Incorrect answer.";
         }
-        return RedirectToAction("Details", new { id = taskId});
+        return RedirectToAction("Details", new { id = taskId });
     }
-    
+
 
     private TaskItem GetTaskMock()
     {
