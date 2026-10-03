@@ -7,10 +7,12 @@ namespace BasicStudyPet.Controllers;
 public class ModuleController : Controller
 {
     private readonly StudyPetDbContext _context;
+    private readonly ILogger<ModuleController> _logger;
 
-    public ModuleController(StudyPetDbContext context)
+    public ModuleController(StudyPetDbContext context, ILogger<ModuleController> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     
@@ -19,7 +21,10 @@ public class ModuleController : Controller
     {
         var module = _context.Modules.FirstOrDefault(i => i.Id == id);
         if (module == null)
-            return NotFound();
+        {
+            _logger.LogError("[ModuleController] Module not found");
+            return NotFound();   
+        }
 
         module.AllTasks = _context.Tasks
             .Where(task => task.ModuleId == module.Id)

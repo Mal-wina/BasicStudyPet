@@ -53,7 +53,7 @@ public class PetController : Controller
         var user = await _context.Users.FindAsync(userId);
         if (user == null)
         {
-            _logger.LogError("No pet found.");
+            _logger.LogError("[PetController] User not found");
             return NotFound();
             
         }
@@ -79,6 +79,7 @@ public class PetController : Controller
         var pet = _context.Pets.Find(id);
         if (pet == null)
         {
+            _logger.LogError("[PetController] Pet not found");
             return NotFound();
         }
         return View(pet);
@@ -92,6 +93,7 @@ public class PetController : Controller
         var petEntity = _context.Pets.Find(id);
         if (petEntity == null)
         {
+            _logger.LogError("[PetController] Pet not found");
             return NotFound();
         }
 
@@ -111,6 +113,7 @@ public class PetController : Controller
         var pet = _context.Pets.Find(id);
         if (pet == null)
         {
+            _logger.LogError("[PetController] Pet not found");
             return NotFound();
         }
         return View(pet);
@@ -123,6 +126,7 @@ public class PetController : Controller
 
         if (pet == null)
         {
+            _logger.LogError("[PetController] Pet not found");
             return NotFound();
         }
 

@@ -10,15 +10,25 @@ public class HomeController : Controller
 {
 
     private readonly StudyPetDbContext _context;
+    private readonly ILogger<HomeController> _logger;
 
-    public HomeController(StudyPetDbContext context)
+    public HomeController(StudyPetDbContext context, ILogger<HomeController> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     public IActionResult Index()
     { 
         int userId = 3;
+
+        var currentUser = _context.Users.Find(userId);
+
+        if (currentUser == null)
+        {
+            _logger.LogError("[HomeController] User not found");
+            return NotFound();
+        }
 
         var model = new DashboardViewModel
         {    
