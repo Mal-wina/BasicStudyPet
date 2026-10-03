@@ -1,5 +1,6 @@
 using BasicStudyPet.Data;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,14 @@ builder.Services.AddDbContext<StudyPetDbContext>(options =>
 {
     options.UseSqlite(
         builder.Configuration["ConnectionStrings:StudyPetDbContextConnection"]);
+});
+
+builder.Services.AddSerilog((services, LoggerConfiguration) =>
+{
+    LoggerConfiguration
+        .MinimumLevel.Information()
+        .WriteTo.Console()
+        .WriteTo.File($"Logs/app_{DateTime.Now:yyyyMMdd_HHmmss}.log");
 });
 
 var app = builder.Build();
