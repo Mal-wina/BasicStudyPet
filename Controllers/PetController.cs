@@ -1,5 +1,6 @@
 using BasicStudyPet.Data;
 using BasicStudyPet.Models;
+using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BasicStudyPet.Controllers;
@@ -37,17 +38,18 @@ public class PetController : Controller
 
     public IActionResult Create()
     {
-        return View(new Pet());
+        return View(new CreatePetViewModel());
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(string name)
+    public async Task<IActionResult> Create(string name, CreatePetViewModel vm)
     // public async Task<IActionResult> Create(Pet pet)
     {
-        //    if (!ModelState.IsValid)
-        //     {
-        //        return View(pet);
-        //    }
+        if (!ModelState.IsValid)
+        {
+            _logger.LogError("[PetController] Pet name must be between 3 and 20 letters");
+            return View(vm);
+        }
 
         const int userId = 3;
         var user = await _context.Users.FindAsync(userId);

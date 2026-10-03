@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace BasicStudyPet.Models
 {
     public class Pet
@@ -6,6 +8,7 @@ namespace BasicStudyPet.Models
 
         public int UserId { get; set; }
 
+        //Validation is in CreatePetViewModel.cs
         public string Name { get; set; } = "";
 
         public float Weight { get; set; }
