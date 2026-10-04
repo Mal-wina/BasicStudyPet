@@ -57,12 +57,3 @@
     padding: 10px 12px;
     font-size: 15px;
 }
-
-.edit-pet-button {
-    background-color: #E0A93B;
-    color: #15172E;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 16px;
-    cursor: pointer;
-}

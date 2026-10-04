@@ -18,12 +18,12 @@
         <form asp-action="DeleteConfirmed"
         asp-route-id="@Model.Id"
         method="post">
-            <button type="submit" class="delete-btn">Yes, I'm sure</button>
+            <button type="submit" class="all-buttons">Yes, I'm sure</button>
 
             <a asp-controller="Pet"
             asp-action="Details"
             asp-route-id="@Model.Id"
-            class="cancel-delete-btn">
+            class="all-buttons">
             Cancel 
             </a>
         </form>

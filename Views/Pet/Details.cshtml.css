@@ -26,17 +26,3 @@
     justify-content: center;
     gap: 10px;
 }
-
-.pet-options ::deep .edit-pet-btn,
-.pet-options ::deep .delete-pet-btn {
-    margin-top: 10px;
-    display: inline-block;
-    background-color: #E0A93B;
-    color: #15172E;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 16px;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 18px;
-}

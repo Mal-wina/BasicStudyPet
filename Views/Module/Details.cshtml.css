@@ -49,20 +49,6 @@
     margin-bottom: 8px;
 }
 
-.task-card ::deep .task-button {
-    margin-top: auto;
-    background-color: #E0A93B;
-    color: #15172E;
-    border-radius: 5px;
-    padding: 10px 16px;
-    text-decoration: none;
-    font-size: 15px;
-}
-
-.task-card ::deep .task-button:hover {
-    background-color: #F4CE72;
-}
-
 @media (max-width: 900px) {
     .task-list {
         grid-template-columns: 1fr;

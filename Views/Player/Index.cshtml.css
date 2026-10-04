@@ -133,6 +133,15 @@
     background-color: #E0A93B;
 }
 
+.create-pet-button {
+    background-color: #E0A93B;
+    color: #15172E;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
 @media (max-width: 700px) {
     .profile-first-row {
         flex-direction: column;

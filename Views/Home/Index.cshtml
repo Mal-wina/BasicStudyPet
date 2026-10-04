@@ -52,7 +52,7 @@
                 asp-action="FeedPet"
                 asp-route-petId="@Model.CurrentPet.Id"
                 method="post">
-                <button type="submit" class="pet-button">
+                <button type="submit" class="all-buttons">
                 Feed @Model.CurrentPet.Name
                 </button>
             </form>
@@ -62,7 +62,7 @@
             <h2>You don't have a pet yet!</h2>
             <a asp-controller="Pet"
             asp-action="Create"
-            class="pet-button">
+            class="all-buttons">
             Create Pet</a>
         }
         </section> 
@@ -83,7 +83,7 @@
             </div> 
             rank++;
         }
-        <a asp-controller="Leaderboard" asp-action="Index" class="view-more-btn">View more...</a>
+        <a asp-controller="Leaderboard" asp-action="Index" class="all-buttons">View more...</a>
         </section>
 
         <section class="progress-dashboard">
