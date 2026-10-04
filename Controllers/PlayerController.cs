@@ -9,10 +9,14 @@ namespace BasicStudyPet.Controllers;
 public class PlayerController : Controller
 {
     private readonly StudyPetDbContext _context;
+    //Creating logger
+    private readonly ILogger<PlayerController> _logger;
 
-    public PlayerController(StudyPetDbContext context)
+    public PlayerController(StudyPetDbContext context, ILogger<PlayerController> logger)
     {
         _context = context;
+        //Initializing logger
+        _logger = logger;
     }
     public IActionResult Index()
     {
@@ -24,6 +28,7 @@ public class PlayerController : Controller
         
         if(user == null)
         {
+            _logger.LogError("[PlayerController] User not found.");
             return NotFound();
         }
 

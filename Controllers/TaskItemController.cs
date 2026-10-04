@@ -7,17 +7,19 @@ namespace BasicStudyPet.Controllers;
 public class TaskItemController : Controller
 {
     private readonly StudyPetDbContext _context;
+    private readonly ILogger<TaskItemController> _logger;
 
-    public TaskItemController(StudyPetDbContext context)
+    public TaskItemController(StudyPetDbContext context, ILogger<TaskItemController> logger)
     {
         _context = context;
+        _logger = logger;
     }
     public IActionResult Details(int id)
     {
         List<TaskItem> items = _context.Tasks.ToList();
         var item = items.FirstOrDefault(i => i.Id == id);
-        if (item == null)
-        {
+        if (item == null) {
+            _logger.LogError("[TaskItemController] Item not found");
             return NotFound();
         }
         return View(item);
@@ -31,6 +33,7 @@ public class TaskItemController : Controller
 
         if (task == null)
         {
+            _logger.LogError("[TaskItemController] Task not found");
             return NotFound();
         }
 

@@ -1,5 +1,7 @@
 using BasicStudyPet.Data;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
+using Serilog.Events; // Required for LogEventLevel
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,18 @@ builder.Services.AddDbContext<StudyPetDbContext>(options =>
 {
     options.UseSqlite(
         builder.Configuration["ConnectionStrings:StudyPetDbContextConnection"]);
+});
+
+builder.Services.AddSerilog((services, LoggerConfiguration) =>
+{
+    LoggerConfiguration
+        .MinimumLevel.Information()
+        .WriteTo.Console()
+        .WriteTo.File($"Logs/app_{DateTime.Now:yyyyMMdd_HHmmss}.log")
+        //Filter out Information-level EF database execution logs
+        .Filter.ByExcluding(e => e.Properties.TryGetValue("SourceContext", out var value) &&
+                                e.Level == LogEventLevel.Information &&
+                                e.MessageTemplate.Text.Contains("Executed DbCommand"));
 });
 
 var app = builder.Build();

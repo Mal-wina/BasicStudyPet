@@ -1,4 +1,4 @@
-@model BasicStudyPet.Models.Pet
+@model BasicStudyPet.ViewModels.CreatePetViewModel
 
 @{
     ViewData["Title"] = "Create Pet";
@@ -16,7 +16,7 @@
     <div class="form-group">
         <label asp-for="Name">Name your pet</label>
         <input asp-for="Name" placeholder="Enter a name" />
-        <span asp-validation-for="Name"></span>
+        <span asp-validation-for="Name" class="text-danger"></span>
     </div>
 
 
