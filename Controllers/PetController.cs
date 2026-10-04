@@ -20,7 +20,7 @@ public class PetController : Controller
         const int userId = 3;
         var pet = _context.Pets.FirstOrDefault(p => p.UserId == userId);
         if (pet == null)
-            return NotFound();
+            return RedirectToAction("Create");
         return RedirectToAction(nameof(Details), new { id = pet.Id });
     }
 
@@ -28,7 +28,9 @@ public class PetController : Controller
     {
         var pet = _context.Pets.Find(id);
         if (pet == null)
-            return NotFound();
+        {
+            return RedirectToAction("Create");
+        }
         return View(pet);
     }
 
