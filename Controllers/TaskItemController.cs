@@ -65,23 +65,4 @@ public class TaskItemController : Controller
         return RedirectToAction("Details", new { id = taskId });
     }
 
-
-    private TaskItem GetTaskMock()
-    {
-        var task1 = new TaskItem
-        {
-            Id = 1,
-            DifficultyId = 1,
-            ModuleId = 3,
-            CorrectAnswer = "B",
-            Question = "2+2?",
-            Option_1 = "3",
-            Option_2 = "4",
-            Option_3 = "5",
-            Option_4 = "6",
-        };
-
-        return task1;
-    }
-
 }
