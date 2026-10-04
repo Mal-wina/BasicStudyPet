@@ -25,7 +25,7 @@ public class TaskItemController : Controller
         return View(item);
     }
 
-    
+
     [HttpPost]
     public IActionResult SubmitAnswer(int taskId, string selectedAnswer)
     {
@@ -49,31 +49,23 @@ public class TaskItemController : Controller
         if (answer == task.CorrectAnswer)
         {
             TempData["AnswerFeedback"] = "Correct answer!";
+            var player = _context.Users.Find(3);
+            if (player != null)
+            {
+                var difficulty = _context.Difficulties.Find(task.DifficultyId);
+                if (difficulty != null)
+                {
+                    player.Wallet += difficulty.CoinsGranted;
+                    _context.SaveChanges();
+                }
+
+            }
         }
         else
         {
             TempData["AnswerFeedback"] = "Incorrect answer.";
         }
-        return RedirectToAction("Details", new { id = taskId});
-    }
-    
-
-    private TaskItem GetTaskMock()
-    {
-        var task1 = new TaskItem
-        {
-            Id = 1,
-            DifficultyId = 1,
-            ModuleId = 3,
-            CorrectAnswer = "B",
-            Question = "2+2?",
-            Option_1 = "3",
-            Option_2 = "4",
-            Option_3 = "5",
-            Option_4 = "6",
-        };
-
-        return task1;
+        return RedirectToAction("Details", new { id = taskId });
     }
 
 }

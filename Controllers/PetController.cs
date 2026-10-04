@@ -20,10 +20,10 @@ public class PetController : Controller
 
     public IActionResult Index()
     {
-        const int userId = 3;
+        const int userId = 3; // for basic project only
         var pet = _context.Pets.FirstOrDefault(p => p.UserId == userId);
         if (pet == null)
-            return NotFound();
+            return RedirectToAction("Create");
         return RedirectToAction(nameof(Details), new { id = pet.Id });
     }
 
@@ -31,7 +31,9 @@ public class PetController : Controller
     {
         var pet = _context.Pets.Find(id);
         if (pet == null)
-            return NotFound();
+        {
+            return RedirectToAction("Create");
+        }
         return View(pet);
     }
 
@@ -51,7 +53,7 @@ public class PetController : Controller
             return View(vm);
         }
 
-        const int userId = 3;
+        const int userId = 3; // for basic project only
         var user = await _context.Users.FindAsync(userId);
         if (user == null)
         {
@@ -63,7 +65,7 @@ public class PetController : Controller
         Pet pet = new Pet
         {
             Name = name,
-            Weight = 5,
+            Weight = 5, //satrting weight for each pet
             IconUrl = "/images/pet-picture.png",
             UserId = userId
         };
@@ -137,4 +139,30 @@ public class PetController : Controller
 
         return RedirectToAction("Create", "Pet");
     }
+
+    [HttpPost]
+    public IActionResult FeedPet(int petId)
+    {
+        var pet = _context.Pets.Find(petId);
+        if (pet == null)
+            return NotFound();
+
+        var user = _context.Users.Find(pet.UserId);
+        if (user == null)
+            return NotFound();
+
+        if (user.Wallet < 10)
+        {
+            TempData["FeedError"] = "You don't have enough money.";
+            return RedirectToAction("Index", "Home"); //satying on home page
+        }
+
+        user.Wallet -= 10;
+        pet.Weight += 0.1f;
+
+        _context.SaveChanges();
+
+        return RedirectToAction("Index", "Home"); //satying on home page
+    }
+
 }

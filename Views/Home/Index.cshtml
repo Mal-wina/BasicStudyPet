@@ -34,20 +34,27 @@
     <section class="dashboard-grid">
         <section class="pet-main-page">
 
+        @if (TempData["FeedError"] is string feedError)
+        {
+            <p role="alert">@feedError</p>
+        }
+
         @if (Model.CurrentPet != null)
         {
             <img src="/images/pet-picture.png" class="pet-image"alt="Students Pet" />
             <h2>@Model.CurrentPet.Name the Owl</h2>
-            <p class="pet-weight">Weight: @Model.CurrentPet.Weight kg</p>
+            <p class="pet-weight">Weight: @Model.CurrentPet.Weight.ToString("F1") kg</p>
             <p class="feed-cost">
             <i class="bi bi-coin"></i>
             Costs 10 coins
             </p>
             <form asp-controller="Pet"
-                asp-action="Feed"
-                asp-route-id="@Model.CurrentPet.Id"
+                asp-action="FeedPet"
+                asp-route-petId="@Model.CurrentPet.Id"
                 method="post">
-                <button type="button" class="pet-button">Feed @Model.CurrentPet.Name</button>
+                <button type="submit" class="pet-button">
+                Feed @Model.CurrentPet.Name
+                </button>
             </form>
         }
         else
@@ -72,7 +79,7 @@
            <div class="leaderboard-row">
             <span class="rank">@rank.</span>
             <span class="pet-name">@pet.Name</span>
-            <span class="pet-weight-rank">@pet.Weight kg</span>
+            <span class="pet-weight-rank">@pet.Weight.ToString("F1") kg</span>
             </div> 
             rank++;
         }
