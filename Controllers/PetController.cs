@@ -17,7 +17,7 @@ public class PetController : Controller
 
     public IActionResult Index()
     {
-        const int userId = 3;
+        const int userId = 3; // for basic project only
         var pet = _context.Pets.FirstOrDefault(p => p.UserId == userId);
         if (pet == null)
             return RedirectToAction("Create");
@@ -49,7 +49,7 @@ public class PetController : Controller
         //        return View(pet);
         //    }
 
-        const int userId = 3;
+        const int userId = 3; // for basic project only
         var user = await _context.Users.FindAsync(userId);
         if (user == null)
         {
@@ -59,7 +59,7 @@ public class PetController : Controller
         Pet pet = new Pet
         {
             Name = name,
-            Weight = 5,
+            Weight = 5, //satrting weight for each pet
             IconUrl = "/images/pet-picture.png",
             UserId = userId
         };
@@ -144,7 +144,7 @@ public class PetController : Controller
         if (user.Wallet < 10)
         {
             TempData["FeedError"] = "You don't have enough money.";
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Home"); //satying on home page
         }
 
         user.Wallet -= 10;
@@ -152,7 +152,7 @@ public class PetController : Controller
 
         _context.SaveChanges();
 
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Home"); //satying on home page
     }
 
 }
