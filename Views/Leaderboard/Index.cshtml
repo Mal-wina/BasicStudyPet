@@ -8,7 +8,7 @@
     <h1>leaderboard</h1>
     
     @{
-        int rank = (ViewBag.Page - 1) * 10 + 1;
+        int rank = 1;
     }
 
     @foreach (var pet in Model)
@@ -21,22 +21,6 @@
 
         rank++;
     }
-
-        <div class="leaderboard-pages">
-            @if (ViewBag.Page > 1)
-            {
-                <a asp-asp-controller="Leaderboard"
-                asp-action="Index"
-                asp.route-page="@(ViewBag.Page - 1)">Previous</a>
-            }
-
-            @if (ViewBag.HasNextPage)
-            {
-                <a asp-controller="Leaderboard"
-                asp-action="Index"
-                asp-route-page="@(ViewBag.Page + 1)">Next</a>
-            }
-        </div>
 
     </div>
 </section>
