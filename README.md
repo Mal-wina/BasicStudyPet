@@ -9,6 +9,7 @@
 1. Download the project files
 2. Unzip the folder
 3. Open the project folder in Visual Studio Code 
+4. Go to the terminal and make sure youre in the path BasicStudyPet\BasicStudyPet
 4. Run 
 - dotnet restore
 - dotnet run 
