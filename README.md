@@ -13,3 +13,6 @@
 - dotnet restore
 - dotnet run 
 5. Open the localhost URL the terminal provides you 
+
+## Possible issues 
+- if coins are not granted after completing a task delete the StudyPetDatabase.db file and restart the project 
