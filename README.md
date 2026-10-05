@@ -10,10 +10,10 @@
 2. Unzip the folder
 3. Open the project folder in Visual Studio Code 
 4. Go to the terminal and make sure youre in the path BasicStudyPet\BasicStudyPet
-4. Run 
+5. Run 
 - dotnet restore
 - dotnet run 
-5. Open the localhost URL the terminal provides you 
+6. Open the localhost URL the terminal provides you 
 
 ## Possible issues 
 - if coins are not granted after completing a task delete the StudyPetDatabase.db file and restart the project 
