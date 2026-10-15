@@ -4,7 +4,7 @@ using BasicStudyPet.Models;
 
 namespace BasicStudyPet.Data;
 
-public class StudyPetDbContext : IdentityDbContext
+public class StudyPetDbContext : DbContext
 {
     public StudyPetDbContext(DbContextOptions<StudyPetDbContext> options) : base(options)
     {
@@ -13,6 +13,7 @@ public class StudyPetDbContext : IdentityDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+       
         modelBuilder.Entity<Progress>().HasKey(p => new { p.ModuleId, p.UserId });
 
         modelBuilder.Entity<Difficulty>().HasData(
