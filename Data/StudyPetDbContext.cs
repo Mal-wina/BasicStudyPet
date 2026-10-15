@@ -1,9 +1,10 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using BasicStudyPet.Models;
 
 namespace BasicStudyPet.Data;
 
-public class StudyPetDbContext : DbContext
+public class StudyPetDbContext : IdentityDbContext
 {
     public StudyPetDbContext(DbContextOptions<StudyPetDbContext> options) : base(options)
     {

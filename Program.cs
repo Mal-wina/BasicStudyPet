@@ -2,6 +2,7 @@ using BasicStudyPet.Data;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Serilog.Events; // Required for LogEventLevel
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,13 @@ builder.Services.AddDbContext<StudyPetDbContext>(options =>
     options.UseSqlite(
         builder.Configuration["ConnectionStrings:StudyPetDbContextConnection"]);
 });
+
+
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+{
+    options.SignIn.RequireConfirmedAccount = false; // disabled email confirmation for easy testing
+}).AddEntityFrameworkStores<StudyPetDbContext>();
+
 
 builder.Services.AddSerilog((services, LoggerConfiguration) =>
 {
