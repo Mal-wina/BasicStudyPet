@@ -189,3 +189,4 @@
 2026-10-15 13:08:59.210 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Login - null null
 2026-10-15 13:08:59.233 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Login - 404 0 null 23.1736ms
 2026-10-15 13:08:59.249 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5047/Login, Response status code: 404
+2026-10-15 13:32:43.289 +02:00 [INF] Application is shutting down...
