@@ -59,13 +59,13 @@ public class PetController : Controller
         {
             _logger.LogError("[PetController] User not found");
             return NotFound();
-            
+
         }
 
         Pet pet = new Pet
         {
             Name = name,
-            Weight = 5, //satrting weight for each pet
+            WeightGrams = 5, //satrting weight for each pet
             IconUrl = "/images/pet-picture.png",
             UserId = userId
         };
@@ -158,7 +158,7 @@ public class PetController : Controller
         }
 
         user.Wallet -= 10;
-        pet.Weight += 0.1f;
+        pet.WeightGrams += 100;
 
         _context.SaveChanges();
 

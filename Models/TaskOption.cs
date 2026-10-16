@@ -4,7 +4,7 @@ public class TaskOption
 {
     public int Id { get; set; }
 
-    public int taskId { get; set; }
+    public int ModuleTaskId { get; set; }
 
     public ModuleTask ModuleTask { get; set; } = null!;
 

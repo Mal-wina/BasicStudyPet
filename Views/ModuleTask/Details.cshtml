@@ -1,0 +1,41 @@
+@model BasicStudyPet.Models.ModuleTask
+
+@{
+    ViewData["Title"] = "Task";
+    var options = Model.Options.ToList();
+}
+
+<section class="task-details">
+    <h1>Task @Model.Id</h1>
+
+    <div class="task-question">
+        <h2>@Model.Question</h2>
+
+       
+        <form asp-controller="ModuleTask" asp-action="SubmitAnswer" method="post">
+            <input type="hidden" name="taskId" value="@Model.Id" />
+
+            @for (var i = 0; i < options.Count; i++)
+            {
+
+                var option = options[i];
+                var letter = (char)('A' + i);
+                
+                <div class="task-option">
+                    <input type="radio" id="option-@option.Id" name="optionId" value="@option.Id" required />
+                    <label for="@option.Id"> @letter. @option.Text </label>
+                </div>
+            }
+            
+            @if (TempData["AnswerFeedback"] != null)
+            {
+                <p class="answer-feedback">@TempData["AnswerFeedback"]</p>
+            }
+
+            <button type="submit" class="answer-btn">Submit Answer</button>
+        </form>
+    </div>
+</section>
+
+
+
