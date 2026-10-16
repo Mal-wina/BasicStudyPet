@@ -123,6 +123,23 @@
   padding: 14px 24px;
 }
 
+.logout-button{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #F3E8D0;
+  font-size: 18px;
+  padding: 12px 10px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.logout-button:hover {
+  background-color: #2A193F;
+  color: #F1D79C;
+}
+
 /* responsiveness on smaller screens */
 @media (max-width: 900px) {
   .sidebar {
