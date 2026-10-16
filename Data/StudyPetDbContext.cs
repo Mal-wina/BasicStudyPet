@@ -41,12 +41,18 @@ public class StudyPetDbContext : DbContext
     }
 
     public DbSet<User> Users => Set<User>();
-    public DbSet<Progress> ProgressEntries => Set<Progress>();
+    public DbSet<DailyQuest> DailyQuests => Set<DailyQuest>();
+    public DbSet<Quest> Quests => Set<Quest>();
+    public DbSet<FeedingLog> FeedingLog => Set<FeedingLog>();
     public DbSet<Pet> Pets => Set<Pet>();
     public DbSet<Module> Modules => Set<Module>();
-    public DbSet<TaskItem> Tasks => Set<TaskItem>();
+    public DbSet<ModuleTask> Tasks => Set<ModuleTask>();
     public DbSet<Difficulty> Difficulties => Set<Difficulty>();
-
+    public DbSet<Achievement> Achievements => Set<Achievement>();
+    public DbSet<UserAchievement> UserAchievements => Set<UserAchievement>();
+    public DbSet<TaskOption> TaskOptions => Set<TaskOption>();
+    public DbSet<UserQuest> UserQuests => Set<UserQuest>();
+    public DbSet<TaskAttemptLog> TaskAttemptLog => Set<TaskAttemptLog>();
 
 }
 
