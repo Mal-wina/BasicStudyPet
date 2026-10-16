@@ -79,3 +79,4 @@
 2026-10-16 15:16:23.632 +02:00 [INF] Sending file. Request path: 'favicon.ico'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\lcxmepfdh6-{0}-61n19gt1b8-61n19gt1b8.gz'
 2026-10-16 15:16:23.633 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
 2026-10-16 15:16:23.634 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/favicon.ico - 200 5463 image/x-icon 4.6819ms
+2026-10-16 15:20:12.414 +02:00 [INF] Application is shutting down...
