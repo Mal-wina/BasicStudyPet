@@ -16,9 +16,10 @@ public class TaskItemController : Controller
     }
     public IActionResult Details(int id)
     {
-        List<TaskItem> items = _context.Tasks.ToList();
+        List<ModuleTask> items = _context.Tasks.ToList();
         var item = items.FirstOrDefault(i => i.Id == id);
-        if (item == null) {
+        if (item == null)
+        {
             _logger.LogError("[TaskItemController] Item not found");
             return NotFound();
         }
