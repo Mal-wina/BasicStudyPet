@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 
 namespace BasicStudyPet.Models
 {
@@ -8,15 +7,18 @@ namespace BasicStudyPet.Models
 
         public int UserId { get; set; }
 
+        public User User { get; set; } = null!;
+
         //Validation is in CreatePetViewModel.cs
         public string Name { get; set; } = "";
 
-        public float Weight { get; set; }
+        //Grams
+        public int WeightGrams { get; set; }
 
         public string IconUrl { get; set; } = "";
 
-        //null! means that it will be set later
-        public User PetUser { get; set; } = null!;
+
+        public List<FeedingLog> FeedingLog { get; set; } = [];
 
     }
 }
