@@ -1,0 +1,81 @@
+.account-page {
+    position:absolute;
+    inset:0;
+    min-height: 80vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-family: "Cinzel", serif;
+    background-image: url('/images/login-background.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding:320px;
+}
+
+.account-card {
+   
+    max-width: 430px;
+    background-color: #15172E;
+    border: 1px solid #6A4779;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.account-card h1 {
+    color: #F1D79C;
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: "Press Start 2P", cursive;
+    text-shadow: 2px 2px 0 #5B3518;
+}
+
+.account-card p {
+    font-size: 16px;
+    margin: 0;
+}
+
+.account-card a {
+    text-decoration: none;
+    font-weight: 800;
+    color:#A982B8;
+    font-size: 16px;
+    margin: 0;
+}
+
+.back-to-login {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+}
+
+.form-group ::deep label {
+    color: #F1D79C;
+    margin-bottom: 6px;
+}
+
+.remember-me {
+    color: #D9C8A4;
+    margin-bottom: 20px;
+}
+
+.validation-message {
+    color: #E58A8A;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* responsive design */
+
+@media(max-width:800px) {
+    .account-page {
+        justify-content: center;
+        padding: 20px;
+    }
+}
