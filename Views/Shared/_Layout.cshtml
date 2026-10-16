@@ -68,6 +68,23 @@
                     <span>Leaderboard</span>
                 </a>
 
+                <a class="sidebar-link" asp-controller="Achievement"
+                    asp-action="Index">
+                    <i class="bi bi-award-fill"></i>
+                    <span>Achievements</span>
+                </a>
+
+                 <div class="streak-card">
+                    <img src="/images/footer-books.png"
+                    alt="Picture of books and lanterns"
+                    class="footer-image" />
+                    <h3>Study Streak</h3>
+                    <div class="streak-content">
+                        <p class="streak-number">0</p>
+                        @*<p class="streak-number"> @Model.CurrentStreak </p> *@
+                        <p class="streak-days">Days!</p>
+                    </div>
+                 </div>
                 <form asp-controller="Account" 
                     asp-action="Logout" method="post"
                     class="logout">
@@ -79,11 +96,7 @@
             </nav>
         </div>
         
-        <footer class="sidebar-footer">
-        <img src="/images/footer-books.png"
-            alt="Picture of books and lanterns"
-            class="footer-image" />
-        </footer>
+        
     </aside>
 
     

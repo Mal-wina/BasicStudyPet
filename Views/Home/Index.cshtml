@@ -31,61 +31,99 @@
         </div>
     </section>
 
-    <section class="dashboard-grid">
-        <section class="pet-main-page">
+    <section class="dashboard-top-row">
+            <section class="pet-main-page">
 
-        @if (TempData["FeedError"] is string feedError)
-        {
-            <p role="alert">@feedError</p>
-        }
+            @if (TempData["FeedError"] is string feedError)
+            {
+                <p role="alert">@feedError</p>
+            }
 
-        @if (Model.CurrentPet != null)
-        {
-            <img src="/images/pet-picture.png" class="pet-image"alt="Students Pet" />
-            <h2>@Model.CurrentPet.Name the Owl</h2>
-            <p class="pet-weight">Weight: @Model.CurrentPet.Weight.ToString("F1") kg</p>
-            <p class="feed-cost">
-            <i class="bi bi-coin"></i>
-            Costs 10 coins
-            </p>
-            <form asp-controller="Pet"
-                asp-action="FeedPet"
-                asp-route-petId="@Model.CurrentPet.Id"
-                method="post">
-                <button type="submit" class="all-buttons">
-                Feed @Model.CurrentPet.Name
-                </button>
-            </form>
-        }
-        else
-        {
-            <h2>You don't have a pet yet!</h2>
-            <a asp-controller="Pet"
-            asp-action="Create"
-            class="all-buttons">
-            Create Pet</a>
-        }
+            @if (Model.CurrentPet != null)
+            {
+                <img src="/images/pet-picture.png" class="pet-image"alt="Students Pet" />
+                <h2>@Model.CurrentPet.Name the Owl</h2>
+                <p class="pet-weight">Weight: @Model.CurrentPet.Weight.ToString("F1") kg</p>
+                <p class="feed-cost">
+                <i class="bi bi-coin"></i>
+                    Costs 10 coins
+                </p>
+                <form asp-controller="Pet"
+                    asp-action="FeedPet"
+                    asp-route-petId="@Model.CurrentPet.Id"
+                    method="post">
+                    <button type="submit" class="all-buttons">
+                        Feed @Model.CurrentPet.Name
+                    </button>
+                </form>
+            }
+            else
+            {
+                <h2>You don't have a pet yet!</h2>
+                <a asp-controller="Pet"
+                asp-action="Create"
+                class="all-buttons">
+                Create Pet</a>
+            }
         </section> 
-
         <section class="leaderboard-dashboard">
-        <h2>Leaderboard</h2>
+            <h2>Leaderboard</h2>
 
-        @{
-            int rank = 1;
-        }
+            @{
+                int rank = 1;
+            }
 
-        @foreach (var pet in Model.TopPets)
-        {
-           <div class="leaderboard-row">
-            <span class="rank">@rank.</span>
-            <span class="pet-name">@pet.Name</span>
-            <span class="pet-weight-rank">@pet.Weight.ToString("F1") kg</span>
-            </div> 
+            @foreach (var pet in Model.TopPets)
+            {
+                <div class="leaderboard-row">
+                    <span class="rank">@rank.</span>
+                    <span class="pet-name">@pet.Name</span>
+                    <span class="pet-weight-rank">@pet.Weight.ToString("F1") kg</span>
+                </div> 
             rank++;
         }
-        <a asp-controller="Leaderboard" asp-action="Index" class="all-buttons">View more...</a>
-        </section>
+            <a asp-controller="Leaderboard" asp-action="Index" class="all-buttons">View more...</a>
+        </section>    
+    </section>
+    <section class="dashboard-bottom-row">
+        
+        <section class="daily-quests-dashboard">
+            <h2>Daily Quests</h2>
+            <div class="quest-item">
+                <img src="/images/module-quest.png" class="quest-picture" alt="quest-picture"/>
+                <div class="quest-info">
+                    <p class="quest-title">Complete 1 Module</p>
+                    <p class="quest-progress">1 / 2 done</p>
+                </div>
+                <span class="quest-reward">+20
+                    <i class="bi bi-coin"></i>
+                </span>
+            </div>
+       
+            <div class="quest-item">
+                <img src="/images/module-quest.png" class="quest-picture" alt="quest-picture"/>
+                <div class="quest-info">
+                    <p class="quest-title">Feed Your Pet</p>
+                    <p class="quest-progress">1 / 2 done</p>
+                </div>
+                <span class="quest-reward">+10
+                    <i class="bi bi-coin"></i>
+                </span>
+            </div>
 
+
+            <div class="quest-item">
+                <img src="/images/module-quest.png" class="quest-picture" alt="quest-picture"/>
+                <div class="quest-info">
+                    <p class="quest-title">Study Daily</p>
+                    <p class="quest-progress">1 / 1 done</p>
+                </div>
+                <span class="quest-reward">+10
+                    <i class="bi bi-coin"></i>
+                </span>
+            </div>
+        </section>
+        
         <section class="progress-dashboard">
         <h2>Progress in Your Journey</h2>
 
@@ -105,6 +143,33 @@
                     style="width: @(progressPercent)%">
                 </div>
             </div>
+        </section>
+
+        <section class="achievements-dashboard">
+        <h2>Achievements</h2>
+
+
+        <div class="achievement-list">
+            <div class="achievement">
+                <img src="/images/achievement1.png" alt="Achievement badge" />
+                <h3>First Steps</h3>
+                <p>Create Your Pet</p>
+            </div>
+
+
+            <div class="achievement">
+                <img src="/images/achievement2.png" alt="Achievement badge" />
+                <h3>Consistent Master</h3>
+                <p>Complete a Quest</p>
+            </div>
+
+
+            <div class="achievement">
+                <img src="/images/achievement3.png" alt="Achievement badge" />
+                <h3>Consistent Master</h3>
+                <p>Complete a Quest</p>
+            </div>
+        </div>
         </section>
     </section>
 </section>
