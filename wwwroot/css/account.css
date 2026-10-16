@@ -36,10 +36,13 @@
 
 .account-card a {
     text-decoration: none;
-    font-weight: 800;
-    color:#A982B8;
     font-size: 16px;
     margin: 0;
+}
+
+.back-to-login a {
+    color:#A982B8;
+    font-weight: 800;
 }
 
 .back-to-login {
