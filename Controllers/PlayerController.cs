@@ -23,10 +23,10 @@ public class PlayerController : Controller
         int userId = 3;
 
         var user = _context.Users
-        .Include(u => u.UserPet)
+        .Include(u => u.Pet)
         .FirstOrDefault(u => u.Id == userId);
-        
-        if(user == null)
+
+        if (user == null)
         {
             _logger.LogError("[PlayerController] User not found.");
             return NotFound();

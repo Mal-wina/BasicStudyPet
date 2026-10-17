@@ -1,6 +1,8 @@
 using BasicStudyPet.Models;
 using BasicStudyPet.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.IO.Compression;
 
 namespace BasicStudyPet.Controllers;
 
@@ -15,18 +17,22 @@ public class ModuleController : Controller
         _logger = logger;
     }
 
-    
+
 
     public IActionResult Details(int id)
     {
-        var module = _context.Modules.FirstOrDefault(i => i.Id == id);
+        var module = _context.Modules
+        .Include(m => m.AllTasks)
+        .ThenInclude(t => t.Options)
+        .FirstOrDefault(i => i.Id == id);
+
         if (module == null)
         {
             _logger.LogError("[ModuleController] Module not found");
-            return NotFound();   
+            return NotFound();
         }
 
-        module.AllTasks = _context.Tasks
+        module.AllTasks = _context.ModuleTasks
             .Where(task => task.ModuleId == module.Id)
             .ToList();
 

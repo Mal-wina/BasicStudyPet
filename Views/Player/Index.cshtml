@@ -1,15 +1,15 @@
 @model BasicStudyPet.Models.User
 @{
-    ViewData["Title"] ="Profile";
+    ViewData["Title"] = "Profile";
 
     int completedModules = ViewBag.CompletedModules;
     int totalModules = ViewBag.TotalModules;
 
     double progressPercent = 0;
 
-    if(totalModules > 0)
+    if (totalModules > 0)
     {
-        progressPercent = (double)completedModules/totalModules * 100;
+        progressPercent = (double)completedModules / totalModules * 100;
     }
 }
 
@@ -19,7 +19,7 @@
 
     <div class="profile-info">
         <div class="profile-first-row">
-            <img src="/images/profile-placeholder.png" class="profile-picture" alt="Profile picture"/>
+            <img src="/images/profile-placeholder.png" class="profile-picture" alt="Profile picture" />
             <h2>@Model.Nickname</h2>
         </div>
         
@@ -27,12 +27,12 @@
             <div class="profile-pet">
                 <h3>Pet</h3>
                 <div class="profile-content">
-                    @if(Model.UserPet != null)
+                    @if (Model.Pet != null)
                     {
-                    <img src="/images/pet-picture.png" class="profile-pet-picture" alt="Owl" />
+                        <img src="/images/pet-picture.png" class="profile-pet-picture" alt="Owl" />
 
-                    <h3>@Model.UserPet.Name the Owl</h3>
-                    <p>Weight: @Model.UserPet.Weight.ToString("F1") KG</p>
+                        <h3>@Model.Pet.Name the Owl</h3>
+                        <p>Weight: @Model.Pet.WeightGrams.ToString("F1") KG</p>
                     }
                     else
                     {
@@ -65,6 +65,6 @@
                         <div class="profile-progress-bar" style="width: @(progressPercent)%"></div>
                     </div>
                 </div>
-            </div> 
-    </div>
-</section>
+            </div>
+        </div>
+    </section>

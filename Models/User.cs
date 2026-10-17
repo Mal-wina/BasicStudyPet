@@ -6,17 +6,23 @@ namespace BasicStudyPet.Models
     {
 
         public int Id { get; set; }
+
+        public string Email { get; set; } = "";
         public string Nickname { get; set; } = "";
-        public Role Role { get; set; } = Role.USER;
+        public string PasswordHash { get; set; } = "";
+        public Role Role { get; set; } = Role.User;
+        public int Wallet { get; set; }
+        public int Streak { get; set; }
+        public int LongestStreak { get; set; }
+        public DateOnly? LastActiveDate { get; set; }
 
-        public int Wallet { get; set; } = 0;
 
-        public DateTime? time_of_last_completed_task { get; set; }
 
-        public Pet? UserPet { get; set; }
+        public Pet Pet { get; set; } = null!;
+        public List<TaskAttemptLog> TaskAttempts { get; set; } = [];
+        public List<UserQuest> Quests { get; set; } = [];
+        public List<UserAchievement> Achievements { get; set; } = [];
 
-        //Each module has its own progress for each user, so we need a list of progress for each user
-        public List<Progress> AllProgress { get; set; } = [];
     }
 }
 

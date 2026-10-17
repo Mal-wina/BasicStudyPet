@@ -1,7 +1,7 @@
 @model List<BasicStudyPet.Models.Pet>
 
 @{
-    ViewData["Title"] ="Leaderboard";
+    ViewData["Title"] = "Leaderboard";
 }
 
 <section class="leaderboard">
@@ -16,11 +16,11 @@
         <div class="leaderboard-tier">
             <span class="leaderboard-rank">@rank</span>
             <span class="leaderboard-name">@pet.Name</span>
-            <span class="leaderboard-weight">@pet.Weight.ToString("F1") kg</span>
+            <span class="leaderboard-weight">@pet.WeightGrams.ToString("F1") kg</span>
         </div>
 
         rank++;
     }
 
-    </div>
+</div>
 </section>
