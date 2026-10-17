@@ -270,6 +270,70 @@
     font-size: 19px;
 }
 
+.achievements-dashboard {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.achievement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.achievement {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 8px 10px;
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
+    border-radius: 7px;
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.achievement-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    background-color: #32214F;
+    border: 1px solid #6A4779;
+    border-radius: 50%;
+}
+
+.achievement-icon img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.achievement h3 {
+    margin: 0 0 4px;
+    color: #F1D79C;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.achievement p {
+    margin: 0;
+    color: #B8A8C9;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.achievement-info {
+    min-width: 0;
+    flex: 1;
+}
+
 
 /* responsive on different screens */
 
