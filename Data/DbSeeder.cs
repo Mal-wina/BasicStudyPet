@@ -66,7 +66,6 @@ public static class DbSeeder
                 {
                     Name = "Tortellini",
                     WeightGrams = 4300,
-                    IconUrl = "/images/pet-picture.png"
                 }
             };
 
@@ -79,7 +78,6 @@ public static class DbSeeder
                 {
                     Name = "Tagliatelle",
                     WeightGrams = 2300,
-                    IconUrl = "/images/pet-picture.png"
                 }
             };
 
@@ -93,7 +91,6 @@ public static class DbSeeder
                     UserId = 3,
                     Name = "Fusilli",
                     WeightGrams = 10200,
-                    IconUrl = "/images/pet-picture.png"
                 }
             };
 

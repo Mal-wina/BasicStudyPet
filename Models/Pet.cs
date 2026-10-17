@@ -15,7 +15,7 @@ namespace BasicStudyPet.Models
         //Grams
         public int WeightGrams { get; set; }
 
-        public string IconUrl { get; set; } = "";
+        public PetType PetType { get; set; }
 
 
         public List<FeedingLog> FeedingLog { get; set; } = [];

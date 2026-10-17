@@ -66,7 +66,6 @@ public class PetController : Controller
         {
             Name = name,
             WeightGrams = 5, //satrting weight for each pet
-            IconUrl = "/images/pet-picture.png",
             UserId = userId
         };
 
