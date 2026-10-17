@@ -41,7 +41,7 @@
 
         @if (Model.CurrentPet != null)
         {
-            <img src="/images/@Model.CurrentPet.Type" class="pet-image"alt="Students Pet" />
+            <img src="/images/@(Model.CurrentPet.Type).png" class="pet-image"alt="Students Pet" />
             <h2>@Model.CurrentPet.Name the @Model.CurrentPet.Type</h2>
             <p class="pet-weight">Weight: @Model.CurrentPet.Weight.ToString("F1") kg</p>
             <p class="feed-cost">

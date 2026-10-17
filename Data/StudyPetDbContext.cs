@@ -7,7 +7,7 @@ public class StudyPetDbContext : DbContext
 {
     public StudyPetDbContext(DbContextOptions<StudyPetDbContext> options) : base(options)
     {
-        Database.EnsureCreated(); //We use this before we setup migrations
+        //Database.EnsureCreated(); //We use this before we setup migrations
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
