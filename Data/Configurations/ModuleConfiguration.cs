@@ -14,6 +14,6 @@ public class ModuleConfiguration : IEntityTypeConfiguration<Module>
         m.Property(x => x.Name).HasMaxLength(100);
         m.Property(x => x.Description).HasMaxLength(1000);
 
-        m.HasQueryFilter(x => x.DeletedAt == null);   // soft-deleted modules hidden
+        m.HasQueryFilter(x => x.DeletedAt == null);   // soft deleted modules hidden
     }
 }

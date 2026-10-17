@@ -12,7 +12,7 @@ public class TaskAttemptLogConfiguration : IEntityTypeConfiguration<TaskAttemptL
         t.HasOne(x => x.User)
          .WithMany(x => x.TaskAttempts)
          .HasForeignKey(x => x.UserId)
-         .OnDelete(DeleteBehavior.Cascade);   // account deleted → its attempts go too
+         .OnDelete(DeleteBehavior.Cascade); 
 
         t.HasOne(x => x.ModuleTask)
          .WithMany()
