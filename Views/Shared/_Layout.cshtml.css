@@ -100,7 +100,7 @@
 }
 
 .streak-card {
-  margin: 100px 0 13px 0;
+  margin: 75px 0 13px 0;
   border-radius: 5px;
   padding: 16px 10px;
   text-align: center;
@@ -166,7 +166,6 @@
   background: none;
   border: none;
 }
-
 
 /* main page content */
 .page-content{
