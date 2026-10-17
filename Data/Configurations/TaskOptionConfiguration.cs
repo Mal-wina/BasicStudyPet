@@ -15,7 +15,7 @@ public class TaskOptionConfiguration : IEntityTypeConfiguration<TaskOption>
          .HasForeignKey(x => x.ModuleTaskId)
          .OnDelete(DeleteBehavior.Cascade);
 
-        // soft-deleted options are hidden from normal queries
+
         t.HasQueryFilter(x => x.DeletedAt == null);
     }
 }
