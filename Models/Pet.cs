@@ -18,5 +18,6 @@ namespace BasicStudyPet.Models
         //null! means that it will be set later
         public User PetUser { get; set; } = null!;
 
+
     }
 }
