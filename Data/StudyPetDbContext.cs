@@ -7,37 +7,29 @@ public class StudyPetDbContext : DbContext
 {
     public StudyPetDbContext(DbContextOptions<StudyPetDbContext> options) : base(options)
     {
-        Database.EnsureCreated(); //We use this before we setup migrations
+
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        //modelBuilder.Entity<Progress>().HasKey(p => new { p.ModuleId, p.UserId });
-
-        modelBuilder.Entity<Difficulty>().HasData(
-            new Difficulty { Id = 1, DifficultyLevel = DifficultyLevel.Easy, CoinsGranted = 10 },
-            new Difficulty { Id = 2, DifficultyLevel = DifficultyLevel.Medium, CoinsGranted = 20 },
-            new Difficulty { Id = 3, DifficultyLevel = DifficultyLevel.Hard, CoinsGranted = 30 }
-        );
 
         modelBuilder.Entity<Module>().HasData(
-            new Module { Id = 1 },
-            new Module { Id = 2 },
-            new Module { Id = 3 },
-            new Module { Id = 4 },
-            new Module { Id = 5 },
-            new Module { Id = 6 },
-            new Module { Id = 7 },
-            new Module { Id = 8 },
-            new Module { Id = 9 },
-            new Module { Id = 10 },
-            new Module { Id = 11 },
-            new Module { Id = 12 }
+            new Module { Id = 1, Name = "Frequently Asked Questions" },
+            new Module { Id = 2, Name = "Introduction" },
+            new Module { Id = 3, Name = "Model View Controller (MVC)" },
+            new Module { Id = 4, Name = "MVC continued" },
+            new Module { Id = 5, Name = "Database and Entity Framework" },
+            new Module { Id = 6, Name = "Entity Framework continued" },
+            new Module { Id = 7, Name = "Error handling, logging forms, and input validation" },
+            new Module { Id = 8, Name = "Accessibility and Usability" },
+            new Module { Id = 9, Name = "How to work with AI" },
+            new Module { Id = 10, Name = "React building components" },
+            new Module { Id = 11, Name = "React with HTTP GET and conditional rendering" },
+            new Module { Id = 12, Name = "React with HTTP POST, PUT and DELETE" }
         );
 
-        modelBuilder.Entity<ModuleTask>().HasData(
-
-        );
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(StudyPetDbContext).Assembly);
     }
 
     public DbSet<User> Users => Set<User>();

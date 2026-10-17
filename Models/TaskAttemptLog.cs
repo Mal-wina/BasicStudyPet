@@ -1,4 +1,3 @@
-
 namespace BasicStudyPet.Models;
 
 public class TaskAttemptLog
@@ -8,9 +7,15 @@ public class TaskAttemptLog
 
     public int UserId { get; set; }
 
-    public int ModuleTaskId { get; set; }
+    public User User { get; set; } = null!;
 
-    public int TaskOptionId { get; set; }
+    public int? ModuleTaskId { get; set; }
+
+    public ModuleTask? ModuleTask { get; set; }
+
+    public int? TaskOptionId { get; set; }
+
+    public TaskOption? TaskOption { get; set; }
 
     public bool IsCorrect { get; set; }
 

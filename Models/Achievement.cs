@@ -11,5 +11,5 @@ public class Achievement
     public int TargetValue { get; set; }
     public DateTime? DeletedAt { get; set; }
 
-    List<UserAchievement> EarnedBy { get; set; } = [];
+    public List<UserAchievement> EarnedBy { get; set; } = [];
 }

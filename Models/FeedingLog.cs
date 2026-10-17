@@ -8,6 +8,8 @@ public class FeedingLog
 
     public int PetId { get; set; }
 
+    public Pet Pet { get; set; } = null!;
+
     public int CoinsSpent { get; set; }
 
     public int WeightGained { get; set; }

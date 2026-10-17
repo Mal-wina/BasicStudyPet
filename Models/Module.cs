@@ -7,7 +7,7 @@ namespace BasicStudyPet.Models
 
         public string Name { get; set; } = "";
 
-        public string? description { get; set; }
+        public string? Description { get; set; }
 
         public DateTime? DeletedAt { get; set; }
 

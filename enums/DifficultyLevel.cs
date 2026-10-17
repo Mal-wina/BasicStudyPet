@@ -1,4 +1,4 @@
-
+namespace BasicStudyPet.Enums;
 
 public enum DifficultyLevel
 {

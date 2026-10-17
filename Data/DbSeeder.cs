@@ -53,12 +53,15 @@ public static class DbSeeder
             };
 
             db.TaskOptions.AddRange(option1, option2, option3, option4);
+            await db.SaveChangesAsync();
         }
 
         if (!await db.Users.AnyAsync())
         {
             var user = new User
             {
+                Email = "example1@example.com",
+                PasswordHash = "example",
                 Nickname = "Calypso",
                 Role = Role.User,
                 Wallet = 30,
@@ -71,6 +74,8 @@ public static class DbSeeder
 
             var user2 = new User
             {
+                Email = "example2@example.com",
+                PasswordHash = "example",
                 Nickname = "Poseidon",
                 Role = Role.User,
                 Wallet = 25,
@@ -83,12 +88,13 @@ public static class DbSeeder
 
             var user3 = new User
             {
+                Email = "example3@example.com",
+                PasswordHash = "example",
                 Nickname = "Zeus",
                 Role = Role.User,
                 Wallet = 930,
                 Pet = new Pet
                 {
-                    UserId = 3,
                     Name = "Fusilli",
                     WeightGrams = 10200,
                 }

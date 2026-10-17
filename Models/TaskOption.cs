@@ -14,6 +14,6 @@ public class TaskOption
 
     public DateTime? DeletedAt { get; set; }
 
-    List<TaskAttemptLog> Attempts { get; set; } = [];
+    public List<TaskAttemptLog> Attempts { get; set; } = [];
 
 }

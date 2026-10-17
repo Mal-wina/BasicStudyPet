@@ -12,5 +12,5 @@ public class Quest
     public QuestType QuestType { get; set; }
     public bool IsActive { get; set; } = true;
 
-    List<DailyQuest> DailyQuests { get; set; } = [];
+    public List<DailyQuest> DailyQuests { get; set; } = [];
 }
