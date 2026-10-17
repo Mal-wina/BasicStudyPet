@@ -1,3 +1,4 @@
+using BasicStudyPet.Enums;
 
 namespace BasicStudyPet.Models
 {
