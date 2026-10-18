@@ -44,7 +44,7 @@ public class PetController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(string name, CreatePetViewModel vm)
+    public async Task<IActionResult> Create(CreatePetViewModel vm)
     // public async Task<IActionResult> Create(Pet pet)
     {
         if (!ModelState.IsValid)
@@ -64,10 +64,11 @@ public class PetController : Controller
 
         Pet pet = new Pet
         {
-            Name = name,
+            Name = vm.Name,
+            Type = vm.Type!.Value,
             Weight = 5, //satrting weight for each pet
-            IconUrl = "/images/pet-picture.png",
-            UserId = userId
+            IconUrl = $"/images/{vm.Type}.png",
+            UserId = userId,
         };
 
         _context.Pets.Add(pet);
