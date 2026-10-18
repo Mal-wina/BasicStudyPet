@@ -21,5 +21,6 @@ namespace BasicStudyPet.Models
 
         public List<FeedingLog> FeedingLog { get; set; } = [];
 
+
     }
 }
