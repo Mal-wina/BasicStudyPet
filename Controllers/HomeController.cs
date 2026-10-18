@@ -19,7 +19,7 @@ public class HomeController : Controller
     }
 
     public IActionResult Index()
-    { 
+    {
         int userId = 3;
 
         var currentUser = _context.Users.Find(userId);
@@ -31,12 +31,12 @@ public class HomeController : Controller
         }
 
         var model = new DashboardViewModel
-        {    
+        {
             CurrentUser = _context.Users.Find(userId),
 
             CurrentPet = _context.Pets.FirstOrDefault(p => p.UserId == userId),
 
-            TopPets = _context.Pets.OrderByDescending(p => p.Weight)
+            TopPets = _context.Pets.OrderByDescending(p => p.WeightGrams)
                         .Take(3).ToList(),
             Modules = _context.Modules.OrderBy(m => m.Id).ToList(),
             CompletedModules = 5,
@@ -44,7 +44,7 @@ public class HomeController : Controller
         };
 
         return View(model);
-    }   
+    }
 
     public IActionResult Privacy()
     {

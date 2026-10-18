@@ -5,11 +5,13 @@ namespace BasicStudyPet.Models
 
         public int Id { get; set; }
 
-        public int CoinsGranted { get; set; }
+        public string Name { get; set; } = "";
 
-        public List<TaskItem> AllTasks { get; set; } = [];
+        public string? Description { get; set; }
 
-        public List<Progress> AllProgress { get; set; } = [];
+        public DateTime? DeletedAt { get; set; }
+
+        public List<ModuleTask> AllTasks { get; set; } = [];
 
     }
 }

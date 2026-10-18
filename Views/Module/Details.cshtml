@@ -19,22 +19,19 @@
             @foreach (var task in Model.AllTasks)
             {
                 <div class="task-card">
-                            <h3>Task @task.Id</h3>
-                            <p>@task.Question</p>
-                            <ul>
-                                <li>@task.Option_1</li>
-                                <li>@task.Option_2</li>
-                                <li>@task.Option_3</li>
-                                <li>@task.Option_4</li>
-                            </ul>
-                            <a asp-controller="TaskItem"
-                                asp-action="Details"
-                                asp-route-id="@task.Id"
-                                class="all-buttons">
-                                View task
-                            </a>
-                        </div>
-                    }
+                    <h3>Task @task.Id</h3>
+                    <p>@task.Question</p>
+                    <ul>
+                        @foreach (var option in task.Options)
+                        {
+                            <li>@option.Text</li>
+                        }
+                    </ul>
+                    <a asp-controller="ModuleTask" asp-action="Details" asp-route-id="@task.Id" class="all-buttons">
+                        View task
+                    </a>
                 </div>
             }
+        </div>
+    }
 </section>

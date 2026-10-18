@@ -7,11 +7,11 @@ namespace BasicStudyPet.Models
 
         public int Id { get; set; }
 
-        public int DifficultyLevel { get; set; }
+        public DifficultyLevel DifficultyLevel { get; set; }
 
         public int CoinsGranted { get; set; }
 
-        public List<TaskItem> AllTasks { get; set; } = [];
+        public List<ModuleTask> AllTasks { get; set; } = [];
 
     }
 }

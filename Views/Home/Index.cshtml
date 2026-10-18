@@ -10,24 +10,21 @@
 
         <div class="modules">
 
-        @foreach (var module in Model.Modules)
-        {
-            <a asp-controller="Module"
-                asp-action="Details"
-                asp-route-id="@module.Id"
-                class="module-card">
+            @foreach (var module in Model.Modules)
+            {
+                <a asp-controller="Module" asp-action="Details" asp-route-id="@module.Id" class="module-card">
             
 
-            <span class="module-number">@module.Id</span>
-            <i class="bi bi-code-slash"></i>
-            <p>Module</p>
-            </a>
-        }
+                    <span class="module-number">@module.Id</span>
+                    <i class="bi bi-code-slash"></i>
+                    <p>Module</p>
+                </a>
+            }
         
         </div>
 
         <div class="module-picture">
-        <img src="/images/module-wolf.png" alt="Picture of wolf and a castle" />
+            <img src="/images/module-wolf.png" alt="Picture of wolf and a castle" />
         </div>
     </section>
 
@@ -127,20 +124,20 @@
         <section class="progress-dashboard">
         <h2>Progress in Your Journey</h2>
 
-        <img src="/images/progress-books.png" class="progress-picture" alt="A picture of books"/>
+                <img src="/images/progress-books.png" class="progress-picture" alt="A picture of books" />
 
-        <p> @Model.CompletedModules/@Model.TotalModules Modules Completed</p>
+                <p> @Model.CompletedModules/@Model.TotalModules Modules Completed</p>
 
-        @{
-            double progressPercent = 0;
-            if (Model.TotalModules > 0)
-            {
-                progressPercent = (double)Model.CompletedModules / Model.TotalModules * 100;
-            }
-        }
-            <div class="player-progress">
-                <div class="progress-bar"
-                    style="width: @(progressPercent)%">
+                @{
+                    double progressPercent = 0;
+                    if (Model.TotalModules > 0)
+                    {
+                        progressPercent = (double)Model.CompletedModules / Model.TotalModules * 100;
+                    }
+                }
+                <div class="player-progress">
+                    <div class="progress-bar" style="width: @(progressPercent)%">
+                    </div>
                 </div>
                 </div>
             </section>

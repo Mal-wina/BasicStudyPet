@@ -8,27 +8,23 @@
     <h1>Your Pet</h1>
     
     <div class="pet-details-info">
-        <img src="/images/pet-picture.png" class="profile-pet-picture" alt="Owl" />
+        <img src="/images/@(Model.PetType).png" class="profile-pet-picture" alt="Owl" />
 
         <h2>@Model.Name</h2>
 
-        <p>Weight: @Model.Weight.ToString("F1") KG</p>
+        <p>Weight: @Model.WeightGrams.ToString("F1") KG</p>
+
+        <p>Type: @Model.PetType</p>
 
         <div class="pet-options">
 
-            <a asp-controller="Pet"
-            asp-action="Edit"
-            asp-route-id="@Model.Id"
-            class="all-buttons">
-            Edit Pet 
+            <a asp-controller="Pet" asp-action="Edit" asp-route-id="@Model.Id" class="all-buttons">
+                Edit Pet
             </a>
 
-            <a asp-controller="Pet"
-            asp-action="Delete"
-            asp-route-id="@Model.Id"
-            class="all-buttons">
-            Delete Pet 
-            </a> 
+            <a asp-controller="Pet" asp-action="Delete" asp-route-id="@Model.Id" class="all-buttons">
+                Delete Pet
+            </a>
         </div>
     </div>
 </section>

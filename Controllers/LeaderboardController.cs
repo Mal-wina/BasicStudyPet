@@ -16,7 +16,7 @@ namespace BasicStudyPet.Controllers
         public IActionResult Index()
         {
             var pets = _context.Pets
-            .OrderByDescending(p => p.Weight)
+            .OrderByDescending(p => p.WeightGrams)
             .ThenBy(p => p.Id)
             .ToList();
 

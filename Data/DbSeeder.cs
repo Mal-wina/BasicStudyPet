@@ -8,24 +8,51 @@ public static class DbSeeder
     public static async Task SeedAsync(StudyPetDbContext db)
     {
 
-        if (!await db.Tasks.AnyAsync())
+        if (!await db.ModuleTasks.AnyAsync())
         {
-            db.Tasks.AddRange(
-                new TaskItem
+            db.ModuleTasks.AddRange(
+                new ModuleTask
                 {
                     ModuleId = 1,
                     DifficultyId = 2,
-                    Question = "What is the '.gitignore' file used for",
-                    CorrectAnswer = "A file that defines which folders and files that should be excluded from git version control",
-                    Option_1 = "It is a Git config file that defines which users to ignore",
-                    Option_2 = "It defines the files that will be deleted from your computer when the program runs",
-                    Option_3 = "Used to set secret environment variables that other contributors should not see",
-                    Option_4 = "A file that defines which folders and files that should be excluded from git version control"
+                    Question = "What is the '.gitignore' file used for"
                 }
             );
+            await db.SaveChangesAsync();
+        }
 
 
+        if (!await db.TaskOptions.AnyAsync())
+        {
+            var option1 = new TaskOption
+            {
+                ModuleTaskId = 1,
+                Text = "A file that defines which folders and files that should be excluded from git version control",
+                IsCorrect = true,
+            };
 
+            var option2 = new TaskOption
+            {
+                ModuleTaskId = 1,
+                Text = "Used to set secret environment variables that other contributors should not see",
+                IsCorrect = false,
+            };
+
+            var option3 = new TaskOption
+            {
+                ModuleTaskId = 1,
+                Text = "It defines the files that will be deleted from your computer when the program runs",
+                IsCorrect = false,
+            };
+
+            var option4 = new TaskOption
+            {
+                ModuleTaskId = 1,
+                Text = "It is a Git config file that defines which users to ignore",
+                IsCorrect = false,
+            };
+
+            db.TaskOptions.AddRange(option1, option2, option3, option4);
             await db.SaveChangesAsync();
         }
 
@@ -33,44 +60,43 @@ public static class DbSeeder
         {
             var user = new User
             {
+                Email = "example1@example.com",
+                PasswordHash = "example",
                 Nickname = "Calypso",
-                Role = Role.USER,
+                Role = Role.User,
                 Wallet = 30,
-                time_of_last_completed_task = DateTime.Now,
-                UserPet = new Pet
+                Pet = new Pet
                 {
                     Name = "Tortellini",
-                    Weight = 4.3f,
-                    IconUrl = "/images/pet-picture.png"
+                    WeightGrams = 4300,
                 }
             };
 
             var user2 = new User
             {
+                Email = "example2@example.com",
+                PasswordHash = "example",
                 Nickname = "Poseidon",
-                Role = Role.USER,
+                Role = Role.User,
                 Wallet = 25,
-                time_of_last_completed_task = DateTime.Now,
-                UserPet = new Pet
+                Pet = new Pet
                 {
                     Name = "Tagliatelle",
-                    Weight = 2.3f,
-                    IconUrl = "/images/pet-picture.png"
+                    WeightGrams = 2300,
                 }
             };
 
             var user3 = new User
             {
+                Email = "example3@example.com",
+                PasswordHash = "example",
                 Nickname = "Zeus",
-                Role = Role.USER,
+                Role = Role.User,
                 Wallet = 930,
-                time_of_last_completed_task = DateTime.Now,
-                UserPet = new Pet
+                Pet = new Pet
                 {
-                    UserId = 3,
                     Name = "Fusilli",
-                    Weight = 10.2f,
-                    IconUrl = "/images/pet-picture.png"
+                    WeightGrams = 10200,
                 }
             };
 
