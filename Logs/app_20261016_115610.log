@@ -1,0 +1,562 @@
+2026-10-16 11:56:10.724 +02:00 [INF] User profile is available. Using 'C:\Users\Mal\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-10-16 11:56:10.810 +02:00 [INF] Now listening on: http://localhost:5047
+2026-10-16 11:56:10.812 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-10-16 11:56:10.812 +02:00 [INF] Hosting environment: Development
+2026-10-16 11:56:10.813 +02:00 [INF] Content root path: C:\Users\Mal\Documents\GitHub\BasicStudyPet
+2026-10-16 11:56:12.795 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Account/Login - null null
+2026-10-16 11:56:12.802 +02:00 [WRN] Failed to determine the https port for redirect.
+2026-10-16 11:56:12.851 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet)'
+2026-10-16 11:56:12.858 +02:00 [INF] Route matched with {action = "Login", controller = "Account", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(System.String) on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 11:56:12.886 +02:00 [INF] Executing ViewResult, running view Login.
+2026-10-16 11:56:12.946 +02:00 [INF] Executed ViewResult - view Login executed in 63.8077ms.
+2026-10-16 11:56:12.948 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet) in 88.4679ms
+2026-10-16 11:56:12.949 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet)'
+2026-10-16 11:56:12.953 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Account/Login - 200 null text/html; charset=utf-8 158.2972ms
+2026-10-16 11:56:12.969 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 11:56:12.969 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 11:56:12.969 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 11:56:12.970 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 11:56:12.975 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:12.977 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:12.977 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:12.979 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 11:56:12.981 +02:00 [INF] The file images/profile-placeholder.png was not modified
+2026-10-16 11:56:12.980 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:12.980 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 11:56:12.984 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:12.983 +02:00 [INF] The file images/footer-books.png was not modified
+2026-10-16 11:56:12.983 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:12.982 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.002 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.003 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 11:56:13.003 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 11:56:13.003 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 11:56:13.003 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 11:56:13.004 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 304 null image/png 34.5358ms
+2026-10-16 11:56:13.004 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 304 null image/png 34.0568ms
+2026-10-16 11:56:13.005 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.006 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.007 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.008 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.012 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 11:56:13.013 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 43.4596ms
+2026-10-16 11:56:13.014 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 33.9261ms
+2026-10-16 11:56:13.014 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 44.9828ms
+2026-10-16 11:56:13.015 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 36.4159ms
+2026-10-16 11:56:13.017 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.019 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 11:56:13.023 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 11:56:13.026 +02:00 [INF] The file images/login-background.png was not modified
+2026-10-16 11:56:13.027 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.030 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.031 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.031 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 11:56:13.031 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 304 null image/png 19.0411ms
+2026-10-16 11:56:13.033 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.036 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 17.2577ms
+2026-10-16 11:56:13.037 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 11:56:13.040 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.042 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 19.39ms
+2026-10-16 11:56:13.053 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/favicon.ico - null null
+2026-10-16 11:56:13.055 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.057 +02:00 [INF] Sending file. Request path: 'favicon.ico'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\lcxmepfdh6-{0}-61n19gt1b8-61n19gt1b8.gz'
+2026-10-16 11:56:13.058 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:13.059 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/favicon.ico - 200 5463 image/x-icon 5.4682ms
+2026-10-16 11:56:15.258 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Account/Register - null null
+2026-10-16 11:56:15.262 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 11:56:15.265 +02:00 [INF] Route matched with {action = "Register", controller = "Account", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 11:56:15.318 +02:00 [INF] Executing ViewResult, running view Register.
+2026-10-16 11:56:15.330 +02:00 [INF] Executed ViewResult - view Register executed in 12.8413ms.
+2026-10-16 11:56:15.331 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet) in 65.3461ms
+2026-10-16 11:56:15.332 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 11:56:15.333 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Account/Register - 200 null text/html; charset=utf-8 74.4233ms
+2026-10-16 11:56:15.347 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 11:56:15.348 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 11:56:15.348 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 11:56:15.348 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 11:56:15.349 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.351 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.352 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.354 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.355 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 11:56:15.355 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 11:56:15.356 +02:00 [INF] The file images/profile-placeholder.png was not modified
+2026-10-16 11:56:15.357 +02:00 [INF] The file images/footer-books.png was not modified
+2026-10-16 11:56:15.357 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.358 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.359 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.360 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.361 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 13.3401ms
+2026-10-16 11:56:15.361 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 13.5838ms
+2026-10-16 11:56:15.362 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 304 null image/png 14.1399ms
+2026-10-16 11:56:15.363 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 304 null image/png 14.5806ms
+2026-10-16 11:56:15.367 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 11:56:15.367 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 11:56:15.369 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 11:56:15.371 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 11:56:15.374 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.374 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.378 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 11:56:15.379 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 11:56:15.379 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.380 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.381 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 14.0246ms
+2026-10-16 11:56:15.382 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 14.3768ms
+2026-10-16 11:56:15.386 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.387 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 11:56:15.388 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 11:56:15.389 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.389 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.390 +02:00 [INF] The file images/login-background.png was not modified
+2026-10-16 11:56:15.391 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 19.5441ms
+2026-10-16 11:56:15.391 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.394 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 304 null image/png 7.0619ms
+2026-10-16 11:56:15.419 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.421 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 11:56:15.422 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:15.423 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 53.5412ms
+2026-10-16 11:56:19.375 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Account/Login - null null
+2026-10-16 11:56:19.377 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet)'
+2026-10-16 11:56:19.378 +02:00 [INF] Route matched with {action = "Login", controller = "Account", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(System.String) on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 11:56:19.388 +02:00 [INF] Executing ViewResult, running view Login.
+2026-10-16 11:56:19.390 +02:00 [INF] Executed ViewResult - view Login executed in 2.1982ms.
+2026-10-16 11:56:19.391 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet) in 11.7473ms
+2026-10-16 11:56:19.392 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet)'
+2026-10-16 11:56:19.392 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Account/Login - 200 null text/html; charset=utf-8 17.6832ms
+2026-10-16 11:56:19.410 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 11:56:19.412 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.412 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 11:56:19.412 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 11:56:19.413 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 11:56:19.413 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 11:56:19.414 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.416 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.417 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.418 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.419 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 11:56:19.419 +02:00 [INF] The file images/profile-placeholder.png was not modified
+2026-10-16 11:56:19.420 +02:00 [INF] The file images/footer-books.png was not modified
+2026-10-16 11:56:19.420 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 10.5055ms
+2026-10-16 11:56:19.421 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.422 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.423 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.425 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 11:56:19.425 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 11:56:19.426 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 13.8049ms
+2026-10-16 11:56:19.426 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 304 null image/png 14.3466ms
+2026-10-16 11:56:19.427 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 304 null image/png 14.4287ms
+2026-10-16 11:56:19.429 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.431 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.431 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 11:56:19.433 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 11:56:19.438 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 11:56:19.439 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 11:56:19.440 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.441 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.442 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.443 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.444 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 11:56:19.445 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 11:56:19.446 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 21.0444ms
+2026-10-16 11:56:19.447 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 21.591ms
+2026-10-16 11:56:19.447 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.448 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.453 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 22.4975ms
+2026-10-16 11:56:19.454 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 21.2156ms
+2026-10-16 11:56:19.458 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 11:56:19.460 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.460 +02:00 [INF] The file images/login-background.png was not modified
+2026-10-16 11:56:19.461 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:19.462 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 304 null image/png 3.8262ms
+2026-10-16 11:56:30.013 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Account/Register - null null
+2026-10-16 11:56:30.015 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 11:56:30.016 +02:00 [INF] Route matched with {action = "Register", controller = "Account", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 11:56:30.018 +02:00 [INF] Executing ViewResult, running view Register.
+2026-10-16 11:56:30.020 +02:00 [INF] Executed ViewResult - view Register executed in 1.8596ms.
+2026-10-16 11:56:30.020 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet) in 3.6393ms
+2026-10-16 11:56:30.021 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 11:56:30.022 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Account/Register - 200 null text/html; charset=utf-8 8.4798ms
+2026-10-16 11:56:30.039 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 11:56:30.041 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.042 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 11:56:30.042 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 11:56:30.042 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 11:56:30.044 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 11:56:30.044 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.045 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.045 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.047 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.048 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 11:56:30.048 +02:00 [INF] The file images/profile-placeholder.png was not modified
+2026-10-16 11:56:30.049 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 9.4139ms
+2026-10-16 11:56:30.050 +02:00 [INF] The file images/footer-books.png was not modified
+2026-10-16 11:56:30.050 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.055 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 11:56:30.054 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.055 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 11:56:30.051 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.055 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 13.2848ms
+2026-10-16 11:56:30.055 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 11:56:30.058 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 304 null image/png 14.0426ms
+2026-10-16 11:56:30.058 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.060 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.060 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 304 null image/png 18.2613ms
+2026-10-16 11:56:30.062 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 11:56:30.064 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.067 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 11:56:30.068 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 11:56:30.071 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.072 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 11:56:30.073 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.074 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.075 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 11:56:30.075 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.076 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 21.2427ms
+2026-10-16 11:56:30.077 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 22.2845ms
+2026-10-16 11:56:30.078 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.078 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 22.9858ms
+2026-10-16 11:56:30.083 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 21.0266ms
+2026-10-16 11:56:30.087 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 11:56:30.089 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.090 +02:00 [INF] The file images/login-background.png was not modified
+2026-10-16 11:56:30.091 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 11:56:30.091 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 304 null image/png 4.319ms
+2026-10-16 12:02:06.209 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - null null
+2026-10-16 12:02:06.211 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - 404 0 null 2.3395ms
+2026-10-16 12:02:06.214 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json, Response status code: 404
+2026-10-16 12:02:06.242 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 12:02:06.243 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 12:02:06.243 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 12:02:06.244 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:06.246 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:06.247 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:06.248 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 12:02:06.249 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 12:02:06.250 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 12:02:06.250 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:06.251 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:06.252 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:06.253 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 10.4533ms
+2026-10-16 12:02:06.253 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 10.562ms
+2026-10-16 12:02:06.254 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 10.641ms
+2026-10-16 12:02:06.260 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - null null
+2026-10-16 12:02:06.262 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:06.264 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js.map'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\exbfxd4bow-{0}-iovd86k7lj-iovd86k7lj.gz'
+2026-10-16 12:02:06.265 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:06.265 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - 200 332173 text/plain 5.4667ms
+2026-10-16 12:02:15.517 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Account/Register - null null
+2026-10-16 12:02:15.519 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 12:02:15.520 +02:00 [INF] Route matched with {action = "Register", controller = "Account", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 12:02:15.523 +02:00 [INF] Executing ViewResult, running view Register.
+2026-10-16 12:02:15.525 +02:00 [INF] Executed ViewResult - view Register executed in 2.0636ms.
+2026-10-16 12:02:15.526 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet) in 5.529ms
+2026-10-16 12:02:15.527 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 12:02:15.528 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Account/Register - 200 null text/html; charset=utf-8 10.4697ms
+2026-10-16 12:02:15.585 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - null null
+2026-10-16 12:02:15.587 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - 404 0 null 2.1345ms
+2026-10-16 12:02:15.589 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json, Response status code: 404
+2026-10-16 12:02:15.591 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 12:02:15.591 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 12:02:15.591 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 12:02:15.592 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 12:02:15.593 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.594 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.596 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.597 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.598 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 12:02:15.599 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 12:02:15.601 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.602 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.604 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 12.7866ms
+2026-10-16 12:02:15.605 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 13.5444ms
+2026-10-16 12:02:15.629 +02:00 [INF] Sending file. Request path: 'images/profile-placeholder.png'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\wwwroot\images\profile-placeholder.png'
+2026-10-16 12:02:15.630 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.631 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 200 1140274 image/png 39.2622ms
+2026-10-16 12:02:15.633 +02:00 [INF] Sending file. Request path: 'images/footer-books.png'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\wwwroot\images\footer-books.png'
+2026-10-16 12:02:15.634 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.635 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 200 1141149 image/png 42.7189ms
+2026-10-16 12:02:15.747 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 12:02:15.747 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 12:02:15.747 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 12:02:15.748 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 12:02:15.749 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.750 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.752 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.753 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.754 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 12:02:15.755 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 12:02:15.756 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 12:02:15.756 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 12:02:15.757 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.759 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.760 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.761 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.761 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 14.4152ms
+2026-10-16 12:02:15.762 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 14.9018ms
+2026-10-16 12:02:15.762 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 15.3484ms
+2026-10-16 12:02:15.763 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 15.4469ms
+2026-10-16 12:02:15.771 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 12:02:15.773 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.783 +02:00 [INF] Sending file. Request path: 'images/login-background.png'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\wwwroot\images\login-background.png'
+2026-10-16 12:02:15.785 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.785 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 200 2458147 image/png 14.4076ms
+2026-10-16 12:02:15.941 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/favicon.ico - null null
+2026-10-16 12:02:15.942 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.943 +02:00 [INF] Sending file. Request path: 'favicon.ico'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\lcxmepfdh6-{0}-61n19gt1b8-61n19gt1b8.gz'
+2026-10-16 12:02:15.944 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:15.945 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/favicon.ico - 200 5463 image/x-icon 4.0375ms
+2026-10-16 12:02:18.756 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 12:02:18.756 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 12:02:18.756 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 12:02:18.758 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:18.759 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:18.760 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:18.761 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 12:02:18.762 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 12:02:18.762 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 12:02:18.763 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:18.764 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:18.765 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:18.765 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 9.5926ms
+2026-10-16 12:02:18.766 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 10.0651ms
+2026-10-16 12:02:18.766 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 10.5678ms
+2026-10-16 12:02:18.830 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/robots.txt - null null
+2026-10-16 12:02:18.832 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/robots.txt - 404 0 null 1.6402ms
+2026-10-16 12:02:18.834 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5047/robots.txt, Response status code: 404
+2026-10-16 12:02:18.835 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - null null
+2026-10-16 12:02:18.837 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:18.838 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js.map'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\exbfxd4bow-{0}-iovd86k7lj-iovd86k7lj.gz'
+2026-10-16 12:02:18.839 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:18.840 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - 200 332173 text/plain 4.958ms
+2026-10-16 12:02:20.407 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - null null
+2026-10-16 12:02:20.409 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - 404 0 null 1.6337ms
+2026-10-16 12:02:20.411 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json, Response status code: 404
+2026-10-16 12:02:20.420 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - null null
+2026-10-16 12:02:20.423 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - 404 0 null 2.4621ms
+2026-10-16 12:02:20.425 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json, Response status code: 404
+2026-10-16 12:02:21.028 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - null null
+2026-10-16 12:02:21.028 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Account/Register - null null
+2026-10-16 12:02:21.029 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.031 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 12:02:21.033 +02:00 [INF] Route matched with {action = "Register", controller = "Account", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 12:02:21.035 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js.map'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\exbfxd4bow-{0}-iovd86k7lj-iovd86k7lj.gz'
+2026-10-16 12:02:21.035 +02:00 [INF] Executing ViewResult, running view Register.
+2026-10-16 12:02:21.036 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.037 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - 200 332173 text/plain 9.231ms
+2026-10-16 12:02:21.038 +02:00 [INF] Executed ViewResult - view Register executed in 2.3752ms.
+2026-10-16 12:02:21.042 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet) in 7.6713ms
+2026-10-16 12:02:21.043 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 12:02:21.043 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Account/Register - 200 null text/html; charset=utf-8 15.1001ms
+2026-10-16 12:02:21.077 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 12:02:21.077 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 12:02:21.078 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 12:02:21.078 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 12:02:21.079 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.080 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.081 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.083 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.084 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 12:02:21.085 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 12:02:21.085 +02:00 [INF] The file images/profile-placeholder.png was not modified
+2026-10-16 12:02:21.086 +02:00 [INF] The file images/footer-books.png was not modified
+2026-10-16 12:02:21.087 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.088 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.088 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.089 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.090 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 12.7907ms
+2026-10-16 12:02:21.090 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 13.3017ms
+2026-10-16 12:02:21.091 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 304 null image/png 13.7487ms
+2026-10-16 12:02:21.092 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 304 null image/png 14.3091ms
+2026-10-16 12:02:21.154 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - null null
+2026-10-16 12:02:21.161 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json - 404 0 null 7.1595ms
+2026-10-16 12:02:21.163 +02:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5047/.well-known/appspecific/com.chrome.devtools.json, Response status code: 404
+2026-10-16 12:02:21.226 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 12:02:21.226 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 12:02:21.226 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 12:02:21.226 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 12:02:21.228 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.229 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.231 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.232 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.233 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 12:02:21.234 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 12:02:21.235 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 12:02:21.236 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 12:02:21.237 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.238 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.239 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.240 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.240 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 14.4993ms
+2026-10-16 12:02:21.241 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 14.8807ms
+2026-10-16 12:02:21.241 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 15.392ms
+2026-10-16 12:02:21.242 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 15.9049ms
+2026-10-16 12:02:21.250 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 12:02:21.252 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.253 +02:00 [INF] The file images/login-background.png was not modified
+2026-10-16 12:02:21.254 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.254 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 304 null image/png 4.3504ms
+2026-10-16 12:02:21.290 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - null null
+2026-10-16 12:02:21.292 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.294 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js.map'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\exbfxd4bow-{0}-iovd86k7lj-iovd86k7lj.gz'
+2026-10-16 12:02:21.295 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:02:21.296 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map - 200 332173 text/plain 5.6163ms
+2026-10-16 12:21:07.919 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Account/Login - null null
+2026-10-16 12:21:07.935 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet)'
+2026-10-16 12:21:07.936 +02:00 [INF] Route matched with {action = "Login", controller = "Account", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(System.String) on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 12:21:07.940 +02:00 [INF] Executing ViewResult, running view Login.
+2026-10-16 12:21:07.942 +02:00 [INF] Executed ViewResult - view Login executed in 2.4557ms.
+2026-10-16 12:21:07.943 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet) in 5.6723ms
+2026-10-16 12:21:07.944 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet)'
+2026-10-16 12:21:07.945 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Account/Login - 200 null text/html; charset=utf-8 26.1663ms
+2026-10-16 12:21:07.966 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 12:21:07.966 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 12:21:07.968 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 12:21:07.969 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:07.969 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 12:21:07.970 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:07.971 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:07.973 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 12:21:07.974 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:07.975 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 12:21:07.975 +02:00 [INF] The file images/profile-placeholder.png was not modified
+2026-10-16 12:21:07.976 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:07.976 +02:00 [INF] The file images/footer-books.png was not modified
+2026-10-16 12:21:07.977 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:07.977 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:07.978 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 11.7632ms
+2026-10-16 12:21:07.979 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:07.979 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 12.8601ms
+2026-10-16 12:21:07.980 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 304 null image/png 12.4508ms
+2026-10-16 12:21:07.983 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 304 null image/png 13.8097ms
+2026-10-16 12:21:08.060 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 12:21:08.060 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 12:21:08.060 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 12:21:08.060 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 12:21:08.062 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.063 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.064 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.066 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.068 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 12:21:08.069 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 12:21:08.070 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 12:21:08.072 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 12:21:08.072 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.073 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.074 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.075 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.075 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 15.2825ms
+2026-10-16 12:21:08.076 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 15.673ms
+2026-10-16 12:21:08.076 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 16.0781ms
+2026-10-16 12:21:08.077 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 16.45ms
+2026-10-16 12:21:08.084 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 12:21:08.086 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.087 +02:00 [INF] The file images/login-background.png was not modified
+2026-10-16 12:21:08.087 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:08.088 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 304 null image/png 3.5055ms
+2026-10-16 12:21:42.988 +02:00 [INF] Request starting HTTP/1.1 POST http://localhost:5047/Account/Login - application/x-www-form-urlencoded 227
+2026-10-16 12:21:42.989 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet)'
+2026-10-16 12:21:42.996 +02:00 [INF] Route matched with {action = "Login", controller = "Account", page = "", area = ""}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(BasicStudyPet.ViewModels.LoginViewModel) on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 12:21:43.007 +02:00 [INF] Executing ViewResult, running view Login.
+2026-10-16 12:21:43.008 +02:00 [INF] Executed ViewResult - view Login executed in 1.5332ms.
+2026-10-16 12:21:43.009 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet) in 12.2683ms
+2026-10-16 12:21:43.010 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Login (BasicStudyPet)'
+2026-10-16 12:21:43.011 +02:00 [INF] Request finished HTTP/1.1 POST http://localhost:5047/Account/Login - 200 null text/html; charset=utf-8 23.4318ms
+2026-10-16 12:21:43.029 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 12:21:43.030 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 12:21:43.030 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 12:21:43.031 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 12:21:43.031 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.032 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.034 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.035 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.036 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 12:21:43.037 +02:00 [INF] The file images/profile-placeholder.png was not modified
+2026-10-16 12:21:43.037 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 12:21:43.038 +02:00 [INF] The file images/footer-books.png was not modified
+2026-10-16 12:21:43.039 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.039 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.040 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.041 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.042 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 12.4402ms
+2026-10-16 12:21:43.042 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 304 null image/png 12.5971ms
+2026-10-16 12:21:43.043 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 13.4142ms
+2026-10-16 12:21:43.044 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 304 null image/png 13.047ms
+2026-10-16 12:21:43.048 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 12:21:43.048 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 12:21:43.050 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 12:21:43.053 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 12:21:43.054 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.056 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.057 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.059 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.061 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 12:21:43.061 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 12:21:43.062 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 12:21:43.062 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 12:21:43.063 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.064 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.065 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.066 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.066 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 18.0489ms
+2026-10-16 12:21:43.067 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 18.6642ms
+2026-10-16 12:21:43.068 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 17.3364ms
+2026-10-16 12:21:43.068 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 15.6021ms
+2026-10-16 12:21:43.075 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 12:21:43.079 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.080 +02:00 [INF] The file images/login-background.png was not modified
+2026-10-16 12:21:43.081 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:43.081 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 304 null image/png 6.1097ms
+2026-10-16 12:21:47.074 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/Account/Register - null null
+2026-10-16 12:21:47.076 +02:00 [INF] Executing endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 12:21:47.076 +02:00 [INF] Route matched with {action = "Register", controller = "Account", page = "", area = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller BasicStudyPet.Controllers.AccountController (BasicStudyPet).
+2026-10-16 12:21:47.078 +02:00 [INF] Executing ViewResult, running view Register.
+2026-10-16 12:21:47.079 +02:00 [INF] Executed ViewResult - view Register executed in 1.2098ms.
+2026-10-16 12:21:47.080 +02:00 [INF] Executed action BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet) in 2.7806ms
+2026-10-16 12:21:47.081 +02:00 [INF] Executed endpoint 'BasicStudyPet.Controllers.AccountController.Register (BasicStudyPet)'
+2026-10-16 12:21:47.082 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/Account/Register - 200 null text/html; charset=utf-8 7.8696ms
+2026-10-16 12:21:47.096 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - null null
+2026-10-16 12:21:47.096 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - null null
+2026-10-16 12:21:47.096 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - null null
+2026-10-16 12:21:47.097 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/footer-books.png - null null
+2026-10-16 12:21:47.098 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.099 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.101 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.102 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.103 +02:00 [INF] Sending file. Request path: 'css/site.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\3l99po0s5a-{0}-ledeg5atp1-ledeg5atp1.gz'
+2026-10-16 12:21:47.103 +02:00 [INF] Sending file. Request path: 'BasicStudyPet.styles.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\4hr4rpt9d6-{0}-lv4adnzxz9-lv4adnzxz9.gz'
+2026-10-16 12:21:47.104 +02:00 [INF] The file images/profile-placeholder.png was not modified
+2026-10-16 12:21:47.104 +02:00 [INF] The file images/footer-books.png was not modified
+2026-10-16 12:21:47.105 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.106 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.107 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.108 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.109 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/site.css?v=XV9KQBj9mQ9RMPX2phk4LqX-YLKOtMhv5yctJVL8YCU - 200 916 text/css 12.8302ms
+2026-10-16 12:21:47.109 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/BasicStudyPet.styles.css?v=z2-agirqQbPrxLW8yp3Cf6oe_zpv_MTLW-xN8FoI_bo - 200 18300 text/css 12.9594ms
+2026-10-16 12:21:47.110 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/profile-placeholder.png - 304 null image/png 13.4272ms
+2026-10-16 12:21:47.110 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/footer-books.png - 304 null image/png 13.6508ms
+2026-10-16 12:21:47.120 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - null null
+2026-10-16 12:21:47.121 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - null null
+2026-10-16 12:21:47.121 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - null null
+2026-10-16 12:21:47.121 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - null null
+2026-10-16 12:21:47.122 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.123 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.125 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.127 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.128 +02:00 [INF] Sending file. Request path: 'css/account.css'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\6ajtj7bi2a-{0}-seat2rgv5r-seat2rgv5r.gz'
+2026-10-16 12:21:47.129 +02:00 [INF] Sending file. Request path: 'lib/jquery/dist/jquery.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\zlwa5zpn82-{0}-o1o13a6vjx-o1o13a6vjx.gz'
+2026-10-16 12:21:47.130 +02:00 [INF] Sending file. Request path: 'lib/bootstrap/dist/js/bootstrap.bundle.min.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\njyq5u4o51-{0}-493y06b0oq-493y06b0oq.gz'
+2026-10-16 12:21:47.130 +02:00 [INF] Sending file. Request path: 'js/site.js'. Physical path: 'C:\Users\Mal\Documents\GitHub\BasicStudyPet\obj\Debug\net10.0\compressed\g8kiwvlxwy-{0}-y86pxagdu9-y86pxagdu9.gz'
+2026-10-16 12:21:47.131 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.132 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.133 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.134 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.134 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/css/account.css?v=DNiMVQtg3F20AhYbL0at263WDqoNvw-l1UXNAWEITic - 200 1516 text/css 14.4997ms
+2026-10-16 12:21:47.135 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/jquery/dist/jquery.min.js - 200 87576 text/javascript 14.3431ms
+2026-10-16 12:21:47.136 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/lib/bootstrap/dist/js/bootstrap.bundle.min.js - 200 80764 text/javascript 14.8633ms
+2026-10-16 12:21:47.137 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/js/site.js?v=HqupJiqO_l_r8lhA-P-tRwnxhM0A0Q3x0rvYoM0ev9k - 200 516 text/javascript 15.4702ms
+2026-10-16 12:21:47.143 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:5047/images/login-background.png - null null
+2026-10-16 12:21:47.146 +02:00 [INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.147 +02:00 [INF] The file images/login-background.png was not modified
+2026-10-16 12:21:47.148 +02:00 [INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+2026-10-16 12:21:47.149 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:5047/images/login-background.png - 304 null image/png 5.9481ms
+2026-10-16 12:44:36.501 +02:00 [INF] Application is shutting down...

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using BasicStudyPet.Models;
 
@@ -12,6 +13,14 @@ public class StudyPetDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+       
+        modelBuilder.Entity<Progress>().HasKey(p => new { p.ModuleId, p.UserId });
+
+        modelBuilder.Entity<Difficulty>().HasData(
+            new Difficulty { Id = 1, DifficultyLevel = 1, CoinsGranted = 10 },
+            new Difficulty { Id = 2, DifficultyLevel = 2, CoinsGranted = 20 },
+            new Difficulty { Id = 3, DifficultyLevel = 3, CoinsGranted = 30 }
+        );
 
         modelBuilder.Entity<Module>().HasData(
             new Module { Id = 1, Name = "Frequently Asked Questions" },

@@ -1,0 +1,47 @@
+@model BasicStudyPet.ViewModels.RegisterViewModel
+
+<link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+
+<section class="account-page">
+    <div class="account-card">
+        <h1>StudyPet</h1>
+        <form asp-action="Register" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="validation-message">
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" />
+                <span asp-validation-for="Email" class="validation-message"></span>
+            </div>
+        
+            <div class="form-group">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" />
+                <span asp-validation-for="Password" class="validation-message"></span>
+            </div>
+
+            <div class="form-group"> 
+                <label asp-for="ConfirmedPassword">Confirm Password</label>
+                <input asp-for="ConfirmedPassword" />
+                <span asp-validation-for="ConfirmedPassword" class="validation-message"></span>
+            </div>
+
+            
+                <button type="submit" class="all-buttons">Create Account</button>
+        </form>
+            <div class="back-to-login">
+            <p>
+            I already have an account!
+            </p>
+            <a asp-controller="Account" asp-action="Login">Log in</a>
+            
+        </div>
+    </div>
+</section>
+
+
+@section Scripts {
+    partial name="_ValidationScriptsPartial" />
+}

@@ -1,4 +1,7 @@
-﻿
+﻿@using System.Diagnostics.Eventing.Reader
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -14,6 +17,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
 </head>
 <body>
+  @* when we have proper authentication  @if (SignInManager.IsSignedIn(User)) 
+    {*@
     <div class="app-layout">
 
         <button class="mobile-menu" id="menuButton">
@@ -31,7 +36,7 @@
                 <img class="profile-picture" src="/images/profile-placeholder.png" alt="Profile picture" />
                  
                  <div class="profile-info">
-                    <h2>Malwina</h2>
+                    <h2>@User.Identity?.Name!</h2>
                  </div>
                  
             </div>
@@ -63,14 +68,35 @@
                     <span>Leaderboard</span>
                 </a>
 
+                <a class="sidebar-link" asp-controller="Achievement"
+                    asp-action="Index">
+                    <i class="bi bi-award-fill"></i>
+                    <span>Achievements</span>
+                </a>
+
+                 <div class="streak-card">
+                    <img src="/images/footer-books.png"
+                    alt="Picture of books and lanterns"
+                    class="footer-image" />
+                    <h3>Study Streak</h3>
+                    <div class="streak-content">
+                        <p class="streak-number">0</p>
+                        @*<p class="streak-number"> @Model.CurrentStreak </p> *@
+                        <p class="streak-days">Days!</p>
+                    </div>
+                 </div>
+                <form asp-controller="Account" 
+                    asp-action="Logout" method="post"
+                    class="logout">
+                    <button type="submit" class="logout-button">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Logout</span>
+                    </button>    
+                </form>
             </nav>
         </div>
         
-        <footer class="sidebar-footer">
-        <img src="/images/footer-books.png"
-            alt="Picture of books and lanterns"
-            class="footer-image" />
-        </footer>
+        
     </aside>
 
     
@@ -78,7 +104,12 @@
             @RenderBody()
         </main>
     </div>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @*} 
+    else
+        {
+            @RenderBody()
+        } *@
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/lib/jquery-validation/jquery.validate.min.js" defer></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js" defer></script>
