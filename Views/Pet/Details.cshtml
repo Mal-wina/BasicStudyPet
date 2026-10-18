@@ -8,11 +8,13 @@
     <h1>Your Pet</h1>
     
     <div class="pet-details-info">
-        <img src="/images/pet-picture.png" class="profile-pet-picture" alt="Owl" />
+        <img src="/images/@(Model.Type).png" class="profile-pet-picture" alt="Owl" />
 
         <h2>@Model.Name</h2>
 
         <p>Weight: @Model.Weight.ToString("F1") KG</p>
+
+        <p>Type: @Model.Type</p>
 
         <div class="pet-options">
 
