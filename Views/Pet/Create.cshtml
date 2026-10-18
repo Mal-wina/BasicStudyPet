@@ -8,7 +8,7 @@
 <h1>Create Pet</h1>
 
 <div class="pet-preview">
-    <img src="/images/pet-picture.png" class="create-pet-picture" alt="Owl" />
+    <img src="/images/module-wolf.png" class="create-pet-picture" alt="Owl" />
 
     <h2>Owl</h2>
 </div>
@@ -17,6 +17,13 @@
         <label asp-for="Name">Name your pet</label>
         <input asp-for="Name" placeholder="Enter a name" />
         <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Type">What type of pet do you want?</label>
+        <select asp-for="Type" asp-items="Html.GetEnumSelectList<BasicStudyPet.Models.PetType>()" class="form-control">
+            <option value="">Select a type...</option>
+        </select>
+        <span asp-validation-for="Type" class="text-danger"></span>
     </div>
 
 
