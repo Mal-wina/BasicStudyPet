@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using BasicStudyPet.Models;
+using BasicStudyPet.Enums;
 
 namespace BasicStudyPet.ViewModels;
 public class CreatePetViewModel

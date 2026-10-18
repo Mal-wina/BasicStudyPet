@@ -65,9 +65,9 @@ public class PetController : Controller
         Pet pet = new Pet
         {
             Name = vm.Name,
-            Type = vm.Type!.Value,
-            Weight = 5, //satrting weight for each pet
-            IconUrl = $"/images/{vm.Type}.png",
+            PetType = vm.Type!.Value,
+            WeightGrams = 5, //satrting weight for each pet
+            //IconUrl = $"/images/{vm.Type}.png",
             UserId = userId,
         };
 
