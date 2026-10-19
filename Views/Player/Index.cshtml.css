@@ -25,6 +25,10 @@
     border: 1px solid #6A4779;
     border-radius: 7px;
     padding: 20px;
+    background-image: url("/images/profile-background.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 180px;
 }
 
 .profile-picture {
@@ -74,7 +78,7 @@
 
 
 .profile-pet-picture {
-    width: 160px;
+    width: 300px;
     max-width: 100%;
     height: auto;
     margin-bottom: 17px;
@@ -108,7 +112,7 @@
 }
 
 .profile-modules-picture {
-    width: 90px;
+    width: 300px;
     height: auto;
     margin: 10px 0;
 }

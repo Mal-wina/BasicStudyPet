@@ -19,7 +19,7 @@
 
     <div class="profile-info">
         <div class="profile-first-row">
-            <img src="/images/profile-placeholder.png" class="profile-picture" alt="Profile picture" />
+            <img src="/images/profile-picture-1.webp" class="profile-picture" alt="Profile picture" />
             <h2>@Model.Nickname</h2>
         </div>
         
@@ -29,10 +29,10 @@
                 <div class="profile-content">
                     @if (Model.Pet != null)
                     {
-                        <img src="/images/pet-picture.png" class="profile-pet-picture" alt="Owl" />
+                        <img src="/images/Owl.png" class="profile-pet-picture" alt="Owl" />
 
                         <h3>@Model.Pet.Name the Owl</h3>
-                        <p>Weight: @Model.Pet.WeightGrams.ToString("F1") KG</p>
+                        <p>Weight: @((Model.Pet.WeightGrams / 1000.0).ToString("F1")) kg</p>
                     }
                     else
                     {
@@ -49,7 +49,7 @@
             <div class="profile-wallet">
                 <h3>Coins</h3>
                 <div class="profile-content">
-                    <i class="bi bi-coin coin-icon"></i>
+                    <img src="/images/coins-sack.webp" class="profile-modules-picture" alt="Sack of coins" />
                     <p class="coins-number">@Model.Wallet</p>
                     <p class="coins-text">COINS</p>
                 </div>
@@ -58,7 +58,7 @@
             <div class="profile-modules">
                 <h3>Modules completed</h3>
                 <div class="profile-content">
-                    <img src="/images/progress-books.png" class="profile-modules-picture" alt="Books" />
+                    <img src="/images/progress-books.webp" class="profile-modules-picture" alt="Books" />
                     <p class="modules-completed">@completedModules/@totalModules</p>
 
                     <div class="profile-progress">
