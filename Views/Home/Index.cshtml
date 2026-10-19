@@ -38,9 +38,9 @@
 
             @if (Model.CurrentPet != null)
             {
-                <img src="/images/pet-picture.png" class="pet-image"alt="Students Pet" />
+                <img src="/images/@(Model.CurrentPet.PetType).png" class="pet-image"alt="Students Pet" />
                 <h2>@Model.CurrentPet.Name the Owl</h2>
-                <p class="pet-weight">Weight: @(Model.CurrentPet.WeightGrams / 1000.0).ToString("F1") kg</p>
+                <p class="pet-weight">Weight: @((Model.CurrentPet.WeightGrams / 1000.0).ToString("F1")) kg</p>
                 <p class="feed-cost">
                 <i class="bi bi-coin"></i>
                     Costs 10 coins
@@ -75,7 +75,7 @@
                 <div class="leaderboard-row">
                     <span class="rank">@rank.</span>
                     <span class="pet-name">@pet.Name</span>
-                    <span class="pet-weight-rank">@(pet.WeightGrams / 1000.0).ToString("F1") kg</span>
+                    <span class="pet-weight-rank">@((pet.WeightGrams / 1000.0).ToString("F1")) kg</span>
                 </div> 
             rank++;
         }
