@@ -28,6 +28,12 @@
     padding-left: 10px;
 }
 
+.leaderboard-picture {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
 .leaderboard-name {
     color: #F3E8D0;
     font-size: 17px;
@@ -37,4 +43,10 @@
     color: #F1D79C;
     font-size: 17px;
     padding-right: 10px;
+}
+
+.leaderboard-image {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
 }

@@ -15,12 +15,11 @@
     {
         <div class="leaderboard-tier">
             <span class="leaderboard-rank">@rank</span>
+            <img src="/images/@(pet.PetType).png" class="leaderboard-image" alt="@pet.PetType" />
             <span class="leaderboard-name">@pet.Name</span>
-            <span class="leaderboard-weight">@pet.WeightGrams.ToString("F1") kg</span>
+            <span class="leaderboard-weight">@((pet.WeightGrams / 1000).ToString("F1")) kg</span>
         </div>
 
         rank++;
     }
-
-</div>
 </section>
