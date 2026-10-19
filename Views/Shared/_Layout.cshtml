@@ -2,6 +2,9 @@
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
 
+@{
+    var isPetPage = ViewContext.RouteData.Values["controller"]?.ToString() == "Pet";
+}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -75,9 +78,6 @@
                 </a>
 
                  <div class="streak-card">
-                    <img src="/images/footer-books.png"
-                    alt="Picture of books and lanterns"
-                    class="footer-image" />
                     <h3>Study Streak</h3>
                     <div class="streak-content">
                         <p class="streak-number">0</p>
@@ -100,7 +100,7 @@
     </aside>
 
     
-        <main role="main" class="page-content">
+        <main role="main" class="page-content @(isPetPage ? "no-padding" : "")">
             @RenderBody()
         </main>
     </div>

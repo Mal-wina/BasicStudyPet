@@ -3,14 +3,16 @@
 @{
     ViewData["Title"] = "Edit Pet";
 }
+<link rel="stylesheet" href="~/css/pet.css" asp-append-version="true" />
 
-<section class="edit-pet">
-    <h1>Edit your pet</h1>
+<section class="pet-page">
+    
 
-    <div class="pet-preview">
+    <div class="pet-card">
+        <h1>Edit your pet</h1>
         <img src="/images/@(Model.PetType).png" class="edit-pet-picture" alt="Owl" />
         <h2>Owl</h2>
-    </div>
+    
 
     <form asp-action="Edit" method="post">
 
@@ -25,4 +27,5 @@
             Save Changes
         </button>
     </form>
+    </div>
 </section>

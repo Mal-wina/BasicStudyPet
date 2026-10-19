@@ -4,12 +4,12 @@
     ViewData["Title"] = "Delete Pet";
 }
 
-<section class="delete-pet">
-    <h1>Delete Pet</h1>
+<link rel="stylesheet" href="~/css/pet.css" asp-append-version="true" />
+<section class="pet-page">
 
-    <div class="delete-pet-info">
-
-        <img src="/images/@(Model.PetType).png" class="delete-pet-picture" alt="Owl" />
+    <div class="pet-card">
+        <h1>Delete Pet</h1>
+        <img src="/images/@(Model.PetType).png" class="pet-picture" alt="Owl" />
 
         <h2>@Model.Name</h2>
 
