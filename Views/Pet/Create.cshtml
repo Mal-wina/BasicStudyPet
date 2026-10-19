@@ -3,30 +3,42 @@
 @{
     ViewData["Title"] = "Create Pet";
 }
+<link rel="stylesheet" href="~/css/pet.css" asp-append-version="true" />
+<section class="pet-page">
+    <section class="pet-card">
+        <h1>Create Pet</h1>
 
-<section class="create-pet">
-<h1>Create Pet</h1>
+            <div class="pet-selection">
+                <label class="pet-choice">
+                    <input asp-for="Type" type="radio" value="Owl" />
+                    <img src="/images/Owl.png" class="pet-picture" alt="Owl" />
+                </label>
+        
+                <label class="pet-choice">
+                    <input asp-for="Type" type="radio" value="Wolf" />
+                    <img src="/images/Wolf.png" class="pet-picture" alt="Wolf" />
+                </label>
+                
+                <label class="pet-choice">
+                    <input asp-for="Type" type="radio" value="Bunny" />
+                    <img src="/images/Bunny.png" class="pet-picture" alt="Bunny" />
+                </label>
 
-<div class="pet-preview">
-    <img src="/images/module-wolf.png" class="create-pet-picture" alt="Owl" />
+                <label class="pet-choice">
+                    <input asp-for="Type" type="radio" value="Fox" />
+                    <img src="/images/Fox.png" class="pet-picture" alt="Fox" />
+                </label>
 
-    <h2>Owl</h2>
-</div>
-<form asp-action="Create" method="post">
+            </div>
+
+        <form asp-action="Create" method="post">
     <div class="form-group">
         <label asp-for="Name">Name your pet</label>
         <input asp-for="Name" placeholder="Enter a name" />
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>
-    <div class="form-group">
-        <label asp-for="Type">What type of pet do you want?</label>
-        <select asp-for="Type" asp-items="Html.GetEnumSelectList<BasicStudyPet.Enums.PetType>()" class="form-control">
-            <option value="">Select a type...</option>
-        </select>
-        <span asp-validation-for="Type" class="text-danger"></span>
-    </div>
-
 
     <button type="submit" class="all-buttons">Create Pet</button>
- </form>
+        </form>
+    </section>
 </section>
