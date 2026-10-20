@@ -9,4 +9,6 @@ public class LeaderboardViewModel
     public int CurrentPage { get; set; }
 
     public bool HasNextPage { get; set; }
+
+    public int TotalPages { get; set; }
 }

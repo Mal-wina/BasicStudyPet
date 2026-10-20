@@ -19,7 +19,8 @@ namespace BasicStudyPet.Controllers
                 page = 1;
             }
 
-            int pageSize = 10;
+            int pageSize = 8;
+            int totalPets = _context.Pets.Count();
 
             var pets = _context.Pets
             .OrderByDescending(p => p.WeightGrams)
@@ -32,7 +33,8 @@ namespace BasicStudyPet.Controllers
         {
             Pets = pets,
             CurrentPage = page,
-            HasNextPage = _context.Pets.Count() > page * pageSize
+            HasNextPage = _context.Pets.Count() > page * pageSize,
+            TotalPages = (int)Math.Ceiling((double)totalPets / pageSize)
         };
 
             return View(model);
