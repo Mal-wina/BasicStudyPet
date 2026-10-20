@@ -1,3 +1,0 @@
-2026-10-17 18:54:58.361 +02:00 [INF] No migrations were found in assembly 'BasicStudyPet'. A migration needs to be added before the database can be updated.
-2026-10-17 18:54:58.378 +02:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
-2026-10-17 18:54:58.409 +02:00 [INF] No migrations were applied. The database is already up to date.

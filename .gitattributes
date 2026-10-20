@@ -1,2 +1,3 @@
-# Third-party client libraries (restored by LibMan): keep line endings as-is
-wwwroot/lib/** -text
+# Third-party client libraries (restored by LibMan): keep line endings as-is,
+# and exclude them from GitHub's language statistics
+wwwroot/lib/** -text linguist-vendored
