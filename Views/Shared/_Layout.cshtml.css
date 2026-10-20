@@ -9,7 +9,8 @@
 
 .sidebar {
   width: 230px;
-  min-height: 100vh;
+  height: 100vh;
+  box-sizing: border-box;
   background-color: #15172E;
   border-right: 2px solid #6A4779;
   padding: 18px 12px;
@@ -20,6 +21,7 @@
 .sidebar-top {
   display: flex;
   flex-direction: column;
+  flex:1;
 }
 
 .logo {
@@ -72,6 +74,7 @@
   flex-direction: column;
   gap: 8px;
   font-size:20px;
+  flex: 1;
 }
 
 .side-nav i {
@@ -100,8 +103,9 @@
 }
 
 .streak-card {
-  margin: 100px 0 100px 0;
-  border-radius: 5px;
+  margin-top: auto;
+  border: 1px solid #4A355E;
+  border-radius: 7px;
   padding: 16px 10px;
   text-align: center;
 }
@@ -110,13 +114,12 @@
 .streak-card h3{
   margin: 0 0 12px 0;
   color: #F1D79C;
-  font-family: "Cinzel", serif;
   font-size: 20px;
 }
 
 .streak-content{
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
   gap: 10px;
 }
@@ -154,6 +157,10 @@
   max-width: 100%;
 }
 
+.logout {
+  margin-top: 40px;
+}
+
 .logout-button{
   display: flex;
   align-items: center;
@@ -162,8 +169,20 @@
   font-size: 20px;
   padding: 12px 10px;
   cursor: pointer;
+  text-align: left;
   background: none;
-  border: none;
+  border: 1px solid transparent;
+  width: 100%;
+}
+
+.logout-button i {
+  color: #E0A93B;
+  font-size: 20px;
+}
+
+.logout-button:hover {
+  background-color: #1D1B38;
+  border-color: #4A355E;
 }
 
 /* main page content */
