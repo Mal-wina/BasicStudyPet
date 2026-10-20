@@ -87,7 +87,7 @@
         <section class="daily-quests-dashboard">
             <h2>Daily Quests</h2>
             <div class="quest-item">
-                <img src="/images/module-quest.png" class="quest-picture" alt="quest-picture"/>
+                <img src="/images/quest-1.webp" class="quest-picture" alt="quest-picture"/>
                 <div class="quest-info">
                     <p class="quest-title">Complete 1 Module</p>
                     <p class="quest-progress">1 / 2 done</p>
@@ -98,7 +98,7 @@
             </div>
        
             <div class="quest-item">
-                <img src="/images/module-quest.png" class="quest-picture" alt="quest-picture"/>
+                <img src="/images/quest-2.webp" class="quest-picture" alt="quest-picture"/>
                 <div class="quest-info">
                     <p class="quest-title">Feed Your Pet</p>
                     <p class="quest-progress">1 / 2 done</p>
@@ -110,7 +110,7 @@
 
 
             <div class="quest-item">
-                <img src="/images/module-quest.png" class="quest-picture" alt="quest-picture"/>
+                <img src="/images/quest-3.webp" class="quest-picture" alt="quest-picture"/>
                 <div class="quest-info">
                     <p class="quest-title">Study Daily</p>
                     <p class="quest-progress">1 / 1 done</p>
@@ -140,8 +140,42 @@
                     </div>
                 </div>
             </section>
+        <section class="achievements-dashboard">
+            <h2>Achievements</h2>
+            <div class="achievement-list">
+                <div class="achievement-card">
+                    <img src="/images/achievement-1.webp"
+                    class="achievement-image"
+                    alt="Achievement picture" />
 
-    <section class="achievements-dashboard">
+                    <h3>First Steps</h3>
+                </div>
+
+                <div class="achievement-card">
+                    <img src="/images/achievement-2.webp"
+                    class="achievement-image"
+                    alt="Achievement picture" />
+
+                    <h3>Study Master</h3>
+                </div>
+
+                 <div class="achievement-card">
+                    <img src="/images/achievement-3.webp"
+                    class="achievement-image"
+                    alt="Achievement picture" />
+
+                    <h3>Dedicated Learner</h3>
+                </div>
+            </div>
+
+            <div class="achievement-button">
+                <a asp-controller="Achievement"
+                asp-action="Index"
+                class="all-buttons">
+                View more...</a>
+            </div>
+        </section>    
+    @*<section class="achievements-dashboard">
         <h2>Achievements</h2>
 
         <div class="achievement-list">
@@ -169,6 +203,6 @@
                 <p>Complete a Daily Quest</p>
             </div>
         </div>
-        </section>
+        </section> *@
     </section>
 </section>
