@@ -100,7 +100,6 @@ public static class DbSeeder
                 }
             };
 
-
             db.Users.AddRange(user, user2, user3);
             await db.SaveChangesAsync();
         }
