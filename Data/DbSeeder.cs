@@ -58,53 +58,27 @@ public static class DbSeeder
 
         if (!await db.Users.AnyAsync())
         {
-            var user = new User
+            var nicknames = new[] { "Calypso", "Poseidon", "Zeus", "Hera", "Athena", "Apollo", "Artemis", "Hermes", "Ares", "Demeter", "Dionysus" };
+            var petNames = new[] { "Tortellini", "Tagliatelle", "Fusilli", "Penne", "Ravioli", "Farfalle", "Rigatoni", "Gnocchi", "Linguine", "Orzo", "Macaroni" };
+            var random = new Random(42);
+
+            var users = nicknames.Select((nickname, i) => new User
             {
-                Email = "example1@example.com",
+                Email = $"example{i + 1}@example.com",
                 PasswordHash = "example",
-                Nickname = "Calypso",
+                Nickname = nickname,
                 Role = Role.User,
-                Wallet = 30,
+                Wallet = random.Next(0, 1000),
                 Pet = new Pet
                 {
-                    Name = "Tortellini",
-                    WeightGrams = 4300,
+                    Name = petNames[i % petNames.Length],
+                    WeightGrams = random.Next(1000, 12000),
                 }
-            };
+            });
 
-            var user2 = new User
-            {
-                Email = "example2@example.com",
-                PasswordHash = "example",
-                Nickname = "Poseidon",
-                Role = Role.User,
-                Wallet = 25,
-                Pet = new Pet
-                {
-                    Name = "Tagliatelle",
-                    WeightGrams = 2300,
-                }
-            };
-
-            var user3 = new User
-            {
-                Email = "example3@example.com",
-                PasswordHash = "example",
-                Nickname = "Zeus",
-                Role = Role.User,
-                Wallet = 930,
-                Pet = new Pet
-                {
-                    Name = "Fusilli",
-                    WeightGrams = 10200,
-                }
-            };
-
-
-            db.Users.AddRange(user, user2, user3);
+            db.Users.AddRange(users);
             await db.SaveChangesAsync();
         }
-
 
     }
 }
