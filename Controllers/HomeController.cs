@@ -37,7 +37,7 @@ public class HomeController : Controller
             CurrentPet = _context.Pets.FirstOrDefault(p => p.UserId == userId),
 
             TopPets = _context.Pets.OrderByDescending(p => p.WeightGrams)
-                        .Take(3).ToList(),
+                        .Take(4).ToList(),
             Modules = _context.Modules.OrderBy(m => m.Id).ToList(),
             CompletedModules = 5,
             TotalModules = _context.Modules.Count()

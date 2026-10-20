@@ -172,6 +172,12 @@
     padding-right: 10px;
 }
 
+.leaderboard-dashboard ::deep .all-buttons {
+    display: block;
+    margin-left: auto;
+    width: fit-content;
+}
+
 /* progress on dashboard */
 
 .progress-dashboard {
