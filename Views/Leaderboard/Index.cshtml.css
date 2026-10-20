@@ -1,9 +1,14 @@
+
 .leaderboard {
     background-color: #15172E;
     border: 1px solid #6A4779;
     border-radius: 7px;
     padding: 20px;
     font-family: "Cinzel", serif;
+    width:100%;
+    max-width: 1100px;
+    margin: 20px auto;
+    
 }
 
 .leaderboard h1 {
@@ -13,7 +18,7 @@
 
 .leaderboard-tier {
     display: grid;
-    grid-template-columns: 40px 1fr auto;
+    grid-template-columns: 40px 70px 1fr auto;
     align-items: center;
     gap: 10px;
     background-color: #1D1B38; 
@@ -26,12 +31,6 @@
     color: #E0A93B;
     font-size: 24px;
     padding-left: 10px;
-}
-
-.leaderboard-picture {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
 }
 
 .leaderboard-name {
@@ -49,4 +48,46 @@
     width: 65px;
     height: 65px;
     object-fit: contain;
+}
+
+/* responsive design */
+
+@media (max-width: 1100px) {
+    .leaderboard-page {
+        padding: 10px 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    .leaderboard-page {
+        padding: 10px;
+        min-height: auto;
+    }
+
+    .leaderboard {
+        width: 100%;
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+
+    .leaderboard-tier {
+        grid-template-columns: 30px 50px 1fr auto;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .leaderboard-image {
+        width: 45px;
+        height: 45px;
+    }
+
+    .leaderboard-rank {
+        font-size: 18px;
+    }
+
+    .leaderboard-name,
+    .leaderboard-weight {
+        font-size: 15px;
+    }
 }
