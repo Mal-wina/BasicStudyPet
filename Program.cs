@@ -47,6 +47,8 @@ builder.Services.AddSerilog((services, LoggerConfiguration) =>
                                 e.MessageTemplate.Text.Contains("Executed DbCommand"));
 });
 
+builder.Services.AddScoped<AchievementService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
