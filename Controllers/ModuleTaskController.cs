@@ -2,6 +2,7 @@ using BasicStudyPet.Models;
 using BasicStudyPet.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BasicStudyPet.Controllers;
 
@@ -66,6 +67,101 @@ public class ModuleTaskController : Controller
             TempData["AnswerFeedback"] = "Incorrect answer.";
         }
         return RedirectToAction("Details", new { id = taskId });
+    }
+
+        [HttpGet]
+    public IActionResult Create()
+    {
+        PopulateDropdowns();
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult Create(ModuleTask task)
+    {
+        if (!ModelState.IsValid)
+        {
+            PopulateDropdowns();
+            return View(task);
+        }
+
+        _context.ModuleTasks.Add(task);
+        _context.SaveChanges();
+
+        return RedirectToAction("Details", "Module", new { id = task.ModuleId });
+    }
+
+    [HttpGet]
+    public IActionResult Edit(int id)
+    {
+        var task = _context.ModuleTasks.Find(id);
+        if (task == null)
+        {
+            _logger.LogError("[ModuleTaskController] Task not found");
+            return NotFound();
+        }
+
+        PopulateDropdowns();
+        return View(task);
+    }
+
+    [HttpPost]
+    public IActionResult Edit(ModuleTask task)
+    {
+        if (!ModelState.IsValid)
+        {
+            PopulateDropdowns();
+            return View(task);
+        }
+
+        var existing = _context.ModuleTasks.Find(task.Id);
+        if (existing == null)
+        {
+            _logger.LogError("[ModuleTaskController] Task not found");
+            return NotFound();
+        }
+
+        existing.ModuleId = task.ModuleId;
+        existing.DifficultyId = task.DifficultyId;
+        existing.Question = task.Question;
+        existing.SortOrder = task.SortOrder;
+        existing.Explanation = task.Explanation;
+        _context.SaveChanges();
+
+        return RedirectToAction("Details", "Module", new { id = existing.ModuleId });
+    }
+
+    [HttpGet]
+    public IActionResult Delete(int id)
+    {
+        var task = _context.ModuleTasks.Find(id);
+        if (task == null)
+        {
+            _logger.LogError("[ModuleTaskController] Task not found");
+            return NotFound();
+        }
+        return View(task);
+    }
+
+    [HttpPost]
+    public IActionResult DeleteConfirmed(int id)
+    {
+        var task = _context.ModuleTasks.Find(id);
+        if (task == null)
+        {
+            _logger.LogError("[ModuleTaskController] Task not found");
+            return NotFound();
+        }
+
+        _context.SaveChanges();
+
+        return RedirectToAction("Details", "Module", new { id = task.ModuleId });
+    }
+
+    private void PopulateDropdowns()
+    {
+        ViewBag.Modules = new SelectList(_context.Modules, "Id", "Name");
+        ViewBag.Difficulties = new SelectList(_context.Difficulties, "Id", "DifficultyLevel");
     }
 
 }
