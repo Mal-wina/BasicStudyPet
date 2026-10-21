@@ -2,7 +2,9 @@ using BasicStudyPet.Models;
 using BasicStudyPet.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 using System.IO.Compression;
+using BasicStudyPet.Enums;
 
 namespace BasicStudyPet.Controllers;
 
@@ -18,7 +20,7 @@ public class ModuleController : Controller
     }
 
 
-
+    [Authorize]
     public IActionResult Details(int id)
     {
         var module = _context.Modules
@@ -39,4 +41,86 @@ public class ModuleController : Controller
         return View(module);
     }
 
+    [HttpGet]
+    [Authorize(Roles ="Admin")]
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public IActionResult Create(Module module)
+    {
+        if(!ModelState.IsValid)
+        {
+            return View(module);
+        }
+
+        _context.Modules.Add(module);
+        _context.SaveChanges();
+
+        return RedirectToAction("Details", new { id = module.Id });
+    }
+
+    [HttpGet]
+    [Authorize(Roles = "Admin")]
+    public IActionResult Edit(int id)
+    {
+        var module = _context.Modules.Find(id);
+
+        if(module == null)
+        {
+            return NotFound();
+        }
+
+        return View(module);
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public IActionResult Edit(Module module)
+    {
+        if(!ModelState.IsValid)
+        {
+            return View(module);
+        }
+
+        _context.Modules.Update(module);
+        _context.SaveChanges();
+
+        return RedirectToAction("Details", new {id = module.Id });
+    }
+
+    [HttpGet]
+    [Authorize(Roles = "Admin")]
+
+    public IActionResult Delete(int id)
+    {
+        var module = _context.Modules.Find(id);
+
+        if(module == null)
+        {
+            return NotFound();
+        }
+
+        return View(module);
+    }
+
+    [HttpDelete]
+    [Authorize(Roles = "Admin")]
+    public IActionResult DeleteConfirmed(int id)
+    {
+        var module = _context.Modules.Find(id);
+
+        if(module == null)
+        {
+            return NotFound();
+        }
+
+        _context.Modules.Remove(module);
+        _context.SaveChanges();
+
+        return RedirectToAction("Index", "Home");
+    }
 }
