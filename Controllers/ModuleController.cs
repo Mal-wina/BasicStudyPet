@@ -2,6 +2,7 @@ using BasicStudyPet.Models;
 using BasicStudyPet.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 using System.IO.Compression;
 
 namespace BasicStudyPet.Controllers;
@@ -37,6 +38,21 @@ public class ModuleController : Controller
             .ToList();
 
         return View(module);
+    }
+
+    public IActionResult Create()
+    {
+        //teacher logic
+    }
+
+    public IActionResult Edit(int id)
+    {
+        // teacher logic
+    }
+
+    public IActionResult Delete(int id)
+    {
+        
     }
 
 }
