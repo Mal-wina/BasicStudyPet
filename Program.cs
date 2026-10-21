@@ -19,7 +19,8 @@ builder.Services.AddDbContext<StudyPetDbContext>(options =>
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 {
     options.SignIn.RequireConfirmedAccount = false; // disabled email confirmation for easy testing
-}).AddEntityFrameworkStores<StudyPetDbContext>();
+}).AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<StudyPetDbContext>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
