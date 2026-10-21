@@ -1,3 +1,15 @@
+.admin-options {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.admin-options form {
+    margin: 0;
+}
+
+
 .module-details {
     width: 100%;
     font-family: "Cinzel", serif;
