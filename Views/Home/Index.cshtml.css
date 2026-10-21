@@ -86,6 +86,12 @@
     margin-top: 14px;
 }
 
+.dashboard-bottom-row,
+.dashboard-top-row {
+    gap: 10px;
+    margin-top: 10px;
+}
+
 /* shared styles */
 .pet-main-page,
 .leaderboard-dashboard,
