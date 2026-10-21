@@ -13,7 +13,7 @@ namespace BasicStudyPet.Controllers
         {
             _context = context;
         }
-        public async Task<IActionResult> Index(string? searchString, AchievementType? achievementType)
+        public async Task<IActionResult> Index(string? searchString, List<AchievementType>? achievementTypes)
         { 
             IQueryable<Achievement> achievements = _context.Achievements;
 
@@ -23,10 +23,10 @@ namespace BasicStudyPet.Controllers
                 .Where(a => a.Name.Contains(searchString));
             }
 
-            if (achievementType != null)
+            if (achievementTypes != null && achievementTypes.Any())
             {
                 achievements = achievements
-                .Where(a => a.AchievementType == achievementType);
+                .Where(a => achievementTypes.Contains(a.AchievementType));
             }
 
             return View(await achievements.ToListAsync());
