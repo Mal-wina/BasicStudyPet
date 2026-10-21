@@ -1,0 +1,30 @@
+@model BasicStudyPet.Models.Module
+<link rel="stylesheet" href="~/css/adminModule.css" asp-append-version="true" />
+
+<section class="admin-module">
+    <h1>Edit Module</h1>
+
+    <form asp-action="Edit"
+        method="post"
+        class="admin-module-form">
+
+        <input type="hidden" asp-for="Id" />
+        
+        <div>
+            <label asp-for="Name"></label>
+            <input asp-for="Name" />
+
+            <span asp-validation-for="Name"></span>
+        </div>
+
+        <div class="admin-buttons">
+            <button type="submit" class="all-buttons">
+                Save Changes
+            </button>
+
+            <a asp-asp-controller="Module" asp-action="Details" asp-route-id="@Model.Id" class="all-buttons">
+                Cancel
+            </a>
+        </div>
+        </form>
+</section>
