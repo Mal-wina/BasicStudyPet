@@ -45,6 +45,10 @@ public class ModuleController : Controller
     [Authorize(Roles ="Admin")]
     public IActionResult Create()
     {
+        if(_context.Modules.Count() >=12)
+        {
+            return RedirectToAction("Index", "Home");
+        }
         return View();
     }
 
@@ -52,6 +56,11 @@ public class ModuleController : Controller
     [Authorize(Roles = "Admin")]
     public IActionResult Create(Module module)
     {
+        if(_context.Modules.Count() >= 12)
+        {
+            ModelState.AddModelError("", "The maximum number of modules is 12.");
+            return View(module);
+        }
         if(!ModelState.IsValid)
         {
             return View(module);
@@ -92,20 +101,6 @@ public class ModuleController : Controller
         return RedirectToAction("Details", new {id = module.Id });
     }
 
-    [HttpGet]
-    [Authorize(Roles = "Admin")]
-
-    public IActionResult Delete(int id)
-    {
-        var module = _context.Modules.Find(id);
-
-        if(module == null)
-        {
-            return NotFound();
-        }
-
-        return View(module);
-    }
 
     [HttpDelete]
     [Authorize(Roles = "Admin")]
