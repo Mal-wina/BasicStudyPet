@@ -1,19 +1,21 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using BasicStudyPet.Models;
 
 namespace BasicStudyPet.Data;
 
-public class StudyPetDbContext : DbContext
+public class StudyPetDbContext : IdentityDbContext<IdentityUser>
 {
-    public StudyPetDbContext(DbContextOptions<StudyPetDbContext> options) : base(options)
+    public StudyPetDbContext(DbContextOptions<StudyPetDbContext> options)
+        : base(options)
     {
-
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-       
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<Module>().HasData(
             new Module { Id = 1, Name = "Frequently Asked Questions" },
             new Module { Id = 2, Name = "Introduction" },
@@ -29,7 +31,6 @@ public class StudyPetDbContext : DbContext
             new Module { Id = 12, Name = "React with HTTP POST, PUT and DELETE" }
         );
 
-        base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(StudyPetDbContext).Assembly);
     }
 
@@ -48,4 +49,3 @@ public class StudyPetDbContext : DbContext
     public DbSet<TaskAttemptLog> TaskAttemptLog => Set<TaskAttemptLog>();
 
 }
-

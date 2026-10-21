@@ -60,11 +60,14 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-//Database seeding
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<StudyPetDbContext>();
-    await DbSeeder.SeedAsync(db);
+    var services = scope.ServiceProvider;
+
+    await DbSeeder.SeedAsync(services.GetRequiredService<StudyPetDbContext>());
+    await IdentitySeeder.SeedAsync(
+        services.GetRequiredService<UserManager<IdentityUser>>(),
+        services.GetRequiredService<RoleManager<IdentityRole>>());
 }
 
 app.UseHttpsRedirection();
