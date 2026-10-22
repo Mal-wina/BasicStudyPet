@@ -30,7 +30,18 @@
     </div>
 
     <div class="achievement-grid">
-        <div class="achievements-card">
+                @foreach (var achievement in Model)
+                {
+                        <div class="achievments-card">
+                                <img src="/images/achievement-1.webp"
+                                class="achievment-image"
+                                alt="First Steps achievment" />
+                                <h2>@achievement.Name</h2>
+                                <p>@achievement.Description</p>
+                                <span class="achievement-status">Unlocked</span>
+                        </div>
+                }
+                <!-- <div class="achievements-card">
                 <img src="/images/achievement-1.webp"
                 class="achievement-image"
                 alt="First Steps achievement" />
@@ -118,6 +129,6 @@
                 <h2>First Steps</h2>
                 <p>Create your pet</p>
                 <span class="achievement-status">Unlocked</span>
-        </div>
+        </div> -->
     </div>
 </section>
