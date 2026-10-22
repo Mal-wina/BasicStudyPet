@@ -13,14 +13,14 @@
         <form asp-action="Index" method="get">
                 <input name="searchString" type="text" class="achievement-search" placeholder="Search achievements..." />
     <div class="achievement-filters">
-        <button class="filter-button" name="achievementTypes">All</button>
-        <button class="filter-button" name="achievementTypes">Unlocked</button>
-        <button class="filter-button" name="achievementTypes">Locked</button>
+        <button class="filter-button">All</button>
+        <button class="filter-button">Unlocked</button>
+        <button class="filter-button">Locked</button>
         <button class="filter-button" name="achievementTypes" value="PetWeight">Pet</button>
-        <button class="filter-button" name="achievementTypes">Streak</button>
-        <button class="filter-button" name="achievementTypes">Coins</button>
-        <button class="filter-button" name="achievementTypes">Daily Quests</button>
-        <button class="filter-button" name="achievementTypes">Modules</button>
+        <button class="filter-button" name="achievementTypes" value="StreakDays">Streak</button>
+        <button class="filter-button" name="achievementTypes" value="Coins">Coins</button>
+        <button class="filter-button" name="achievementTypes" value="QuestsClaimed">Daily Quests</button>
+        <button class="filter-button" name="achievementTypes" value="ModulesCompleted">Modules</button>
         </form>
     </div>
     <div class="achievements-summary">
