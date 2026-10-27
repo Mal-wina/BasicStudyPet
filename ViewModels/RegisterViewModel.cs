@@ -20,5 +20,8 @@ namespace BasicStudyPet.ViewModels
         [Compare("Password", ErrorMessage = "The passwords do not match.")]
 
         public string ConfirmedPassword { get; set; } = string.Empty;
+
+        [Required]
+        public string ProfilePicture { get; set; } ="";
     }
 }
