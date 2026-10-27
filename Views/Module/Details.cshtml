@@ -6,7 +6,8 @@
 
 <section class="module-details">
 
-    <h1>Module @Model.Id</h1>
+    <div class="module-header">
+        <h1>Module @Model.Id</h1>
 
     @if (User.IsInRole("Admin"))
     {
@@ -34,6 +35,8 @@
                 </form>
         </div>
     }
+    </div>
+    <div class="task-header">
     <h2>Tasks</h2>
 
     @if (Model.AllTasks.Count == 0)
@@ -61,4 +64,5 @@
             }
         </div>
     }
+    </div>
 </section>
