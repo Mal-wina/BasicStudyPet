@@ -3,6 +3,8 @@ using BasicStudyPet.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using BasicStudyPet.Services;
+using BasicStudyPet.Enums;
 
 namespace BasicStudyPet.Controllers;
 
@@ -10,11 +12,13 @@ public class ModuleTaskController : Controller
 {
     private readonly StudyPetDbContext _context;
     private readonly ILogger<ModuleTaskController> _logger;
+    private readonly AchievementService _achievements;
 
-    public ModuleTaskController(StudyPetDbContext context, ILogger<ModuleTaskController> logger)
+    public ModuleTaskController(StudyPetDbContext context, ILogger<ModuleTaskController> logger, AchievementService achievements)
     {
         _context = context;
         _logger = logger;
+        _achievements = achievements;
     }
     public IActionResult Details(int id)
     {
@@ -36,6 +40,8 @@ public class ModuleTaskController : Controller
     public async Task<IActionResult> SubmitAnswer(int taskId, int optionId)
     {
         //TODO: Need to check for earlier attemps in TaskAttempLog
+
+        int userId = 3;
 
         var option = await _context.TaskOptions
         .Include(o => o.ModuleTask)
@@ -66,6 +72,11 @@ public class ModuleTaskController : Controller
         {
             TempData["AnswerFeedback"] = "Incorrect answer.";
         }
+
+        await _achievements.CheckAchievementsAsync(userId, AchievementType.TasksCompleted);
+        await _achievements.CheckAchievementsAsync(userId, AchievementType.FirstTryCorrect);
+        await _achievements.CheckAchievementsAsync(userId, AchievementType.ModulesCompleted);
+
         return RedirectToAction("Details", new { id = taskId });
     }
 
