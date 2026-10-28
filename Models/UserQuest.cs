@@ -11,7 +11,6 @@ public class UserQuest
 
     public int Progress { get; set; }
 
-    public DateTime Date {get; set;}
 
     public DateTime? CompletedAt { get; set; }
 
@@ -19,7 +18,6 @@ public class UserQuest
 
 
     public User User { get; set; } = null!;
-    public Quest Quest { get; set; } = null!;
     
     public DailyQuest DailyQuest { get; set; } = null!;
 
