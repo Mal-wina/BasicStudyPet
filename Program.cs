@@ -37,6 +37,8 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
+builder.Services.AddScoped<QuestService>();
+
 builder.Services.AddSerilog((services, LoggerConfiguration) =>
 {
     LoggerConfiguration

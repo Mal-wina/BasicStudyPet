@@ -1,5 +1,6 @@
 using BasicStudyPet.Data;
 using BasicStudyPet.Models;
+using BasicStudyPet.Services;
 using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,11 +12,13 @@ public class PetController : Controller
 {
     private readonly StudyPetDbContext _context;
     private readonly ILogger<PetController> _logger;
+    private readonly QuestService _questservice;
 
-    public PetController(StudyPetDbContext context, ILogger<PetController> logger)
+    public PetController(StudyPetDbContext context, QuestService questService, ILogger<PetController> logger)
     {
         _context = context;
         _logger = logger;
+        _questservice = questService;
     }
 
     public IActionResult Index()
@@ -142,8 +145,9 @@ public class PetController : Controller
     }
 
     [HttpPost]
-    public IActionResult FeedPet(int petId)
-    {
+    public async Task<IActionResult> FeedPet(int petId)
+    {  
+        var userId = 4; //temporary
         var pet = _context.Pets.Find(petId);
         if (pet == null)
             return NotFound();
@@ -160,6 +164,8 @@ public class PetController : Controller
 
         user.Wallet -= 10;
         pet.WeightGrams += 100;
+
+        await _questservice.RecordProgress(userId, Enums.QuestType.FeedCount, 1);
 
         _context.SaveChanges();
 
