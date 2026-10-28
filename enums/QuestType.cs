@@ -7,5 +7,6 @@ public enum QuestType
     FeedCount,
     CoinsSpent,
     CoinsEarned,
-    CompleteModules
+    CompleteModules,
+    AchievementEarned
 }
