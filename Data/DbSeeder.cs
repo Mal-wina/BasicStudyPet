@@ -90,7 +90,7 @@ public static class DbSeeder
                     CoinsGranted = 10,
                     QuestType = QuestType.CompleteModules,
                     TargetValue = 1,
-                    IsActive = false
+                    IsActive = true
 
                 },
                 new()
@@ -100,7 +100,7 @@ public static class DbSeeder
                     CoinsGranted = 10,
                     QuestType = QuestType.FeedCount,
                     TargetValue = 2,
-                    IsActive = false
+                    IsActive = true
                     
                 },
 
@@ -111,7 +111,7 @@ public static class DbSeeder
                     CoinsGranted = 10,
                     QuestType = QuestType.CompleteTasks,
                     TargetValue = 1,
-                    IsActive = false
+                    IsActive = true
                 },
 
                 new()
@@ -121,7 +121,7 @@ public static class DbSeeder
                     CoinsGranted = 10,
                     QuestType = QuestType.FirstTryCorrect,
                     TargetValue = 3,
-                    IsActive = false
+                    IsActive = true
                 },
 
                 new()
@@ -131,7 +131,7 @@ public static class DbSeeder
                     CoinsGranted = 30,
                     QuestType = QuestType.CoinsEarned,
                     TargetValue = 100,
-                    IsActive = false
+                    IsActive = true
                 },
 
                 new()
@@ -141,7 +141,7 @@ public static class DbSeeder
                     CoinsGranted = 20,
                     QuestType = QuestType.AchievementEarned,
                     TargetValue = 1,
-                    IsActive = false
+                    IsActive = true
                 },
 
                 new()
@@ -151,7 +151,7 @@ public static class DbSeeder
                     CoinsGranted = 30,
                     QuestType = QuestType.CompleteModules,
                     TargetValue = 2,
-                    IsActive = false
+                    IsActive = true
                 },
 
                 new()
@@ -161,7 +161,7 @@ public static class DbSeeder
                     CoinsGranted = 50,
                     QuestType = QuestType.AchievementEarned,
                     TargetValue = 2,
-                    IsActive = false
+                    IsActive = true
                 },
 
                 new()
@@ -171,7 +171,7 @@ public static class DbSeeder
                     CoinsGranted = 40,
                     QuestType = QuestType.FeedCount,
                     TargetValue = 10,
-                    IsActive = false
+                    IsActive = true
                 }
             };
 
