@@ -3,24 +3,28 @@ using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
 using SQLitePCL;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 
 namespace BasicStudyPet.Controllers;
 
+[Authorize]
 public class PlayerController : Controller
 {
     private readonly StudyPetDbContext _context;
-    //Creating logger
     private readonly ILogger<PlayerController> _logger;
+    private readonly UserManager<User> _userManager;
 
-    public PlayerController(StudyPetDbContext context, ILogger<PlayerController> logger)
+    public PlayerController(StudyPetDbContext context, UserManager<User> userManager, ILogger<PlayerController> logger)
     {
         _context = context;
-        //Initializing logger
+        _userManager = userManager;
         _logger = logger;
+
     }
     public IActionResult Index()
     {
-        int userId = 3;
+        var userId = _userManager.GetUserId(User)!;
 
         var user = _context.Users
         .Include(u => u.Pet)

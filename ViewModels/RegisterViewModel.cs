@@ -5,15 +5,20 @@ namespace BasicStudyPet.ViewModels
     public class RegisterViewModel
     {
         [Required]
-        [EmailAddress(ErrorMessage ="Please enter a valid email address.")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
         public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please choose a nickname.")]
+        [StringLength(30, MinimumLength = 3, ErrorMessage = "Nickname must be between 3 and 30 characters.")]
+        public string Nickname { get; set; } = string.Empty;
+
 
         [Required]
         [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be at least 6 characters long.")]
         [RegularExpression(@"^(?=.*[A-Z])(?=.*[a-zA-Z0-9]).{6,}$", ErrorMessage = "Password must contain at least one capital letter and one special character.")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
-     
+
         [Required(ErrorMessage = "Please confirm your password.")]
         [DataType(DataType.Password)]
         [Display(Name = "Confirm password")]
@@ -22,6 +27,6 @@ namespace BasicStudyPet.ViewModels
         public string ConfirmedPassword { get; set; } = string.Empty;
 
         [Required]
-        public string ProfilePicture { get; set; } ="";
+        public string ProfilePicture { get; set; } = "";
     }
 }

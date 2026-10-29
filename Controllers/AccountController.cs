@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.ViewModels;
+using BasicStudyPet.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
@@ -8,10 +10,10 @@ namespace BasicStudyPet.Controllers;
 
 public class AccountController : Controller
 {
-    private readonly UserManager<IdentityUser> _userManager;
-    private readonly SignInManager<IdentityUser> _signInManager;
+    private readonly UserManager<User> _userManager;
+    private readonly SignInManager<User> _signInManager;
 
-    public AccountController(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager)
+    public AccountController(UserManager<User> userManager, SignInManager<User> signInManager)
     {
         _userManager = userManager;
         _signInManager = signInManager;
@@ -23,12 +25,19 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
-        if(ModelState.IsValid)
+        if (ModelState.IsValid)
         {
-            var user = new IdentityUser { UserName = model.Email, Email = model.Email };
+            if (await _userManager.Users.AnyAsync(u => u.Nickname == model.Nickname))
+            {
+                ModelState.AddModelError(nameof(model.Nickname), "That nickname is already taken.");
+                return View(model);
+            }
+
+
+            var user = new User { Nickname = model.Nickname, UserName = model.Email, Email = model.Email };
             var result = await _userManager.CreateAsync(user, model.Password);
 
-            if(result.Succeeded)
+            if (result.Succeeded)
             {
                 await _userManager.AddToRoleAsync(user, "User");
                 await _signInManager.SignInAsync(user, isPersistent: false);
@@ -57,21 +66,21 @@ public class AccountController : Controller
         ? model.ReturnUrl
         : Url.Action("Index", "Home") ?? "~/";
 
-    if(ModelState.IsValid)
-    {
-        var result = await _signInManager.PasswordSignInAsync(
-            model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
-        
-        if(result.Succeeded)
+        if (ModelState.IsValid)
         {
-            return Redirect(targetUrl);
+            var result = await _signInManager.PasswordSignInAsync(
+                model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
+
+            if (result.Succeeded)
+            {
+                return Redirect(targetUrl);
+            }
+
+            ModelState.AddModelError(string.Empty, "Invalid login attempt.");
         }
 
-        ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+        return View(model);
     }
-
-    return View(model);
-}
     [HttpPost]
     public async Task<IActionResult> Logout()
     {
