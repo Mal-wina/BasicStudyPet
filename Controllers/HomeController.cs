@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.Models;
 using BasicStudyPet.Data;
 using BasicStudyPet.ViewModels;
+using Microsoft.EntityFrameworkCore;
 
 namespace BasicStudyPet.Controllers;
 
@@ -20,15 +21,17 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        int userId = 3;
+        var email = User.Identity?.Name;
 
-        var currentUser = _context.Users.Find(userId);
+        var currentUser = _context.Users.Include(u => u.Pet).FirstOrDefault(u => u.Email == email);
 
         if (currentUser == null)
         {
             _logger.LogError("[HomeController] User not found");
             return NotFound();
         }
+
+        int userId = currentUser.Id;
 
         var model = new DashboardViewModel
         {
