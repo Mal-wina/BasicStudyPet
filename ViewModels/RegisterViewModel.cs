@@ -12,7 +12,6 @@ namespace BasicStudyPet.ViewModels
         [StringLength(30, MinimumLength = 3, ErrorMessage = "Nickname must be between 3 and 30 characters.")]
         public string Nickname { get; set; } = string.Empty;
 
-
         [Required]
         [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be at least 6 characters long.")]
         [RegularExpression(@"^(?=.*[A-Z])(?=.*[a-zA-Z0-9]).{6,}$", ErrorMessage = "Password must contain at least one capital letter and one special character.")]

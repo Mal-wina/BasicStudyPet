@@ -12,7 +12,6 @@ public class AccountController : Controller
 {
     private readonly UserManager<User> _userManager;
     private readonly SignInManager<User> _signInManager;
-
     public AccountController(UserManager<User> userManager, SignInManager<User> signInManager)
     {
         _userManager = userManager;
@@ -34,7 +33,7 @@ public class AccountController : Controller
             }
 
 
-            var user = new User { Nickname = model.Nickname, UserName = model.Email, Email = model.Email };
+            var user = new User { Nickname = model.Nickname, UserName = model.Email, Email = model.Email, ProfilePicture = model.ProfilePicture };
             var result = await _userManager.CreateAsync(user, model.Password);
 
             if (result.Succeeded)

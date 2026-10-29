@@ -18,6 +18,8 @@ namespace BasicStudyPet.Models
         public List<UserQuest> Quests { get; set; } = [];
         public List<UserAchievement> Achievements { get; set; } = [];
 
+        public string ProfilePicture { get; set; } = "";
+
     }
 }
 
