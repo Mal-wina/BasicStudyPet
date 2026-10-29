@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.Data;
 using BasicStudyPet.ViewModels;
+using Microsoft.EntityFrameworkCore;
 
 namespace BasicStudyPet.Controllers
 {
@@ -20,22 +21,25 @@ namespace BasicStudyPet.Controllers
             }
 
             int pageSize = 8;
-            int totalPets = _context.Pets.Count();
 
-            var pets = _context.Pets
+            var students = _context.Pets.Where(p => p.User.Role == Enums.Role.User);
+
+            int totalPets = students.Count();
+
+            var pets = students
             .OrderByDescending(p => p.WeightGrams)
             .ThenBy(p => p.Id)
-            .Skip((page -1)* pageSize)
+            .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToList();
 
-        var model = new LeaderboardViewModel
-        {
-            Pets = pets,
-            CurrentPage = page,
-            HasNextPage = _context.Pets.Count() > page * pageSize,
-            TotalPages = (int)Math.Ceiling((double)totalPets / pageSize)
-        };
+            var model = new LeaderboardViewModel
+            {
+                Pets = pets,
+                CurrentPage = page,
+                HasNextPage = _context.Pets.Count() > page * pageSize,
+                TotalPages = (int)Math.Ceiling((double)totalPets / pageSize)
+            };
 
             return View(model);
         }
