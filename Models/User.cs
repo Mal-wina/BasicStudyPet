@@ -18,7 +18,7 @@ namespace BasicStudyPet.Models
 
 
 
-        public Pet? Pet { get; set; }
+        public Pet Pet { get; set; } = null!;
         public List<TaskAttemptLog> TaskAttempts { get; set; } = [];
         public List<UserQuest> Quests { get; set; } = [];
         public List<UserAchievement> Achievements { get; set; } = [];
