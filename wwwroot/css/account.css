@@ -74,6 +74,25 @@
     margin-top: 6px;
 }
 
+.profile-picture-choice label {
+    cursor: pointer;
+}
+
+.profile-picture-choice input {
+    display: none;
+}
+
+.profile-picture-choice img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.profile-picture-choice input:checked + img {
+    border-color: #E0A93B;
+}
+
 /* responsive design */
 
 @media(max-width:800px) {

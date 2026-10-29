@@ -1,4 +1,5 @@
 using BasicStudyPet.Data;
+using BasicStudyPet.Services;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Serilog.Events; // Required for LogEventLevel
