@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using SQLitePCL;
+using BasicStudyPet.Data;
 
 namespace BasicStudyPet.Controllers;
 
@@ -11,10 +13,12 @@ public class AccountController : Controller
     private readonly UserManager<IdentityUser> _userManager;
     private readonly SignInManager<IdentityUser> _signInManager;
 
-    public AccountController(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager)
+    private readonly StudyPetDbContext _context;
+    public AccountController(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, StudyPetDbContext context)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _context = context;
     }
 
     [HttpGet]
@@ -30,6 +34,16 @@ public class AccountController : Controller
 
             if(result.Succeeded)
             {
+                var studyPetUser = new Models.User
+                {
+                    Email = model.Email,
+                    Nickname = model.Nickname,
+                    ProfilePicture = model.ProfilePicture
+                };
+
+                _context.Users.Add(studyPetUser);
+                await _context.SaveChangesAsync();
+
                 await _userManager.AddToRoleAsync(user, "User");
                 await _signInManager.SignInAsync(user, isPersistent: false);
                 return RedirectToAction("Index", "Home");

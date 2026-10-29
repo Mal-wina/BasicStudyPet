@@ -15,7 +15,7 @@ namespace BasicStudyPet.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.13");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.14");
 
             modelBuilder.Entity("BasicStudyPet.Models.Achievement", b =>
                 {
@@ -411,6 +411,10 @@ namespace BasicStudyPet.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ProfilePicture")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -691,8 +695,7 @@ namespace BasicStudyPet.Migrations
                 {
                     b.Navigation("Achievements");
 
-                    b.Navigation("Pet")
-                        .IsRequired();
+                    b.Navigation("Pet");
 
                     b.Navigation("Quests");
 
