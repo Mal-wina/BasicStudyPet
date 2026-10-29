@@ -68,7 +68,8 @@ using (var scope = app.Services.CreateScope())
     await DbSeeder.SeedAsync(services.GetRequiredService<StudyPetDbContext>());
     await IdentitySeeder.SeedAsync(
         services.GetRequiredService<UserManager<IdentityUser>>(),
-        services.GetRequiredService<RoleManager<IdentityRole>>());
+        services.GetRequiredService<RoleManager<IdentityRole>>(),
+        services.GetRequiredService<StudyPetDbContext>());
 }
 
 app.UseHttpsRedirection();

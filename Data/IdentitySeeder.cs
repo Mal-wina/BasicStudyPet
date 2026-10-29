@@ -1,3 +1,4 @@
+using BasicStudyPet.Controllers;
 using Microsoft.AspNetCore.Identity;
 
 namespace BasicStudyPet.Data;
@@ -6,7 +7,9 @@ public static class IdentitySeeder
 {
     public static async Task SeedAsync(
         UserManager<IdentityUser> users,
-        RoleManager<IdentityRole> roles)
+        RoleManager<IdentityRole> roles,
+        StudyPetDbContext db
+        )
     {
         foreach (var role in new[] { "Admin", "User" })
         {
@@ -36,9 +39,30 @@ public static class IdentitySeeder
 
             if (!await users.IsInRoleAsync(user, account.Role))
                 await EnsureSucceeded(users.AddToRoleAsync(user, account.Role));
+        
+            var studyPetUser = db.Users
+            .FirstOrDefault(u => u.Email == account.Email);
+
+            if(studyPetUser == null)
+            {
+                studyPetUser = new Models.User
+            {
+                Email = account.Email,
+                Nickname = account.Role == "Admin" ? "Admin" : "User",
+                ProfilePicture = "profile-picture-1.webp"
+            };
+                db.Users.Add(studyPetUser);
+            }
+            else 
+            {
+                studyPetUser.Nickname = 
+                    account.Role == "Admin" ? "Admin" : "User";
+
+                studyPetUser.ProfilePicture = "profile-picture-1.webp";
+            }
+                await db.SaveChangesAsync();
         }
     }
-
     private static async Task EnsureSucceeded(Task<IdentityResult> resultTask)
     {
         var result = await resultTask;

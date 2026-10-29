@@ -1,0 +1,13 @@
+@model BasicStudyPet.Models.User
+
+@if (Model != null)
+{
+    <div class="profile-card">
+                <img class="profile-picture" src="~/images/@Model.ProfilePicture" alt="Profile picture" style="width:80px; height: 80px; border-radius: 50%; object-fit: cover;"/>
+                 
+                 <div class="profile-info">
+                    <h2>@Model.Nickname</h2>
+                 </div>
+                 
+            </div>
+}

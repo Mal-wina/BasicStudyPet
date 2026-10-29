@@ -38,35 +38,6 @@
   text-shadow: 2px 2px 0 #5B3518;
 }
 
-.profile-card {
-  display:flex;
-  align-items: center;
-  gap:12px;
-  background-color: #15172C;
-  border-radius: 6px;
-  padding: 12px;
-  margin-bottom: 20px;
-}
-
-.profile-picture{
-  width:60px;
-  height: 60px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.profile-info h2{
-  margin: 0;
-  color: #F0DDB6;
-  font-size: 19px;
-}
-
-.profile-info p{
-  margin: 4px 0 0 0;
-  color: #A99AB8;
-  font-size: 11px;
-}
-
 /* rest of navbar */
 
 .side-nav{

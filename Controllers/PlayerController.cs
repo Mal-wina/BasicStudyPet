@@ -20,11 +20,11 @@ public class PlayerController : Controller
     }
     public IActionResult Index()
     {
-        int userId = 3;
+        var email = User.Identity?.Name;
 
         var user = _context.Users
         .Include(u => u.Pet)
-        .FirstOrDefault(u => u.Id == userId);
+        .FirstOrDefault(u => u.Email == email);
 
         if (user == null)
         {

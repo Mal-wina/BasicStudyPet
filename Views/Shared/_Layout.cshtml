@@ -1,5 +1,6 @@
 ﻿@using System.Diagnostics.Eventing.Reader
 @using Microsoft.AspNetCore.Identity
+@using Microsoft.EntityFrameworkCore.Infrastructure
 @inject SignInManager<IdentityUser> SignInManager
 
 @{
@@ -35,14 +36,7 @@
                     <h1>StudyPet</h1>
                 </div>
 
-            <div class="profile-card">
-                <img class="profile-picture" src="/images/profile-placeholder.png" alt="Profile picture" />
-                 
-                 <div class="profile-info">
-                    <h2>@User.Identity?.Name!</h2>
-                 </div>
-                 
-            </div>
+            @await Component.InvokeAsync("UserProfile")
 
             <nav class="side-nav">
 
