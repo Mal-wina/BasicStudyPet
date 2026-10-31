@@ -146,6 +146,18 @@
     cursor: pointer;
 }
 
+/* responsive design on smaller screens */
+@media (max-width: 1200px) {
+    .profile-second-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .profile-modules-picture {
+        width: 200px;
+        height: auto;
+    }
+}
+
 @media (max-width: 700px) {
     .profile-first-row {
         flex-direction: column;

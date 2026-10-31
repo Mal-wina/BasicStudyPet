@@ -9,13 +9,13 @@
 
 .sidebar {
   width: 230px;
-  height: 100vh;
   box-sizing: border-box;
   background-color: #15172E;
   border-right: 2px solid #6A4779;
   padding: 18px 12px;
   display: flex;
   flex-direction: column;
+  align-self: stretch;
 }
 
 .sidebar-top {

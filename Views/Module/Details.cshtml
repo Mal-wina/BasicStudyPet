@@ -7,7 +7,8 @@
 <section class="module-details">
 
     <div class="module-header">
-        <h1>Module @Model.Id</h1>
+        <p class="module-number"> Module @Model.Id</p>
+        <h1> @Model.Name</h1>
 
     @if (User.IsInRole("Admin"))
     {
@@ -18,9 +19,8 @@
                 class="all-buttons">
                 Edit Module</a>
 
-                <a asp-controller="ModuleTask"
+                <a asp-controller="Module"
                 asp-action="Create"
-                asp-route-id="@Model.Id"
                 class="all-buttons">
                 Add Module</a>
 
@@ -29,7 +29,7 @@
                 asp-route-id="@Model.Id"
                 method="post"
                 onsubmit="return confirm('Are you sure you want to delete @Model.Name?')">
-                <button type="submit" class="all-buttons">
+                <button type="submit" class="delete-button">
                     Delete Module
                 </button>
                 </form>
@@ -37,9 +37,23 @@
     }
     </div>
     <div class="task-header">
-    <h2>Tasks</h2>
+        <div class="task-title">
+            <div>
 
-    @if (Model.AllTasks.Count == 0)
+                <h2>Tasks</h2>
+            </div>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="ModuleTask"
+                asp-action="Create"
+                asp-route-moduleId="@Model.Id"
+                class="all-buttons">
+                + Add Task</a>
+            }
+            </div>
+
+            @if (Model.AllTasks.Count == 0)
     {
         <p>This module has no tasks yet.</p>
     }
@@ -50,16 +64,36 @@
             {
                 <div class="task-card">
                     <h3>Task @task.Id</h3>
-                    <p>@task.Question</p>
-                    <ul>
-                        @foreach (var option in task.Options)
-                        {
-                            <li>@option.Text</li>
-                        }
-                    </ul>
-                    <a asp-controller="ModuleTask" asp-action="Details" asp-route-id="@task.Id" class="all-buttons">
-                        View task
-                    </a>
+                    <p class="task-description">Quiz</p>
+
+                    <div class="task-card-buttons">
+
+                        <a asp-controller="ModuleTask"
+                        asp-action="Details"
+                        asp-route-id="@task.Id"
+                        class="task-view-button">
+                        View Task</a>
+                    
+                    @if (User.IsInRole("Admin"))
+                    {
+                                <a asp-controller="ModuleTask"
+                                asp-action="Edit"
+                                asp-route-id="@task.Id"
+                                class="task-edit-button">
+                                Edit</a>
+
+                                <form asp-controller="ModuleTask"
+                                asp-action="DeleteConfirmed"
+                                asp-route-id="@task.Id"
+                                method="post">
+
+                                <button type="submit"
+                                class="task-delete-button all-buttons">
+                                Delete</button>
+
+                                </form>
+                            }
+                    </div>
                 </div>
             }
         </div>

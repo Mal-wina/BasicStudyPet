@@ -102,7 +102,7 @@ public class ModuleController : Controller
     }
 
 
-    [HttpDelete]
+    [HttpPost]
     [Authorize(Roles = "Admin")]
     public IActionResult DeleteConfirmed(int id)
     {
