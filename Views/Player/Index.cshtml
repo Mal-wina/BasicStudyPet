@@ -19,7 +19,7 @@
 
     <div class="profile-info">
         <div class="profile-first-row">
-            <img src="/images/profile-picture-1.webp" class="profile-picture" alt="Profile picture" />
+            <img src="~/images/@Model.ProfilePicture" class="player-picture" alt="Profile picture" />
             <h2>@Model.Nickname</h2>
         </div>
         
@@ -29,7 +29,7 @@
                 <div class="profile-content">
                     @if (Model.Pet != null)
                     {
-                        <img src="/images/Owl.png" class="profile-pet-picture" alt="Owl" />
+                        <img src="/images/@(Model.Pet.PetType).png" class="profile-pet-picture" alt="User's pet" />
 
                         <h3>@Model.Pet.Name the Owl</h3>
                         <p>Weight: @((Model.Pet.WeightGrams / 1000.0).ToString("F1")) kg</p>

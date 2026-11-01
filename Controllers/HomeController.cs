@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace BasicStudyPet.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
 
@@ -29,13 +30,15 @@ public class HomeController : Controller
     {
         var userId = _userManager.GetUserId(User)!;
 
-        var currentUser = _context.Users.Find(userId);
+        var currentUser = _context.Users.Include(u => u.Pet).FirstOrDefault(u => u.Email == email);
 
         if (currentUser == null)
         {
             _logger.LogError("[HomeController] User not found");
             return NotFound();
         }
+
+        int userId = currentUser.Id;
 
         var model = new DashboardViewModel
         {

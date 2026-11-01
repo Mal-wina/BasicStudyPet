@@ -38,21 +38,7 @@
                     <h1>StudyPet</h1>
                 </div>
 
-                <div class="profile-card">
-                    <img class="profile-picture" src="/images/profile-placeholder.png" alt="Profile picture" />
-                 
-                    <div class="profile-info">
-                        <h2>@User.Identity?.Name!</h2>
-                    </div>
-                 
-                </div>
-
-                <nav class="side-nav">
-
-                    <a class="nav-link text-decoration-none" asp-controller="Home" asp-action="Index">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Dashboard</span>
-                    </a>
+            @await Component.InvokeAsync("UserProfile")
 
                     <a class="sidebar-link" asp-controller="Player" asp-action="Index">
                         <i class="bi bi-person-fill"></i>
