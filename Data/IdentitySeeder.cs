@@ -1,4 +1,4 @@
-using BasicStudyPet.Controllers;
+using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace BasicStudyPet.Data;
@@ -6,10 +6,8 @@ namespace BasicStudyPet.Data;
 public static class IdentitySeeder
 {
     public static async Task SeedAsync(
-        UserManager<IdentityUser> users,
-        RoleManager<IdentityRole> roles,
-        StudyPetDbContext db
-        )
+        UserManager<User> users,
+        RoleManager<IdentityRole> roles)
     {
         foreach (var role in new[] { "Admin", "User" })
         {
@@ -19,17 +17,18 @@ public static class IdentitySeeder
 
         foreach (var account in new[]
         {
-            (Email: "admin@gmail.com", Password: "Admin@123", Role: "Admin"),
-            (Email: "user@gmail.com", Password: "User@123", Role: "User")
+            (Email: "admin@gmail.com", Nickname: "Admin", Password: "Admin@123", Role: "Admin"),
+            (Email: "user@gmail.com", Nickname: "Student", Password: "User@123", Role: "User")
         })
         {
             var user = await users.FindByEmailAsync(account.Email);
 
             if (user is null)
             {
-                user = new IdentityUser
+                user = new User
                 {
                     UserName = account.Email,
+                    Nickname = account.Nickname,
                     Email = account.Email,
                     EmailConfirmed = true
                 };

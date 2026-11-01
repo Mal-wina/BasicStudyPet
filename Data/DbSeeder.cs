@@ -65,9 +65,7 @@ public static class DbSeeder
             var users = nicknames.Select((nickname, i) => new User
             {
                 Email = $"example{i + 1}@example.com",
-                PasswordHash = "example",
                 Nickname = nickname,
-                Role = Role.User,
                 Wallet = random.Next(0, 1000),
                 Pet = new Pet
                 {

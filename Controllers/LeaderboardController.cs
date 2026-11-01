@@ -22,7 +22,11 @@ namespace BasicStudyPet.Controllers
 
             int pageSize = 8;
 
-            var students = _context.Pets.Where(p => p.User.Role == Enums.Role.User);
+            var adminRoleId = _context.Roles.Where(r => r.Name == "Admin").Select(r => r.Id);
+
+            var students = _context.Pets.Where(p => !_context
+            .UserRoles.Any(ur => ur.UserId == p.UserId && adminRoleId.Contains(ur.RoleId)));
+
 
             int totalPets = students.Count();
 
@@ -37,7 +41,7 @@ namespace BasicStudyPet.Controllers
             {
                 Pets = pets,
                 CurrentPage = page,
-                HasNextPage = _context.Pets.Count() > page * pageSize,
+                HasNextPage = totalPets > page * pageSize,
                 TotalPages = (int)Math.Ceiling((double)totalPets / pageSize)
             };
 

@@ -1,26 +1,30 @@
 using BasicStudyPet.Data;
 using BasicStudyPet.Models;
 using BasicStudyPet.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BasicStudyPet.Controllers;
 
 
-
+[Authorize]
 public class PetController : Controller
 {
     private readonly StudyPetDbContext _context;
     private readonly ILogger<PetController> _logger;
+    private readonly UserManager<User> _userManager;
 
-    public PetController(StudyPetDbContext context, ILogger<PetController> logger)
+    public PetController(StudyPetDbContext context, UserManager<User> userManager, ILogger<PetController> logger)
     {
         _context = context;
         _logger = logger;
+        _userManager = userManager;
     }
 
     public IActionResult Index()
     {
-        const int userId = 3; // for basic project only
+        var userId = _userManager.GetUserId(User)!;
         var pet = _context.Pets.FirstOrDefault(p => p.UserId == userId);
         if (pet == null)
             return RedirectToAction("Create");
@@ -53,7 +57,7 @@ public class PetController : Controller
             return View(vm);
         }
 
-        const int userId = 3; // for basic project only
+        var userId = _userManager.GetUserId(User)!;
         var user = await _context.Users.FindAsync(userId);
         if (user == null)
         {

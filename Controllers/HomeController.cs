@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.Models;
 using BasicStudyPet.Data;
 using BasicStudyPet.ViewModels;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 
 namespace BasicStudyPet.Controllers;
@@ -15,15 +15,20 @@ public class HomeController : Controller
     private readonly StudyPetDbContext _context;
     private readonly ILogger<HomeController> _logger;
 
-    public HomeController(StudyPetDbContext context, ILogger<HomeController> logger)
+    private readonly UserManager<User> _userManager;
+
+    public HomeController(StudyPetDbContext context, ILogger<HomeController> logger, UserManager<User> userManager)
     {
         _context = context;
+        _userManager = userManager;
         _logger = logger;
+
     }
 
+    [Authorize]
     public IActionResult Index()
     {
-        var email = User.Identity?.Name;
+        var userId = _userManager.GetUserId(User)!;
 
         var currentUser = _context.Users.Include(u => u.Pet).FirstOrDefault(u => u.Email == email);
 
@@ -37,7 +42,7 @@ public class HomeController : Controller
 
         var model = new DashboardViewModel
         {
-            CurrentUser = _context.Users.Find(userId),
+            CurrentUser = currentUser,
 
             CurrentPet = _context.Pets.FirstOrDefault(p => p.UserId == userId),
 
