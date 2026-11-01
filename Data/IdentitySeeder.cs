@@ -30,7 +30,8 @@ public static class IdentitySeeder
                     UserName = account.Email,
                     Nickname = account.Nickname,
                     Email = account.Email,
-                    EmailConfirmed = true
+                    EmailConfirmed = true,
+                    ProfilePicture = account.Role == "Admin" ? "profile-picture-1.webp" : ""
                 };
 
                 await EnsureSucceeded(users.CreateAsync(user, account.Password));
@@ -39,27 +40,6 @@ public static class IdentitySeeder
             if (!await users.IsInRoleAsync(user, account.Role))
                 await EnsureSucceeded(users.AddToRoleAsync(user, account.Role));
         
-            var studyPetUser = db.Users
-            .FirstOrDefault(u => u.Email == account.Email);
-
-            if(studyPetUser == null)
-            {
-                studyPetUser = new Models.User
-            {
-                Email = account.Email,
-                Nickname = account.Role == "Admin" ? "Admin" : "User",
-                ProfilePicture = "profile-picture-1.webp"
-            };
-                db.Users.Add(studyPetUser);
-            }
-            else 
-            {
-                studyPetUser.Nickname = 
-                    account.Role == "Admin" ? "Admin" : "User";
-
-                studyPetUser.ProfilePicture = "profile-picture-1.webp";
-            }
-                await db.SaveChangesAsync();
         }
     }
     private static async Task EnsureSucceeded(Task<IdentityResult> resultTask)

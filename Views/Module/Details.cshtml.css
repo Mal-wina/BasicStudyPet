@@ -67,6 +67,12 @@
     gap: 15px;
 }
 
+.task-title h2 {
+    color: #F1D79C;
+    margin: 0;
+    font-size: 28px;
+}
+
 /* task card */
 
 .task-card {

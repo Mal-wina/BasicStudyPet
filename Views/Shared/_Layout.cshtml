@@ -40,6 +40,13 @@
 
             @await Component.InvokeAsync("UserProfile")
 
+            <nav class="side-nav">
+
+                    <a class="sidebar-link" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-grid-fill"></i>
+                        <span>Dashboard</span>
+                    </a>
+
                     <a class="sidebar-link" asp-controller="Player" asp-action="Index">
                         <i class="bi bi-person-fill"></i>
                         <span>Profile</span>

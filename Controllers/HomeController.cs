@@ -5,6 +5,7 @@ using BasicStudyPet.Data;
 using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 
 namespace BasicStudyPet.Controllers;
 
@@ -30,7 +31,8 @@ public class HomeController : Controller
     {
         var userId = _userManager.GetUserId(User)!;
 
-        var currentUser = _context.Users.Include(u => u.Pet).FirstOrDefault(u => u.Email == email);
+        var currentUser = _context.Users
+        .Include(u => u.Pet).FirstOrDefault(u => u.Id == userId);
 
         if (currentUser == null)
         {
@@ -38,7 +40,6 @@ public class HomeController : Controller
             return NotFound();
         }
 
-        int userId = currentUser.Id;
 
         var model = new DashboardViewModel
         {

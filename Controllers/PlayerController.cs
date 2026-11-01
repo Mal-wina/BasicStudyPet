@@ -28,7 +28,7 @@ public class PlayerController : Controller
 
         var user = _context.Users
         .Include(u => u.Pet)
-        .FirstOrDefault(u => u.Email == email);
+        .FirstOrDefault(u => u.Id == userId);
 
         if (user == null)
         {
