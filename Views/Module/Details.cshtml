@@ -29,19 +29,16 @@
                 asp-route-id="@Model.Id"
                 method="post"
                 onsubmit="return confirm('Are you sure you want to delete @Model.Name?')">
-                <button type="submit" class="delete-button">
+                <button type="submit" class="all-buttons delete-button">
                     Delete Module
                 </button>
                 </form>
         </div>
     }
     </div>
-    <div class="task-header">
+    <div class="task-section">
         <div class="task-title">
-            <div>
-
-                <h2>Tasks</h2>
-            </div>
+            <h2>Tasks</h2>
 
             @if (User.IsInRole("Admin"))
             {
@@ -71,7 +68,7 @@
                         <a asp-controller="ModuleTask"
                         asp-action="Details"
                         asp-route-id="@task.Id"
-                        class="task-view-button">
+                        class="task-button">
                         View Task</a>
                     
                     @if (User.IsInRole("Admin"))
@@ -79,7 +76,7 @@
                                 <a asp-controller="ModuleTask"
                                 asp-action="Edit"
                                 asp-route-id="@task.Id"
-                                class="task-edit-button">
+                                class="task-button">
                                 Edit</a>
 
                                 <form asp-controller="ModuleTask"
@@ -88,7 +85,7 @@
                                 method="post">
 
                                 <button type="submit"
-                                class="task-delete-button all-buttons">
+                                class="task-button task-delete-button">
                                 Delete</button>
 
                                 </form>

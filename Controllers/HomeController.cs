@@ -4,9 +4,11 @@ using BasicStudyPet.Models;
 using BasicStudyPet.Data;
 using BasicStudyPet.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BasicStudyPet.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
 

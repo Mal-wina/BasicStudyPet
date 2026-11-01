@@ -4,7 +4,7 @@
     max-width: 1250px;
     margin: 25px auto;
     font-family: "Cinzel", serif;
-    background-color: #101426;
+    background-color: #15172E;
     border: 1px solid #6A4779;
     border-radius: 7px;
 }
@@ -44,15 +44,12 @@
     background-color: #6A2E3B;
     color: #F3E8D0;
     border: 1px solid #9B4054;
-    border-radius: 5px;
-    padding: 10px 16px;
-    cursor: pointer;
 }
 
 /* task section */ 
 
-.task-header {
-    padding: 20px;
+.task-section {
+    padding: 25px;
 }
 
 .task-title {
@@ -62,12 +59,6 @@
     margin-bottom: 20px;
 }
 
-
-.task-title h2 {
-    color: #F1D79C;
-    margin: 0;
-    font-size: 28px;
-}
 /* task layout */
 
 .task-list {
@@ -82,10 +73,10 @@
     background-color: #15172E;
     border: 1px solid #6A4779;
     border-radius: 7px;
-    padding: 15px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    min-width: 0;
+    min-height: 150px;
 }
 
 .task-description {
@@ -96,7 +87,7 @@
 
 .task-card h3 {
     color: #F1D79C;
-    font-size: 22px;
+    font-size: 20px;
     margin: 0 0 10px 0;
 }
 
@@ -104,34 +95,32 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: auto;
+    margin-top: 18px;
+    flex-wrap: wrap;
 }
 
 .task-card-buttons form {
     margin: 0;
 }
 
-.task-view-button,
-.task-edit-button,
-.task-delete-button {
+.task-card-buttons ::deep .task-button {
     display: inline-block;
-    font-size: 11px;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
     padding: 8px 12px;
     border-radius: 5px;
     text-decoration: none;
-    cursor: pointer;
-}
-
-.task-view-button,
-.task-edit-button {
+    cursor: pointer; 
     background-color: #2A2045;
     border: 1px solid #6A4779;
     color: #F3E8D0;
+    white-space: nowrap;
 }
 
-.task-delete-button {
+.task-card-buttons ::deep .task-delete-button {
     background-color: #6A2E3B;
-    border: 1px solid #9B4054;
+    border-color: #9B4054;
     color: #F3E8D0;
 }
 
@@ -145,5 +134,31 @@
 @media (max-width: 700px) {
     .task-list {
         grid-template-columns: 1fr;
+    }
+
+    .module-header,
+    .task-section {
+        padding: 18px;
+    }
+
+    .module-header h1 {
+        font-size: 25px;
+    }
+
+    .admin-options {
+        flex-wrap: wrap;
+    }
+
+    .task-title {
+        align-items: center;
+        gap: 12px;
+    }
+
+    .task-list {
+        grid-template-columns: 1fr;
+    }
+
+    .task-card-buttons {
+        flex-wrap: wrap;
     }
 }
