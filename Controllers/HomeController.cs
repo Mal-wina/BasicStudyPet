@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.Models;
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;

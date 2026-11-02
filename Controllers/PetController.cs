@@ -1,4 +1,4 @@
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using BasicStudyPet.Models;
 using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Authorization;

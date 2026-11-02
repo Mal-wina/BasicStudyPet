@@ -1,4 +1,4 @@
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BasicStudyPet.ViewComponents;
