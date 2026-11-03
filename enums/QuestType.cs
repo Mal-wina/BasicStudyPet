@@ -4,9 +4,9 @@ public enum QuestType
 {
     CompleteTasks, //Done
     FirstTryCorrect, //Done
-    FeedCount,
-    CoinsSpent,
-    CoinsEarned,
-    CompleteModules,
-    AchievementEarned
+    FeedCount, //Done
+    CoinsSpent, //Done
+    CoinsEarned, //Done
+    CompleteModules, //Done
+ 
 }

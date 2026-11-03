@@ -141,9 +141,9 @@ public static class DbSeeder
                 {
                     Name = "Prize Winner",
                     IconUrl = "images/quest-6.webp",
-                    CoinsGranted = 20,
-                    QuestType = QuestType.AchievementEarned,
-                    TargetValue = 1,
+                    CoinsGranted = 50,
+                    QuestType = QuestType.CoinsEarned,
+                    TargetValue = 150,
                     IsActive = true
                 },
 
@@ -161,9 +161,9 @@ public static class DbSeeder
                 {
                     Name = "Achievement Hunter",
                     IconUrl = "images/quest-8.webp",
-                    CoinsGranted = 50,
-                    QuestType = QuestType.AchievementEarned,
-                    TargetValue = 2,
+                    CoinsGranted = 20,
+                    QuestType = QuestType.FeedCount,
+                    TargetValue = 3,
                     IsActive = true
                 },
 

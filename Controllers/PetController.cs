@@ -193,6 +193,7 @@ public class PetController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> FeedPet(int petId)
     {  
+        var userId = _userManager.GetUserId(User)!;
         var pet = await _petRepository.GetPetByIdAsync(petId);
         if (pet == null)
         {
@@ -216,8 +217,12 @@ public class PetController : Controller
             case FeedPetResult.Failed:
                 TempData["FeedError"] = "Something went wrong. Please try again";
                 break;
+            case FeedPetResult.Success:
+                await _questservice.RecordProgress(userId, QuestType.FeedCount, 1);
+                await _questservice.RecordProgress(userId, QuestType.CoinsSpent, 10);
+                break;
         }
-
+    
         return RedirectToAction("Index", "Home"); //satying on home page
     }
 
