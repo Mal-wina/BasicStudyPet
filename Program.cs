@@ -1,6 +1,7 @@
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using BasicStudyPet.Services;
 using Microsoft.EntityFrameworkCore;
+using BasicStudyPet.DAL.Repositories;
 using Serilog;
 using Serilog.Events; // Required for LogEventLevel
 using Microsoft.AspNetCore.Identity;
@@ -51,6 +52,9 @@ builder.Services.AddSerilog((services, LoggerConfiguration) =>
 });
 
 builder.Services.AddScoped<AchievementService>();
+builder.Services.AddScoped<IPetRepository, PetRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IModuleRepository, ModuleRepository>();
 
 var app = builder.Build();
 

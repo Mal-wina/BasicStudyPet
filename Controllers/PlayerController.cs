@@ -1,34 +1,33 @@
-using BasicStudyPet.Data;
 using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
-using SQLitePCL;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using BasicStudyPet.DAL.Repositories;
 
 namespace BasicStudyPet.Controllers;
 
 [Authorize]
 public class PlayerController : Controller
 {
-    private readonly StudyPetDbContext _context;
+    private readonly IUserRepository _userRepository;
+
+    private readonly IModuleRepository _moduleRepository;
     private readonly ILogger<PlayerController> _logger;
     private readonly UserManager<User> _userManager;
 
-    public PlayerController(StudyPetDbContext context, UserManager<User> userManager, ILogger<PlayerController> logger)
+    public PlayerController(IUserRepository userRepository, IModuleRepository moduleRepository, UserManager<User> userManager, ILogger<PlayerController> logger)
     {
-        _context = context;
+        _userRepository = userRepository;
+        _moduleRepository = moduleRepository;
         _userManager = userManager;
         _logger = logger;
 
     }
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
         var userId = _userManager.GetUserId(User)!;
 
-        var user = _context.Users
-        .Include(u => u.Pet)
-        .FirstOrDefault(u => u.Id == userId);
+        var user = await _userRepository.GetUserWithPetByIdAsync(userId);
 
         if (user == null)
         {
@@ -37,7 +36,7 @@ public class PlayerController : Controller
         }
 
         ViewBag.CompletedModules = 5; // testing only
-        ViewBag.TotalModules = _context.Modules.Count();
+        ViewBag.TotalModules = await _moduleRepository.CountAsync() ?? 0;
         return View(user);
     }
 }
