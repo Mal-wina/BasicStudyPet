@@ -17,13 +17,15 @@ public class ModuleTaskController : Controller
     private readonly ILogger<ModuleTaskController> _logger;
     private readonly AchievementService _achievements;
     private readonly UserManager<User> _userManager;
+    private readonly QuestService _questService;
 
-    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements)
+    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements, QuestService questService)
     {
         _context = context;
         _logger = logger;
         _userManager = userManager;
         _achievements = achievements;
+        _questService = questService;
     }
     public IActionResult Details(int id)
     {
@@ -59,24 +61,64 @@ public class ModuleTaskController : Controller
             return NotFound();
         }
 
+        bool hasEarlierAttempts = await _context.TaskAttemptLog
+            .AnyAsync(a => a.UserId == userId && a.ModuleTaskId == taskId);
+
+        bool alreadySolved = await _context.TaskAttemptLog
+            .AnyAsync(a => a.UserId == userId && a.ModuleTaskId == taskId && a.IsCorrect);
+        
+        bool isFirstTryCorrect = option.IsCorrect && !hasEarlierAttempts;
+
+        int coinsEarned = 0;
+
         if (option.IsCorrect)
         {
             TempData["AnswerFeedback"] = "Correct answer!";
-            var player = await _context.Users.FindAsync(userId);
-            if (player != null)
+
+            if (!alreadySolved)   // only reward the first time the task is solved
             {
+                var player = await _context.Users.FindAsync(userId);
                 var difficulty = await _context.Difficulties.FindAsync(option.ModuleTask.DifficultyId);
-                if (difficulty != null)
+                if (player != null && difficulty != null)
                 {
                     player.Wallet += difficulty.CoinsGranted;
-                    await _context.SaveChangesAsync();
+                    await _questService.RecordProgress(userId, QuestType.CoinsEarned, difficulty.CoinsGranted);
                 }
+                    
             }
         }
         else
         {
             TempData["AnswerFeedback"] = "Incorrect answer.";
         }
+
+        // FIXED: log the attempt so earlier attempts can be detected next time
+        _context.TaskAttemptLog.Add(new TaskAttemptLog
+        {
+            UserId = userId,
+            ModuleTaskId = taskId,
+            TaskOptionId = optionId,
+            IsCorrect = option.IsCorrect,
+            CoinsEarned = coinsEarned
+        });
+
+        await _context.SaveChangesAsync();
+
+        if (option.IsCorrect && !alreadySolved)
+        {
+            await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
+
+            var moduleId = option.ModuleTask.ModuleId;
+            if (await IsModuleCompletedAsync(userId, moduleId))
+            {
+                TempData["ModuleCompleted"] = "You completed the module!";
+                await _questService.RecordProgress(userId, QuestType.CompleteModules, 1);
+            }
+        }
+        
+
+        if (isFirstTryCorrect)
+        await _questService.RecordProgress(userId, QuestType.FirstTryCorrect, 1);
 
         await _achievements.CheckAchievementsAsync(userId, AchievementType.TasksCompleted);
         await _achievements.CheckAchievementsAsync(userId, AchievementType.FirstTryCorrect);
@@ -179,5 +221,29 @@ public class ModuleTaskController : Controller
         ViewBag.Modules = new SelectList(_context.Modules, "Id", "Name");
         ViewBag.Difficulties = new SelectList(_context.Difficulties, "Id", "DifficultyLevel");
     }
+
+    public async Task<bool> IsModuleCompletedAsync(string userId, int moduleId)
+{
+    // all task IDs in the module
+    var taskIds = await _context.ModuleTasks
+        .Where(t => t.ModuleId == moduleId)
+        .Select(t => t.Id)
+        .ToListAsync();
+
+    if (taskIds.Count == 0)
+        return false; 
+
+    // how many of those tasks the user has solved at least once
+    var solvedCount = await _context.TaskAttemptLog
+        .Where(a => a.UserId == userId
+                 && a.IsCorrect
+                 && a.ModuleTaskId != null
+                 && taskIds.Contains(a.ModuleTaskId.Value))
+        .Select(a => a.ModuleTaskId)
+        .Distinct()
+        .CountAsync();
+
+    return solvedCount == taskIds.Count;
+}
 
 }

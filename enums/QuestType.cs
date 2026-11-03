@@ -2,10 +2,11 @@ namespace BasicStudyPet.Enums;
 
 public enum QuestType
 {
-    CompleteTasks,
-    FirstTryCorrect,
-    FeedCount,
-    CoinsSpent,
-    CoinsEarned,
-    CompleteModules
+    CompleteTasks, //Done
+    FirstTryCorrect, //Done
+    FeedCount, //Done
+    CoinsSpent, //Done
+    CoinsEarned, //Done
+    CompleteModules, //Done
+ 
 }

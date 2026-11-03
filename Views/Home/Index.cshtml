@@ -92,39 +92,21 @@
         
         <section class="daily-quests-dashboard">
             <h2>Daily Quests</h2>
+        @foreach (var uq in Model.UserQuests)
+        {
+            var quest = uq.DailyQuest.Quest;
+            var dq = uq.DailyQuest;
             <div class="quest-item">
-                <img src="/images/quest-1.webp" class="quest-picture" alt="quest-picture"/>
+                <img src="@quest.IconUrl" class="quest-picture" alt="quest-picture"/>
                 <div class="quest-info">
-                    <p class="quest-title">Complete 1 Module</p>
-                    <p class="quest-progress">1 / 2 done</p>
+                    <p class="quest-title">@quest.Name</p>
+                    <p class="quest-progress">@uq.Progress / @quest.TargetValue done</p>
                 </div>
                 <span class="quest-reward">+20
                     <i class="bi bi-coin"></i>
                 </span>
             </div>
-       
-            <div class="quest-item">
-                <img src="/images/quest-2.webp" class="quest-picture" alt="quest-picture"/>
-                <div class="quest-info">
-                    <p class="quest-title">Feed Your Pet</p>
-                    <p class="quest-progress">1 / 2 done</p>
-                </div>
-                <span class="quest-reward">+10
-                    <i class="bi bi-coin"></i>
-                </span>
-            </div>
-
-
-            <div class="quest-item">
-                <img src="/images/quest-3.webp" class="quest-picture" alt="quest-picture"/>
-                <div class="quest-info">
-                    <p class="quest-title">Study Daily</p>
-                    <p class="quest-progress">1 / 1 done</p>
-                </div>
-                <span class="quest-reward">+10
-                    <i class="bi bi-coin"></i>
-                </span>
-            </div>
+        }
         </section>
         
         <section class="progress-dashboard">

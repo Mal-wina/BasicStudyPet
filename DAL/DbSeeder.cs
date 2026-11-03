@@ -83,5 +83,105 @@ public static class DbSeeder
             
         }
 
+        if (!await db.Quests.AnyAsync())
+        {
+            var Quests = new Quest[]
+            {
+                new() {
+                    Name = "First Steps",
+                    IconUrl = "images/quest-1.webp",
+                    CoinsGranted = 10,
+                    QuestType = QuestType.CompleteModules,
+                    TargetValue = 1,
+                    IsActive = true
+
+                },
+                new()
+                {
+                    Name = "Hungry Pet",
+                    IconUrl = "images/quest-2.webp",
+                    CoinsGranted = 10,
+                    QuestType = QuestType.FeedCount,
+                    TargetValue = 2,
+                    IsActive = true
+                    
+                },
+
+                new()
+                {
+                    Name = "Top Student",
+                    IconUrl = "images/quest-3.webp",
+                    CoinsGranted = 10,
+                    QuestType = QuestType.CompleteTasks,
+                    TargetValue = 1,
+                    IsActive = true
+                },
+
+                new()
+                {
+                    Name = "Thunderbolt",
+                    IconUrl = "images/quest-4.webp",
+                    CoinsGranted = 10,
+                    QuestType = QuestType.FirstTryCorrect,
+                    TargetValue = 3,
+                    IsActive = true
+                },
+
+                new()
+                {
+                    Name = "Richy Rich",
+                    IconUrl = "images/quest-5.webp",
+                    CoinsGranted = 30,
+                    QuestType = QuestType.CoinsEarned,
+                    TargetValue = 100,
+                    IsActive = true
+                },
+
+                new()
+                {
+                    Name = "Prize Winner",
+                    IconUrl = "images/quest-6.webp",
+                    CoinsGranted = 50,
+                    QuestType = QuestType.CoinsEarned,
+                    TargetValue = 150,
+                    IsActive = true
+                },
+
+                new()
+                {
+                    Name = "Star Student",
+                    IconUrl = "images/quest-7.webp",
+                    CoinsGranted = 30,
+                    QuestType = QuestType.CompleteModules,
+                    TargetValue = 2,
+                    IsActive = true
+                },
+
+                new()
+                {
+                    Name = "Achievement Hunter",
+                    IconUrl = "images/quest-8.webp",
+                    CoinsGranted = 20,
+                    QuestType = QuestType.FeedCount,
+                    TargetValue = 3,
+                    IsActive = true
+                },
+
+                new()
+                {
+                    Name = "Fat Cat",
+                    IconUrl = "images/quest-9.webp",
+                    CoinsGranted = 40,
+                    QuestType = QuestType.FeedCount,
+                    TargetValue = 10,
+                    IsActive = true
+                }
+            };
+
+            db.Quests.AddRange(Quests);
+            await db.SaveChangesAsync();
+            
+        }
+
     }
 }

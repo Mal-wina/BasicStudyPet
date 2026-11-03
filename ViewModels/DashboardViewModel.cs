@@ -10,6 +10,8 @@ namespace BasicStudyPet.ViewModels
         public int CompletedModules { get; set; }
         public int TotalModules { get; set; }
 
+        public List<UserQuest>? UserQuests { get; set; }
+
         public List<Module> Modules { get; set; } = new();
     }
 }

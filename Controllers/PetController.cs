@@ -1,6 +1,7 @@
 using BasicStudyPet.DAL.Repositories;
 using BasicStudyPet.Enums;
 using BasicStudyPet.Models;
+using BasicStudyPet.Services;
 using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -17,13 +18,15 @@ public class PetController : Controller
     private readonly UserManager<User> _userManager;
 
     private readonly IPetRepository _petRepository;
+    private readonly QuestService _questservice;
 
-    public PetController(IUserRepository userRepository, UserManager<User> userManager, ILogger<PetController> logger, IPetRepository petRepository)
+    public PetController(IUserRepository userRepository, UserManager<User> userManager, QuestService questService, ILogger<PetController> logger, IPetRepository petRepository)
     {
         _userRepository = userRepository;
         _logger = logger;
         _userManager = userManager;
         _petRepository = petRepository;
+        _questservice = questService;
     }
 
     public async Task<IActionResult> Index()
@@ -189,7 +192,8 @@ public class PetController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> FeedPet(int petId)
-    {
+    {  
+        var userId = _userManager.GetUserId(User)!;
         var pet = await _petRepository.GetPetByIdAsync(petId);
         if (pet == null)
         {
@@ -213,8 +217,12 @@ public class PetController : Controller
             case FeedPetResult.Failed:
                 TempData["FeedError"] = "Something went wrong. Please try again";
                 break;
+            case FeedPetResult.Success:
+                await _questservice.RecordProgress(userId, QuestType.FeedCount, 1);
+                await _questservice.RecordProgress(userId, QuestType.CoinsSpent, 10);
+                break;
         }
-
+    
         return RedirectToAction("Index", "Home"); //satying on home page
     }
 
