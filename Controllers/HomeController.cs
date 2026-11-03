@@ -47,7 +47,7 @@ public class HomeController : Controller
             return NotFound();
         }
 
-        var dailyQuests = await _questService.GetTodaysUserQuests(userId);
+        var userQuests = await _questService.GetTodaysUserQuests(userId);
 
 
         var model = new DashboardViewModel
@@ -61,7 +61,7 @@ public class HomeController : Controller
             Modules = _context.Modules.OrderBy(m => m.Id).ToList(),
             CompletedModules = 5,
             TotalModules = _context.Modules.Count(),
-            DailyQuests = dailyQuests
+            UserQuests = userQuests
         };
 
         return View(model);

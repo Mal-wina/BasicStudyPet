@@ -60,7 +60,8 @@ public class QuestService
         var userQuests = todaysQuests.Select(q => new UserQuest
         {
             UserId = userId,
-            Id = q.Id,
+            DailyQuestId = q.Id,
+            DailyQuest = q,
             Progress = 0,
             CompletedAt = null,
             ClaimedAt = null
