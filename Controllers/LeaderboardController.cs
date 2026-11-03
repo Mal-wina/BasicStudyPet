@@ -1,19 +1,19 @@
 using Microsoft.AspNetCore.Mvc;
-using BasicStudyPet.DAL;
 using BasicStudyPet.ViewModels;
-using Microsoft.EntityFrameworkCore;
+using BasicStudyPet.Models;
+using BasicStudyPet.DAL.Repositories;
 
 namespace BasicStudyPet.Controllers
 {
     public class LeaderboardController : Controller
     {
-        private readonly StudyPetDbContext _context;
-        public LeaderboardController(StudyPetDbContext context)
+        private readonly ILeaderboardRepository _leaderboardRepository;
+        public LeaderboardController(ILeaderboardRepository leaderboardRepository)
         {
-            _context = context;
+            _leaderboardRepository = leaderboardRepository;
         }
 
-        public IActionResult Index(int page = 1)
+        public async Task<IActionResult> Index(int page = 1)
         {
             if (page < 1)
             {
@@ -22,20 +22,9 @@ namespace BasicStudyPet.Controllers
 
             int pageSize = 8;
 
-            var adminRoleId = _context.Roles.Where(r => r.Name == "Admin").Select(r => r.Id);
 
-            var students = _context.Pets.Where(p => !_context
-            .UserRoles.Any(ur => ur.UserId == p.UserId && adminRoleId.Contains(ur.RoleId)));
-
-
-            int totalPets = students.Count();
-
-            var pets = students
-            .OrderByDescending(p => p.WeightGrams)
-            .ThenBy(p => p.Id)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToList();
+            int totalPets = await _leaderboardRepository.CountStudentPetsAsync() ?? 0;
+            var pets = await _leaderboardRepository.GetStudentPetsPageAsync(page, pageSize) ?? new List<Pet>();
 
             var model = new LeaderboardViewModel
             {
