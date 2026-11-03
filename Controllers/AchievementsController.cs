@@ -24,7 +24,8 @@ namespace BasicStudyPet.Controllers
             var isAuth = User.Identity?.IsAuthenticated;                 // false = auth cookie isn't being recognised
             var claims = User.Claims.Select(c => $"{c.Type} = {c.Value}").ToList();   // inspect these
             //IQueryable<Achievement> achievements = _context.Achievements;
-            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int userId))
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
                 return Challenge();
 
             var achievements = _context.Achievements
