@@ -42,7 +42,7 @@ public class QuestService
         return daily;
     }
 
-    public async Task<List<UserQuest>> GetTodaysUserQuests(int userId)
+    public async Task<List<UserQuest>> GetTodaysUserQuests(string userId)
     {
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
 
@@ -77,7 +77,7 @@ public class QuestService
 
     }
 
-    public async Task RecordProgress(int userId, QuestType questType, int amount)
+    public async Task RecordProgress(string userId, QuestType questType, int amount)
     {
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow);

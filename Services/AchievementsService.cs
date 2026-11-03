@@ -53,7 +53,7 @@ public class AchievementService
         await _context.SaveChangesAsync();
     }
 
-        private async Task<int> GetProgressAsync(int userId, AchievementType type)
+        private async Task<int> GetProgressAsync(string userId, AchievementType type)
     {
         switch (type)
         {
