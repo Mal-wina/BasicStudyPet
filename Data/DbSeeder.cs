@@ -78,5 +78,10 @@ public static class DbSeeder
             await db.SaveChangesAsync();
         }
 
+        if (!await db.Achievements.AnyAsync())
+        {
+            
+        }
+
     }
 }

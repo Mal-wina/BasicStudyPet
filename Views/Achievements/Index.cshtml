@@ -1,4 +1,4 @@
-@model IEnumerable<Achievement>
+@model IEnumerable<AchievevementViewModel>
 
 @{
     ViewData["Title"] = "Achievements";
@@ -29,14 +29,14 @@
     </div>
 
     <div class="achievement-grid">
-                @foreach (var achievement in Model)
+                @foreach (var item in Model)
                 {
                         <div class="achievments-card">
-                                <img src="@achievement.ImgUrl"
+                                <img src="@item.Achievement.ImgUrl"
                                 class="achievment-image"
                                 alt="First Steps achievment" />
-                                <h2>@achievement.Name</h2>
-                                <p>@achievement.Description</p>
+                                <h2>@item.Achievement.Name</h2>
+                                <p>@item.Achievement.Description</p>
                                 <span class="achievement-status">Unlocked</span>
                         </div>
                 }
