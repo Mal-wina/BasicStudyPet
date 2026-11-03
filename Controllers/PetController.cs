@@ -191,9 +191,8 @@ public class PetController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<async Task<IActionResult>> FeedPet(int petId)
+    public async Task<IActionResult> FeedPet(int petId)
     {  
-        var userId = 4; //temporary
         var pet = await _petRepository.GetPetByIdAsync(petId);
         if (pet == null)
         {
