@@ -1,4 +1,3 @@
-using BasicStudyPet.DAL;
 using BasicStudyPet.DAL.Repositories;
 using BasicStudyPet.Enums;
 using BasicStudyPet.Models;
@@ -13,15 +12,15 @@ namespace BasicStudyPet.Controllers;
 [Authorize]
 public class PetController : Controller
 {
-    private readonly StudyPetDbContext _context;
+    private readonly IUserRepository _userRepository;
     private readonly ILogger<PetController> _logger;
     private readonly UserManager<User> _userManager;
 
     private readonly IPetRepository _petRepository;
 
-    public PetController(StudyPetDbContext context, UserManager<User> userManager, ILogger<PetController> logger, IPetRepository petRepository)
+    public PetController(IUserRepository userRepository, UserManager<User> userManager, ILogger<PetController> logger, IPetRepository petRepository)
     {
-        _context = context;
+        _userRepository = userRepository;
         _logger = logger;
         _userManager = userManager;
         _petRepository = petRepository;
@@ -42,6 +41,10 @@ public class PetController : Controller
         if (pet == null)
         {
             return RedirectToAction("Create");
+        }
+        if (_userManager.GetUserId(User) != pet.UserId)
+        {
+            return Forbid();
         }
         return View(pet);
     }
@@ -64,7 +67,7 @@ public class PetController : Controller
         }
 
         var userId = _userManager.GetUserId(User)!;
-        var user = await _context.Users.FindAsync(userId);
+        var user = await _userRepository.GetUserByIdAsync(userId);
         if (user == null)
         {
             _logger.LogError("[PetController] User not found");
