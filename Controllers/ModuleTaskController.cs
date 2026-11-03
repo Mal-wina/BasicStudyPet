@@ -17,13 +17,15 @@ public class ModuleTaskController : Controller
     private readonly ILogger<ModuleTaskController> _logger;
     private readonly AchievementService _achievements;
     private readonly UserManager<User> _userManager;
+    private readonly QuestService _questService;
 
-    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements)
+    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements, QuestService questService)
     {
         _context = context;
         _logger = logger;
         _userManager = userManager;
         _achievements = achievements;
+        _questService = questService;
     }
     public IActionResult Details(int id)
     {
@@ -62,6 +64,7 @@ public class ModuleTaskController : Controller
         if (option.IsCorrect)
         {
             TempData["AnswerFeedback"] = "Correct answer!";
+            await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
             var player = await _context.Users.FindAsync(userId);
             if (player != null)
             {
