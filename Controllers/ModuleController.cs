@@ -1,32 +1,26 @@
 using BasicStudyPet.Models;
-using BasicStudyPet.DAL;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
-using System.IO.Compression;
-using BasicStudyPet.Enums;
+using BasicStudyPet.DAL.Repositories;
 
 namespace BasicStudyPet.Controllers;
 
 public class ModuleController : Controller
 {
-    private readonly StudyPetDbContext _context;
+    private readonly IModuleRepository _moduleRepository;
     private readonly ILogger<ModuleController> _logger;
 
-    public ModuleController(StudyPetDbContext context, ILogger<ModuleController> logger)
+    public ModuleController(IModuleRepository moduleRepository, ILogger<ModuleController> logger)
     {
-        _context = context;
+        _moduleRepository = moduleRepository;
         _logger = logger;
     }
 
 
     [Authorize]
-    public IActionResult Details(int id)
+    public async Task<IActionResult> Details(int id)
     {
-        var module = _context.Modules
-        .Include(m => m.AllTasks)
-        .ThenInclude(t => t.Options)
-        .FirstOrDefault(i => i.Id == id);
+        var module = await _moduleRepository.GetModuleWithTasksByIdAsync(id);
 
         if (module == null)
         {
@@ -34,18 +28,15 @@ public class ModuleController : Controller
             return NotFound();
         }
 
-        module.AllTasks = _context.ModuleTasks
-            .Where(task => task.ModuleId == module.Id)
-            .ToList();
-
         return View(module);
     }
 
     [HttpGet]
-    [Authorize(Roles ="Admin")]
-    public IActionResult Create()
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Create()
     {
-        if(_context.Modules.Count() >=12)
+        var moduleCount = await _moduleRepository.CountAsync();
+        if (moduleCount == null || moduleCount >= 12)
         {
             return RedirectToAction("Index", "Home");
         }
@@ -54,31 +45,39 @@ public class ModuleController : Controller
 
     [HttpPost]
     [Authorize(Roles = "Admin")]
-    public IActionResult Create(Module module)
+    public async Task<IActionResult> Create(Module module)
     {
-        if(_context.Modules.Count() >= 12)
+        var moduleCount = await _moduleRepository.CountAsync();
+        if (moduleCount == null)
+        {
+            ModelState.AddModelError("", "Something went wrong. Please try again.");
+            return View(module);
+        }
+        if (moduleCount >= 12)
         {
             ModelState.AddModelError("", "The maximum number of modules is 12.");
             return View(module);
         }
-        if(!ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
             return View(module);
         }
 
-        _context.Modules.Add(module);
-        _context.SaveChanges();
+        if (!await _moduleRepository.CreateAsync(module))
+        {
+            return View(module);
+        }
 
         return RedirectToAction("Details", new { id = module.Id });
     }
 
     [HttpGet]
     [Authorize(Roles = "Admin")]
-    public IActionResult Edit(int id)
+    public async Task<IActionResult> Edit(int id)
     {
-        var module = _context.Modules.Find(id);
+        var module = await _moduleRepository.GetModuleByIdAsync(id);
 
-        if(module == null)
+        if (module == null)
         {
             return NotFound();
         }
@@ -88,33 +87,37 @@ public class ModuleController : Controller
 
     [HttpPost]
     [Authorize(Roles = "Admin")]
-    public IActionResult Edit(Module module)
+    public async Task<IActionResult> Edit(Module module)
     {
-        if(!ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
             return View(module);
         }
 
-        _context.Modules.Update(module);
-        _context.SaveChanges();
+        if (!await _moduleRepository.UpdateAsync(module))
+        {
+            return View(module);
+        }
 
-        return RedirectToAction("Details", new {id = module.Id });
+        return RedirectToAction("Details", new { id = module.Id });
     }
 
 
     [HttpPost]
     [Authorize(Roles = "Admin")]
-    public IActionResult DeleteConfirmed(int id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var module = _context.Modules.Find(id);
+        var module = await _moduleRepository.GetModuleByIdAsync(id);
 
-        if(module == null)
+        if (module == null)
         {
             return NotFound();
         }
 
-        _context.Modules.Remove(module);
-        _context.SaveChanges();
+        if (!await _moduleRepository.DeleteAsync(module.Id))
+        {
+            return NotFound();
+        }
 
         return RedirectToAction("Index", "Home");
     }
