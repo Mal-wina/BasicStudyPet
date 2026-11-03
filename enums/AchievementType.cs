@@ -2,11 +2,9 @@ namespace BasicStudyPet.Enums;
 
 public enum AchievementType
 {
-    FeedCount,
-    TasksCompleted,
-    FirstTryCorrect,
+    Coins,
     ModulesCompleted,
     QuestsClaimed,
-    PetWeight,
+    Pet,
     StreakDays
 }

@@ -18,3 +18,5 @@ StudyPetDatabase.db-shm
 .gitignore
 
 Logs/
+
+Migrations/
