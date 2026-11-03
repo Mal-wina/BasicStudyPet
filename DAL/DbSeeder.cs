@@ -1,4 +1,4 @@
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using BasicStudyPet.Models;
 using BasicStudyPet.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -65,9 +65,7 @@ public static class DbSeeder
             var users = nicknames.Select((nickname, i) => new User
             {
                 Email = $"example{i + 1}@example.com",
-                PasswordHash = "example",
                 Nickname = nickname,
-                Role = Role.User,
                 Wallet = random.Next(0, 1000),
                 Pet = new Pet
                 {
@@ -78,6 +76,11 @@ public static class DbSeeder
 
             db.Users.AddRange(users);
             await db.SaveChangesAsync();
+        }
+
+        if (!await db.Achievements.AnyAsync())
+        {
+            
         }
 
         if (!await db.Quests.AnyAsync())

@@ -1,4 +1,4 @@
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using BasicStudyPet.Enums;
 using BasicStudyPet.Models;
 using Microsoft.EntityFrameworkCore;
@@ -17,12 +17,12 @@ public class AchievementService
         _logger = logger;
     }
 
-    public async Task CheckAchievementsAsync(int userId, AchievementType type)
+    public async Task CheckAchievementsAsync(string userId, AchievementType type)
     {
-        
+
         int progress = await GetProgressAsync(userId, type);
 
-        
+
         var earnedIds = await _context.UserAchievements
             .Where(ua => ua.UserId == userId)
             .Select(ua => ua.AchievementId)
@@ -37,7 +37,7 @@ public class AchievementService
 
         if (toAward.Count == 0) return;
 
-        
+
         foreach (var achievement in toAward)
         {
             _context.UserAchievements.Add(new UserAchievement
@@ -53,7 +53,7 @@ public class AchievementService
         await _context.SaveChangesAsync();
     }
 
-        private async Task<int> GetProgressAsync(string userId, AchievementType type)
+    private async Task<int> GetProgressAsync(string userId, AchievementType type)
     {
         switch (type)
         {

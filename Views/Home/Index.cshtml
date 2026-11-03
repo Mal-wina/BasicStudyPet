@@ -10,15 +10,21 @@
 
         <div class="modules">
 
+            @{
+                int moduleNumber = 1;
+            }
+
             @foreach (var module in Model.Modules)
             {
                 <a asp-controller="Module" asp-action="Details" asp-route-id="@module.Id" class="module-card">
             
 
-                    <span class="module-number">@module.Id</span>
+                    <span class="module-number">@moduleNumber</span>
                     <i class="bi bi-code-slash"></i>
                     <p>Module</p>
                 </a>
+
+                moduleNumber++;
             }
         
         </div>

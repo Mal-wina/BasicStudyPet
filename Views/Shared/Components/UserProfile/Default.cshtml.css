@@ -1,0 +1,28 @@
+/* navbar profile css */ 
+.profile-card {
+  display:flex;
+  align-items: center;
+  gap:12px;
+  background-color: #15172C;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.profile-info h2{
+  margin: 0;
+  color: #F0DDB6;
+  font-size: 19px;
+}
+
+.profile-info p{
+  margin: 4px 0 0 0;
+  color: #A99AB8;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .profile-info h2{
+    font-size: 16px;
+  }
+}

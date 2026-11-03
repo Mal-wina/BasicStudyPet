@@ -1,28 +1,38 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.Models;
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using BasicStudyPet.ViewModels;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 
 namespace BasicStudyPet.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
 
     private readonly StudyPetDbContext _context;
     private readonly ILogger<HomeController> _logger;
 
-    public HomeController(StudyPetDbContext context, ILogger<HomeController> logger)
+    private readonly UserManager<User> _userManager;
+
+    public HomeController(StudyPetDbContext context, ILogger<HomeController> logger, UserManager<User> userManager)
     {
         _context = context;
+        _userManager = userManager;
         _logger = logger;
+
     }
 
+    [Authorize]
     public IActionResult Index()
     {
-        int userId = 3;
+        var userId = _userManager.GetUserId(User)!;
 
-        var currentUser = _context.Users.Find(userId);
+        var currentUser = _context.Users
+        .Include(u => u.Pet).FirstOrDefault(u => u.Id == userId);
 
         if (currentUser == null)
         {
@@ -30,9 +40,10 @@ public class HomeController : Controller
             return NotFound();
         }
 
+
         var model = new DashboardViewModel
         {
-            CurrentUser = _context.Users.Find(userId),
+            CurrentUser = currentUser,
 
             CurrentPet = _context.Pets.FirstOrDefault(p => p.UserId == userId),
 

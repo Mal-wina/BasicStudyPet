@@ -1,23 +1,28 @@
 using BasicStudyPet.Models;
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using BasicStudyPet.Services;
 using BasicStudyPet.Enums;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 
 namespace BasicStudyPet.Controllers;
 
+[Authorize]
 public class ModuleTaskController : Controller
 {
     private readonly StudyPetDbContext _context;
     private readonly ILogger<ModuleTaskController> _logger;
     private readonly AchievementService _achievements;
+    private readonly UserManager<User> _userManager;
 
-    public ModuleTaskController(StudyPetDbContext context, ILogger<ModuleTaskController> logger, AchievementService achievements)
+    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements)
     {
         _context = context;
         _logger = logger;
+        _userManager = userManager;
         _achievements = achievements;
     }
     public IActionResult Details(int id)
@@ -41,7 +46,7 @@ public class ModuleTaskController : Controller
     {
         //TODO: Need to check for earlier attemps in TaskAttempLog
 
-        int userId = 3;
+        var userId = _userManager.GetUserId(User)!;
 
         var option = await _context.TaskOptions
         .Include(o => o.ModuleTask)
@@ -57,7 +62,7 @@ public class ModuleTaskController : Controller
         if (option.IsCorrect)
         {
             TempData["AnswerFeedback"] = "Correct answer!";
-            var player = _context.Users.Find(3);
+            var player = await _context.Users.FindAsync(userId);
             if (player != null)
             {
                 var difficulty = await _context.Difficulties.FindAsync(option.ModuleTask.DifficultyId);
@@ -80,7 +85,7 @@ public class ModuleTaskController : Controller
         return RedirectToAction("Details", new { id = taskId });
     }
 
-        [HttpGet]
+    [HttpGet]
     public IActionResult Create()
     {
         PopulateDropdowns();

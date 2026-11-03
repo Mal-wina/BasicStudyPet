@@ -1,5 +1,5 @@
 using BasicStudyPet.Models;
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
@@ -102,7 +102,7 @@ public class ModuleController : Controller
     }
 
 
-    [HttpDelete]
+    [HttpPost]
     [Authorize(Roles = "Admin")]
     public IActionResult DeleteConfirmed(int id)
     {

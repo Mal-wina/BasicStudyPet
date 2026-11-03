@@ -1,41 +1,53 @@
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL.Repositories;
+using BasicStudyPet.Enums;
 using BasicStudyPet.Models;
 using BasicStudyPet.Services;
 using BasicStudyPet.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BasicStudyPet.Controllers;
 
 
-
+[Authorize]
 public class PetController : Controller
 {
-    private readonly StudyPetDbContext _context;
+    private readonly IUserRepository _userRepository;
     private readonly ILogger<PetController> _logger;
+    private readonly UserManager<User> _userManager;
+
+    private readonly IPetRepository _petRepository;
     private readonly QuestService _questservice;
 
-    public PetController(StudyPetDbContext context, QuestService questService, ILogger<PetController> logger)
+    public PetController(IUserRepository userRepository, UserManager<User> userManager, QuestService questService, ILogger<PetController> logger, IPetRepository petRepository)
     {
-        _context = context;
+        _userRepository = userRepository;
         _logger = logger;
+        _userManager = userManager;
+        _petRepository = petRepository;
         _questservice = questService;
     }
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        const int userId = 3; // for basic project only
-        var pet = _context.Pets.FirstOrDefault(p => p.UserId == userId);
+        var userId = _userManager.GetUserId(User)!;
+        var pet = await _petRepository.GetPetByUserIdAsync(userId);
         if (pet == null)
             return RedirectToAction("Create");
         return RedirectToAction(nameof(Details), new { id = pet.Id });
     }
 
-    public IActionResult Details(int id)
+    public async Task<IActionResult> Details(int id)
     {
-        var pet = _context.Pets.Find(id);
+        var pet = await _petRepository.GetPetByIdAsync(id);
         if (pet == null)
         {
             return RedirectToAction("Create");
+        }
+        if (_userManager.GetUserId(User) != pet.UserId)
+        {
+            return Forbid();
         }
         return View(pet);
     }
@@ -47,6 +59,7 @@ public class PetController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreatePetViewModel vm)
     // public async Task<IActionResult> Create(Pet pet)
     {
@@ -56,8 +69,8 @@ public class PetController : Controller
             return View(vm);
         }
 
-        const int userId = 3; // for basic project only
-        var user = await _context.Users.FindAsync(userId);
+        var userId = _userManager.GetUserId(User)!;
+        var user = await _userRepository.GetUserByIdAsync(userId);
         if (user == null)
         {
             _logger.LogError("[PetController] User not found");
@@ -74,35 +87,49 @@ public class PetController : Controller
             UserId = userId,
         };
 
-        _context.Pets.Add(pet);
-        await _context.SaveChangesAsync();
-        _logger.LogInformation("Pet created!");
+        bool created = await _petRepository.CreateAsync(pet);
+        if (!created)
+        {
+            _logger.LogWarning("[PetController] Pet creation failed for user {userId}", userId);
+            return View(vm);
+        }
+        _logger.LogInformation("[PetController] Pet created!");
         return RedirectToAction(nameof(Details), new { id = pet.Id });
     }
 
     [HttpGet]
 
-    public IActionResult Edit(int id)
+    public async Task<IActionResult> Edit(int id)
     {
-        var pet = _context.Pets.Find(id);
+        var pet = await _petRepository.GetPetByIdAsync(id);
         if (pet == null)
         {
             _logger.LogError("[PetController] Pet not found");
             return NotFound();
         }
+
+        if (_userManager.GetUserId(User) != pet.UserId)
+        {
+            return Forbid();
+        }
         return View(pet);
     }
 
     [HttpPost]
-    public IActionResult Edit(int id, string name)
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, string name)
     {
 
-
-        var petEntity = _context.Pets.Find(id);
+        var petEntity = await _petRepository.GetPetByIdAsync(id);
         if (petEntity == null)
         {
             _logger.LogError("[PetController] Pet not found");
             return NotFound();
+        }
+
+        if (_userManager.GetUserId(User) != petEntity.UserId)
+        {
+            return Forbid();
         }
 
         if (!ModelState.IsValid)
@@ -111,63 +138,86 @@ public class PetController : Controller
         }
 
         petEntity.Name = name;
-        _context.SaveChanges();
+
+        if (!await _petRepository.UpdateAsync(petEntity))
+        {
+            return View(petEntity);
+
+        }
         return RedirectToAction(nameof(Details), new { id });
     }
 
     [HttpGet]
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        var pet = _context.Pets.Find(id);
+        var pet = await _petRepository.GetPetByIdAsync(id);
         if (pet == null)
         {
             _logger.LogError("[PetController] Pet not found");
             return NotFound();
         }
+
+        if (_userManager.GetUserId(User) != pet.UserId)
+        {
+            return Forbid();
+        }
+
         return View(pet);
     }
 
     [HttpPost]
-    public IActionResult DeleteConfirmed(int id)
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var pet = _context.Pets.Find(id);
+        var pet = await _petRepository.GetPetByIdAsync(id);
 
         if (pet == null)
         {
-            _logger.LogError("[PetController] Pet not found");
             return NotFound();
         }
 
-        _context.Pets.Remove(pet);
-        _context.SaveChanges();
+        if (pet.UserId != _userManager.GetUserId(User))
+        {
+            return Forbid();
+        }
+
+        if (!await _petRepository.DeleteAsync(id))
+        {
+            return NotFound();
+        }
 
         return RedirectToAction("Create", "Pet");
     }
 
     [HttpPost]
-    public async Task<IActionResult> FeedPet(int petId)
+    [ValidateAntiForgeryToken]
+    public async Task<async Task<IActionResult>> FeedPet(int petId)
     {  
         var userId = 4; //temporary
-        var pet = _context.Pets.Find(petId);
+        var pet = await _petRepository.GetPetByIdAsync(petId);
         if (pet == null)
-            return NotFound();
-
-        var user = _context.Users.Find(pet.UserId);
-        if (user == null)
-            return NotFound();
-
-        if (user.Wallet < 10)
         {
-            TempData["FeedError"] = "You don't have enough money.";
-            return RedirectToAction("Index", "Home"); //satying on home page
+            return NotFound();
         }
 
-        user.Wallet -= 10;
-        pet.WeightGrams += 100;
+        if (pet.UserId != _userManager.GetUserId(User))
+        {
+            return Forbid();
+        }
 
-        await _questservice.RecordProgress(userId, Enums.QuestType.FeedCount, 1);
+        var result = await _petRepository.FeedPetAsync(petId, 10, 100); //100 gram increases for 10 coins
 
-        _context.SaveChanges();
+        switch (result)
+        {
+            case FeedPetResult.PetNotFound:
+                return NotFound();
+            case FeedPetResult.NotEnoughMoney:
+                TempData["FeedError"] = "You don't have enough money";
+                break;
+            case FeedPetResult.Failed:
+                TempData["FeedError"] = "Something went wrong. Please try again";
+                break;
+        }
 
         return RedirectToAction("Index", "Home"); //satying on home page
     }

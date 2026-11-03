@@ -1,9 +1,11 @@
-using BasicStudyPet.Data;
+using BasicStudyPet.DAL;
 using BasicStudyPet.Services;
 using Microsoft.EntityFrameworkCore;
+using BasicStudyPet.DAL.Repositories;
 using Serilog;
 using Serilog.Events; // Required for LogEventLevel
 using Microsoft.AspNetCore.Identity;
+using BasicStudyPet.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +19,7 @@ builder.Services.AddDbContext<StudyPetDbContext>(options =>
 });
 
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+builder.Services.AddDefaultIdentity<User>(options =>
 {
     options.SignIn.RequireConfirmedAccount = false; // disabled email confirmation for easy testing
 }).AddRoles<IdentityRole>()
@@ -25,8 +27,8 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.LoginPath="/Account/Login";
-    options.LogoutPath="/Account/Logout";
+    options.LoginPath = "/Account/Login";
+    options.LogoutPath = "/Account/Logout";
     options.AccessDeniedPath = "/Account/Login";
 });
 
@@ -52,6 +54,9 @@ builder.Services.AddSerilog((services, LoggerConfiguration) =>
 });
 
 builder.Services.AddScoped<AchievementService>();
+builder.Services.AddScoped<IPetRepository, PetRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IModuleRepository, ModuleRepository>();
 
 var app = builder.Build();
 
@@ -69,7 +74,7 @@ using (var scope = app.Services.CreateScope())
 
     await DbSeeder.SeedAsync(services.GetRequiredService<StudyPetDbContext>());
     await IdentitySeeder.SeedAsync(
-        services.GetRequiredService<UserManager<IdentityUser>>(),
+        services.GetRequiredService<UserManager<User>>(),
         services.GetRequiredService<RoleManager<IdentityRole>>());
 }
 

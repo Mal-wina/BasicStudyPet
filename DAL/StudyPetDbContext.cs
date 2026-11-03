@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using BasicStudyPet.Models;
 
-namespace BasicStudyPet.Data;
+namespace BasicStudyPet.DAL;
 
-public class StudyPetDbContext : IdentityDbContext<IdentityUser>
+public class StudyPetDbContext : IdentityDbContext<User>
 {
     public StudyPetDbContext(DbContextOptions<StudyPetDbContext> options)
         : base(options)
@@ -34,7 +34,6 @@ public class StudyPetDbContext : IdentityDbContext<IdentityUser>
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(StudyPetDbContext).Assembly);
     }
 
-    public DbSet<User> Users => Set<User>();
     public DbSet<DailyQuest> DailyQuests => Set<DailyQuest>();
     public DbSet<Quest> Quests => Set<Quest>();
     public DbSet<FeedingLog> FeedingLog => Set<FeedingLog>();

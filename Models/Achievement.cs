@@ -10,6 +10,7 @@ public class Achievement
     public AchievementType AchievementType { get; set; }
     public int TargetValue { get; set; }
     public DateTime? DeletedAt { get; set; }
+    public string ImgUrl { get; set; } = "";
 
     public List<UserAchievement> EarnedBy { get; set; } = [];
 }
