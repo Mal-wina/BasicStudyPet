@@ -61,25 +61,40 @@ public class ModuleTaskController : Controller
             return NotFound();
         }
 
+        bool hasEarlierAttempts = await _context.TaskAttemptLog
+            .AnyAsync(a => a.UserId == userId && a.ModuleTaskId == taskId);
+
+        bool alreadySolved = await _context.TaskAttemptLog
+            .AnyAsync(a => a.UserId == userId && a.ModuleTaskId == taskId && a.IsCorrect);
+        
+        bool isFirstTryCorrect = option.IsCorrect && !hasEarlierAttempts;
+
+        int coinsEarned = 0;
+
         if (option.IsCorrect)
         {
             TempData["AnswerFeedback"] = "Correct answer!";
-            await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
-            var player = await _context.Users.FindAsync(userId);
-            if (player != null)
+
+            if (!alreadySolved)   // only reward the first time the task is solved
             {
+                var player = await _context.Users.FindAsync(userId);
                 var difficulty = await _context.Difficulties.FindAsync(option.ModuleTask.DifficultyId);
-                if (difficulty != null)
-                {
+                if (player != null && difficulty != null)
                     player.Wallet += difficulty.CoinsGranted;
-                    await _context.SaveChangesAsync();
-                }
             }
         }
         else
         {
             TempData["AnswerFeedback"] = "Incorrect answer.";
         }
+
+        await _context.SaveChangesAsync();
+
+        if (option.IsCorrect && !alreadySolved)
+        await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
+
+        if (isFirstTryCorrect)
+        await _questService.RecordProgress(userId, QuestType.FirstTryCorrect, 1);
 
         await _achievements.CheckAchievementsAsync(userId, AchievementType.TasksCompleted);
         await _achievements.CheckAchievementsAsync(userId, AchievementType.FirstTryCorrect);
