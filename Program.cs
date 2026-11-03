@@ -53,6 +53,7 @@ builder.Services.AddSerilog((services, LoggerConfiguration) =>
 
 builder.Services.AddScoped<AchievementService>();
 builder.Services.AddScoped<IPetRepository, PetRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 var app = builder.Build();
 
