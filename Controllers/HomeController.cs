@@ -6,6 +6,8 @@ using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
+using BasicStudyPet.Services;
+using System.Security.Cryptography.X509Certificates;
 
 namespace BasicStudyPet.Controllers;
 
@@ -17,18 +19,23 @@ public class HomeController : Controller
     private readonly ILogger<HomeController> _logger;
 
     private readonly UserManager<User> _userManager;
+    private readonly QuestService _questService;
 
-    public HomeController(StudyPetDbContext context, ILogger<HomeController> logger, UserManager<User> userManager)
+    public HomeController(StudyPetDbContext context, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService)
     {
         _context = context;
         _userManager = userManager;
         _logger = logger;
+        _questService = questService;
 
     }
 
+    
+
     [Authorize]
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
+    
         var userId = _userManager.GetUserId(User)!;
 
         var currentUser = _context.Users
@@ -39,6 +46,8 @@ public class HomeController : Controller
             _logger.LogError("[HomeController] User not found");
             return NotFound();
         }
+
+        var dailyQuests = await _questService.GetTodaysUserQuests(userId);
 
 
         var model = new DashboardViewModel
@@ -51,7 +60,8 @@ public class HomeController : Controller
                         .Take(4).ToList(),
             Modules = _context.Modules.OrderBy(m => m.Id).ToList(),
             CompletedModules = 5,
-            TotalModules = _context.Modules.Count()
+            TotalModules = _context.Modules.Count(),
+            DailyQuests = dailyQuests
         };
 
         return View(model);
