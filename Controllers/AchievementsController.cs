@@ -1,17 +1,16 @@
 using BasicStudyPet.DAL;
 using BasicStudyPet.Enums;
-using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace BasicStudyPet.Controllers
-{  
+{
     [Authorize]
     public class AchievementsController : Controller
     {
-        
+
         private readonly StudyPetDbContext _context;
 
         public AchievementsController(StudyPetDbContext context)
@@ -19,7 +18,7 @@ namespace BasicStudyPet.Controllers
             _context = context;
         }
         public async Task<IActionResult> Index(string? searchString, List<AchievementType>? achievementTypes, string? status)
-        { 
+        {
 
             var isAuth = User.Identity?.IsAuthenticated;                 // false = auth cookie isn't being recognised
             var claims = User.Claims.Select(c => $"{c.Type} = {c.Value}").ToList();   // inspect these
@@ -29,7 +28,7 @@ namespace BasicStudyPet.Controllers
                 return Challenge();
 
             var achievements = _context.Achievements
-                .Select(a => new AchievevementViewModel
+                .Select(a => new AchievementViewModel
                 {
                     Achievement = a,
                     IsUnlocked = _context.UserAchievements
