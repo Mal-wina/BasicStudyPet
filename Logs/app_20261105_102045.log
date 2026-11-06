@@ -1,0 +1,5 @@
+2026-11-05 10:20:47.905 +01:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-05 10:20:48.922 +01:00 [INF] Now listening on: http://localhost:5047
+2026-11-05 10:20:48.926 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-05 10:20:48.927 +01:00 [INF] Hosting environment: Development
+2026-11-05 10:20:48.929 +01:00 [INF] Content root path: C:\Users\Admin\Documents\GitHub\BasicStudyPet
