@@ -18,14 +18,16 @@ public class ModuleTaskController : Controller
     private readonly AchievementService _achievements;
     private readonly UserManager<User> _userManager;
     private readonly QuestService _questService;
+    private readonly StreakService _streakService;
 
-    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements, QuestService questService)
+    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements, QuestService questService, StreakService streakService)
     {
         _context = context;
         _logger = logger;
         _userManager = userManager;
         _achievements = achievements;
         _questService = questService;
+        _streakService = streakService;
     }
     public IActionResult Details(int id)
     {
@@ -106,6 +108,13 @@ public class ModuleTaskController : Controller
 
         if (option.IsCorrect && !alreadySolved)
         {
+            var player = await _context.Users.FindAsync(userId);
+
+            if (player != null)
+            {
+                _streakService.UpdateStreak(player);
+                await _context.SaveChangesAsync();
+            }
             await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
 
             var moduleId = option.ModuleTask.ModuleId;
