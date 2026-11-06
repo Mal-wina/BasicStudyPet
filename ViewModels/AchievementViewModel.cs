@@ -1,7 +1,8 @@
 using BasicStudyPet.Models;
 
 namespace BasicStudyPet;
-public class AchievevementViewModel
+
+public class AchievementViewModel
 {
     public Achievement Achievement { get; set; } = null!;
 
