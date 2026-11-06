@@ -1,0 +1,48 @@
+.streak-card {
+  margin-top: auto;
+  border: 1px solid #4A355E;
+  border-radius: 7px;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+
+.streak-card h3{
+  margin: 0 0 12px 0;
+  color: #F1D79C;
+  font-size: 20px;
+}
+
+.streak-content{
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+}
+
+
+.streak-number {
+  margin: 0;
+  color: #D7A9FF;
+  font-family: "Press Start 2P", cursive;
+  font-size: 25px;
+}
+
+
+.streak-days{
+  margin:0;
+  color:#D9C8A4;
+  font-size: 18px;
+}
+
+.streak-card h3{
+    font-size: 24px;
+}
+
+.streak-number {
+    font-size: 23px;
+}
+
+.streak-days {
+    font-size: 15px;
+}
