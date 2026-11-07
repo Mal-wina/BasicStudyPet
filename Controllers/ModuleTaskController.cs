@@ -7,6 +7,7 @@ using BasicStudyPet.Services;
 using BasicStudyPet.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using BasicStudyPet.ViewModels;
 
 namespace BasicStudyPet.Controllers;
 
@@ -146,21 +147,60 @@ public class ModuleTaskController : Controller
 
     [Authorize(Roles = "Admin")]
     [HttpGet]
-    public IActionResult Create()
+    public IActionResult Create(int moduleId)
     {
         PopulateDropdowns();
-        return View();
+
+        var model = new ModuleTaskViewModel
+        {
+            ModuleId = moduleId
+        };
+
+        return View(model);
     }
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public IActionResult Create(ModuleTask task)
+    public IActionResult Create(ModuleTaskViewModel model)
     {
         if (!ModelState.IsValid)
         {
             PopulateDropdowns();
-            return View(task);
+            return View(model);
         }
+
+        var task = new ModuleTask
+        {
+            ModuleId = model.ModuleId,
+            DifficultyId = model.DifficultyId,
+            Question = model.Question,
+            SortOrder = model.SortOrder,
+            Explanation = model.Explanation
+        };
+
+        task.Options.Add(new TaskOption
+        {
+            Text = model.OptionA,
+            IsCorrect = model.CorrectOption == "A"
+        });
+
+         task.Options.Add(new TaskOption
+        {
+            Text = model.OptionB,
+            IsCorrect = model.CorrectOption == "B"
+        });
+
+         task.Options.Add(new TaskOption
+        {
+            Text = model.OptionC,
+            IsCorrect = model.CorrectOption == "C"
+        });
+
+         task.Options.Add(new TaskOption
+        {
+            Text = model.OptionD,
+            IsCorrect = model.CorrectOption == "D"
+        });
 
         _context.ModuleTasks.Add(task);
         _context.SaveChanges();
