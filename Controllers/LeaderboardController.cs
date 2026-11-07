@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.ViewModels;
 using BasicStudyPet.Models;
 using BasicStudyPet.DAL.Repositories;
+using Microsoft.AspNetCore.Authorization;
 
-namespace BasicStudyPet.Controllers
-{
+namespace BasicStudyPet.Controllers;
+
+    [Authorize]
     public class LeaderboardController : Controller
     {
         private readonly ILeaderboardRepository _leaderboardRepository;
@@ -37,4 +39,3 @@ namespace BasicStudyPet.Controllers
             return View(model);
         }
     }
-}

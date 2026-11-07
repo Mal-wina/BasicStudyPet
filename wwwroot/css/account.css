@@ -13,12 +13,15 @@
 }
 
 .account-card {
-   
     max-width: 430px;
     background-color: #15172E;
     border: 1px solid #6A4779;
     border-radius: 10px;
     padding: 30px;
+}
+
+.account-card label {
+    color: #F3E8D0;
 }
 
 .account-card h1 {
@@ -38,6 +41,10 @@
     text-decoration: none;
     font-size: 16px;
     margin: 0;
+}
+
+.account-card a:hover {
+    color: #6A4779;
 }
 
 .back-to-login a {
@@ -95,9 +102,16 @@
 
 /* responsive design */
 
-@media(max-width:800px) {
+@media(max-width:1200px) {
     .account-page {
         justify-content: center;
         padding: 20px;
+    }
+
+    .account-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
     }
 }

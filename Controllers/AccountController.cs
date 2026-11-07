@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.ViewModels;
 using BasicStudyPet.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BasicStudyPet.Controllers;
 
@@ -18,9 +17,11 @@ public class AccountController : Controller
         _signInManager = signInManager;
     }
 
+    [AllowAnonymous]
     [HttpGet]
     public IActionResult Register() => View();
 
+    [AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
@@ -51,6 +52,7 @@ public class AccountController : Controller
         return View(model);
     }
 
+    [AllowAnonymous]
     [HttpGet]
     public IActionResult Login(string? returnUrl = null)
     {
@@ -58,6 +60,7 @@ public class AccountController : Controller
         return View(model);
     }
 
+    [AllowAnonymous]
     [HttpPost]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
@@ -80,6 +83,8 @@ public class AccountController : Controller
 
         return View(model);
     }
+
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Logout()
     {

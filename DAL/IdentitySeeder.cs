@@ -37,6 +37,12 @@ public static class IdentitySeeder
                 await EnsureSucceeded(users.CreateAsync(user, account.Password));
             }
 
+            if (account.Email == "user@gmail.com")
+            {
+                user.ProfilePicture = "profile-picture-2.webp";
+                await EnsureSucceeded(users.UpdateAsync(user));
+            }
+
             if (!await users.IsInRoleAsync(user, account.Role))
                 await EnsureSucceeded(users.AddToRoleAsync(user, account.Role));
         

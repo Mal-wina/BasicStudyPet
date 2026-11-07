@@ -18,14 +18,16 @@ public class ModuleTaskController : Controller
     private readonly AchievementService _achievements;
     private readonly UserManager<User> _userManager;
     private readonly QuestService _questService;
+    private readonly StreakService _streakService;
 
-    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements, QuestService questService)
+    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements, QuestService questService, StreakService streakService)
     {
         _context = context;
         _logger = logger;
         _userManager = userManager;
         _achievements = achievements;
         _questService = questService;
+        _streakService = streakService;
     }
     public IActionResult Details(int id)
     {
@@ -106,6 +108,13 @@ public class ModuleTaskController : Controller
 
         if (option.IsCorrect && !alreadySolved)
         {
+            var player = await _context.Users.FindAsync(userId);
+
+            if (player != null)
+            {
+                _streakService.UpdateStreak(player);
+                await _context.SaveChangesAsync();
+            }
             await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
 
             var moduleId = option.ModuleTask.ModuleId;
@@ -127,6 +136,7 @@ public class ModuleTaskController : Controller
         return RedirectToAction("Details", new { id = taskId });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult Create()
     {
@@ -134,6 +144,7 @@ public class ModuleTaskController : Controller
         return View();
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public IActionResult Create(ModuleTask task)
     {
@@ -149,6 +160,7 @@ public class ModuleTaskController : Controller
         return RedirectToAction("Details", "Module", new { id = task.ModuleId });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult Edit(int id)
     {
@@ -163,6 +175,7 @@ public class ModuleTaskController : Controller
         return View(task);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public IActionResult Edit(ModuleTask task)
     {
@@ -189,6 +202,7 @@ public class ModuleTaskController : Controller
         return RedirectToAction("Details", "Module", new { id = existing.ModuleId });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult Delete(int id)
     {
@@ -201,6 +215,7 @@ public class ModuleTaskController : Controller
         return View(task);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public IActionResult DeleteConfirmed(int id)
     {

@@ -5,6 +5,7 @@ using BasicStudyPet.DAL.Repositories;
 
 namespace BasicStudyPet.Controllers;
 
+[Authorize]
 public class ModuleController : Controller
 {
     private readonly IModuleRepository _moduleRepository;
@@ -17,7 +18,6 @@ public class ModuleController : Controller
     }
 
 
-    [Authorize]
     public async Task<IActionResult> Details(int id)
     {
         var module = await _moduleRepository.GetModuleWithTasksByIdAsync(id);

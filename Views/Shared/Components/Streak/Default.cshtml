@@ -1,0 +1,12 @@
+@model BasicStudyPet.Models.User
+
+@if (Model != null)
+{
+    <div class="streak-card">
+        <h3>Study Streak</h3>
+        <div class="streak-content">
+            <p class="streak-number">@Model.Streak</p>
+            <p class="streak-days">Days</p>
+        </div>
+    </div>
+}
