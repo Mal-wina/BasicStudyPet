@@ -23,6 +23,8 @@
 </head>
 
 <body>
+    @if (SignInManager.IsSignedIn(User))
+    {
     <div class="app-layout">
 
         <button class="mobile-menu" id="menuButton">
@@ -84,11 +86,11 @@
             @RenderBody()
         </main>
     </div>
-    @*} 
+    } 
     else
         {
             @RenderBody()
-        } *@
+        } 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/lib/jquery-validation/jquery.validate.min.js" defer></script>

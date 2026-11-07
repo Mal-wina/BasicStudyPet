@@ -1,10 +1,10 @@
 
 
 .app-layout {
-  min-height: 100vh;
+  display: flex;
+  height: 100vh;
   width: 100%;
-  box-sizing: border-box;
-  padding-left: 230px;
+  overflow: hidden;
   font-family: "Cinzel", serif;
 }
 
@@ -13,16 +13,13 @@
 .sidebar {
   width: 230px;
   height: 100vh;
-  position: fixed;
-  top: 0;
-  left: 0;
+  flex-shrink: 0;
   box-sizing: border-box;
   background-color: #15172E;
   border-right: 2px solid #6A4779;
   padding: 18px 12px;
   display: flex;
   flex-direction: column;
-  z-index: 1000;
 }
 
 .sidebar-top {
@@ -165,8 +162,8 @@
 
 /* main page content */
 .page-content{
-  width: 100%;
-  min-height: 100vh;
+  flex:1;
+  height: 100vh;
   min-width: 0;
   box-sizing: border-box;
   display: flex;
