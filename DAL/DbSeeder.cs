@@ -89,6 +89,7 @@ public static class DbSeeder
             {
                 new() {
                     Name = "First Steps",
+                    Description = "Complete one module",
                     IconUrl = "images/quest-1.webp",
                     CoinsGranted = 10,
                     QuestType = QuestType.CompleteModules,
@@ -99,6 +100,7 @@ public static class DbSeeder
                 new()
                 {
                     Name = "Hungry Pet",
+                    Description = "Feed your pet 2 times",
                     IconUrl = "images/quest-2.webp",
                     CoinsGranted = 10,
                     QuestType = QuestType.FeedCount,
@@ -110,6 +112,7 @@ public static class DbSeeder
                 new()
                 {
                     Name = "Top Student",
+                    Description = "Finish one task",
                     IconUrl = "images/quest-3.webp",
                     CoinsGranted = 10,
                     QuestType = QuestType.CompleteTasks,
@@ -120,6 +123,7 @@ public static class DbSeeder
                 new()
                 {
                     Name = "Thunderbolt",
+                    Description = "Get 3 questions right on the first try",
                     IconUrl = "images/quest-4.webp",
                     CoinsGranted = 10,
                     QuestType = QuestType.FirstTryCorrect,
@@ -130,6 +134,7 @@ public static class DbSeeder
                 new()
                 {
                     Name = "Richy Rich",
+                    Description = "Earn 100 coins",
                     IconUrl = "images/quest-5.webp",
                     CoinsGranted = 30,
                     QuestType = QuestType.CoinsEarned,
@@ -140,6 +145,7 @@ public static class DbSeeder
                 new()
                 {
                     Name = "Prize Winner",
+                    Description = "Earn 150 coins",
                     IconUrl = "images/quest-6.webp",
                     CoinsGranted = 50,
                     QuestType = QuestType.CoinsEarned,
@@ -150,6 +156,7 @@ public static class DbSeeder
                 new()
                 {
                     Name = "Star Student",
+                    Description = "Complete 2 modules",
                     IconUrl = "images/quest-7.webp",
                     CoinsGranted = 30,
                     QuestType = QuestType.CompleteModules,
@@ -159,7 +166,8 @@ public static class DbSeeder
 
                 new()
                 {
-                    Name = "Achievement Hunter",
+                    Name = "Munchies",
+                    Description = "Feed your pet 3 times",
                     IconUrl = "images/quest-8.webp",
                     CoinsGranted = 20,
                     QuestType = QuestType.FeedCount,
@@ -170,6 +178,7 @@ public static class DbSeeder
                 new()
                 {
                     Name = "Fat Cat",
+                    Description = "Feed your pet 10 times",
                     IconUrl = "images/quest-9.webp",
                     CoinsGranted = 40,
                     QuestType = QuestType.FeedCount,
