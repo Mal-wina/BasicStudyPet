@@ -36,9 +36,11 @@
         </div>
     }
     </div>
+
+    @* section with questions in each module *@
+    
     <div class="task-section">
         <div class="task-title">
-            <h2>Tasks</h2>
 
             @if (User.IsInRole("Admin"))
             {
@@ -46,7 +48,7 @@
                 asp-action="Create"
                 asp-route-moduleId="@Model.Id"
                 class="all-buttons">
-                + Add Task</a>
+                + Add Question</a>
             }
             </div>
 
@@ -55,45 +57,76 @@
         <p>This module has no tasks yet.</p>
     }
     else
-    {
-        <div class="task-list">
-            @foreach (var task in Model.AllTasks)
-            {
-                <div class="task-card">
-                    <h3>Task @task.Id</h3>
-                    <p class="task-description">Quiz</p>
+    {   
+        <form asp-controller="ModuleTask"
+                asp-action="SubmitAnswer"
+                method="post">
 
-                    <div class="task-card-buttons">
+                <input type="hidden"
+                        name="moduleId"
+                        value="@Model.Id" />
+                
+            <div class="task-list">
+                @foreach (var task in Model.AllTasks.OrderBy(t => t.SortOrder))
+                {
+                    <div class="task-card">
+                    <h3>Question @(task.SortOrder + 1)</h3>
 
-                        <a asp-controller="ModuleTask"
-                        asp-action="Details"
-                        asp-route-id="@task.Id"
-                        class="task-button">
-                        View Task</a>
+                    <p class="task-question">@task.Question</p>
                     
+                    <div class="task-options">
+                        @foreach(var option in task.Options)
+                            {
+                                <label class="task-option">
+
+                                    <input type="radio"
+                                            name="answers[@task.Id]"
+                                            value="@option.Id" />
+
+                                    @option.Text
+                                </label>
+                            }
+                        </div>
+
+                        @if(TempData[$"AnswerFeedback_{task.Id}"] != null)
+                                {
+                                    <p class="answer-feedback">
+                                        @TempData[$"AnswerFeedback_{task.Id}"]
+                                    </p>
+                                }
+
                     @if (User.IsInRole("Admin"))
-                    {
+                    {   
+                                <div class="task-card-buttons">
+
                                 <a asp-controller="ModuleTask"
                                 asp-action="Edit"
                                 asp-route-id="@task.Id"
                                 class="task-button">
                                 Edit</a>
 
-                                <form asp-controller="ModuleTask"
-                                asp-action="DeleteConfirmed"
-                                asp-route-id="@task.Id"
-                                method="post">
-
                                 <button type="submit"
-                                class="task-button task-delete-button">
-                                Delete</button>
-
-                                </form>
+                                        formaction="@Url.Action("DeleteConfirmed", "ModuleTask", new { id = task.Id })"
+                                        formethod="post"
+                                        class="task-button task-delete-button">
+                                    Delete</button>
+                                    
+                                </div>
                             }
                     </div>
+                }
+                </div>
+
+                @if(!User.IsInRole("Admin"))
+                {
+                <div class="submit-quiz">
+                    <button type="submit"
+                            class="all-buttons">
+                            Submit answers
+                            </button>
                 </div>
             }
-        </div>
-    }
-    </div>
+            </form>
+            }
+            </div>
 </section>

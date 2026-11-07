@@ -46,11 +46,16 @@ public class ModuleTaskController : Controller
 
 
     [HttpPost]
-    public async Task<IActionResult> SubmitAnswer(int taskId, int optionId)
+    public async Task<IActionResult> SubmitAnswer(int moduleId, Dictionary<int, int> answers)
     {
         //TODO: Need to check for earlier attemps in TaskAttempLog
 
         var userId = _userManager.GetUserId(User)!;
+
+        foreach (var answer in answers)
+        {
+            int taskId = answer.Key;
+            int optionId = answer.Value;
 
         var option = await _context.TaskOptions
         .Include(o => o.ModuleTask)
@@ -59,9 +64,19 @@ public class ModuleTaskController : Controller
 
         if (option == null)
         {
-            _logger.LogError("[ModuleTaskController] Task not found");
-            return NotFound();
+            _logger.LogError("[ModuleTaskController] Option not found for TaskId {TaskId} and OptionId {OptionId}", taskId, optionId);
+            
+            continue;
         }
+
+        if(option.IsCorrect)
+            {
+                TempData[$"AnswerFeedback_{taskId}"] = "Correct Answer!";
+            }
+            else
+            {
+                TempData[$"AnswerFeedback_{taskId}"] = $"Incorrect answer.";
+            }
 
         bool hasEarlierAttempts = await _context.TaskAttemptLog
             .AnyAsync(a => a.UserId == userId && a.ModuleTaskId == taskId);
@@ -75,25 +90,18 @@ public class ModuleTaskController : Controller
 
         if (option.IsCorrect)
         {
-            TempData["AnswerFeedback"] = "Correct answer!";
-
             if (!alreadySolved)   // only reward the first time the task is solved
             {
                 var player = await _context.Users.FindAsync(userId);
                 var difficulty = await _context.Difficulties.FindAsync(option.ModuleTask.DifficultyId);
                 if (player != null && difficulty != null)
-                {
+                {   
+                    coinsEarned = difficulty.CoinsGranted;
                     player.Wallet += difficulty.CoinsGranted;
                     await _questService.RecordProgress(userId, QuestType.CoinsEarned, difficulty.CoinsGranted);
-                }
-                    
+                }    
             }
         }
-        else
-        {
-            TempData["AnswerFeedback"] = "Incorrect answer.";
-        }
-
         // FIXED: log the attempt so earlier attempts can be detected next time
         _context.TaskAttemptLog.Add(new TaskAttemptLog
         {
@@ -116,24 +124,24 @@ public class ModuleTaskController : Controller
                 await _context.SaveChangesAsync();
             }
             await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
+        }
+    
+        if (isFirstTryCorrect)
+        {
+        await _questService.RecordProgress(userId, QuestType.FirstTryCorrect, 1);
+            }
+        }
 
-            var moduleId = option.ModuleTask.ModuleId;
             if (await IsModuleCompletedAsync(userId, moduleId))
             {
                 TempData["ModuleCompleted"] = "You completed the module!";
                 await _questService.RecordProgress(userId, QuestType.CompleteModules, 1);
             }
-        }
-        
-
-        if (isFirstTryCorrect)
-        await _questService.RecordProgress(userId, QuestType.FirstTryCorrect, 1);
-
         await _achievements.CheckAchievementsAsync(userId, AchievementType.TasksCompleted);
         await _achievements.CheckAchievementsAsync(userId, AchievementType.FirstTryCorrect);
         await _achievements.CheckAchievementsAsync(userId, AchievementType.ModulesCompleted);
 
-        return RedirectToAction("Details", new { id = taskId });
+        return RedirectToAction("Details", "Module", new { id = moduleId });
     }
 
     [Authorize(Roles = "Admin")]
