@@ -210,44 +210,101 @@ public class ModuleTaskController : Controller
 
     [Authorize(Roles = "Admin")]
     [HttpGet]
-    public IActionResult Edit(int id)
+    public async Task<IActionResult> Edit(int id)
     {
-        var task = _context.ModuleTasks.Find(id);
+        var task = await _context.ModuleTasks
+        .Include( t => t.Options)
+        .FirstOrDefaultAsync(t => t.Id == id);
+
+
         if (task == null)
         {
-            _logger.LogError("[ModuleTaskController] Task not found");
+            _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", id);
             return NotFound();
         }
 
+        var options = task.Options.ToList();
+        var model = new ModuleTaskViewModel
+        {
+            Id = task.Id,
+            ModuleId = task.ModuleId,
+            DifficultyId = task.DifficultyId,
+            Question = task.Question,
+            SortOrder = task.SortOrder,
+            Explanation = task.Explanation,
+
+           OptionA = options.Count > 0 ? options[0].Text : "",
+           OptionB = options.Count > 0 ? options[1].Text : "",
+           OptionC = options.Count > 0 ? options[2].Text : "",
+           OptionD = options.Count > 0 ? options[3].Text : ""
+        };
+
+        if (options.Count > 0 && options[0].IsCorrect)
+        {
+            model.CorrectOption = "A";
+        } 
+        else if (options.Count > 1 && options[1].IsCorrect)
+        {
+            model.CorrectOption = "B";
+        }
+        else if (options.Count > 2 && options[2].IsCorrect)
+        {
+            model.CorrectOption = "C";
+        }
+        else if (options.Count > 3 && options[3].IsCorrect)
+        {
+            model.CorrectOption = "D";
+        }
+
         PopulateDropdowns();
-        return View(task);
+        return View(model);
     }
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public IActionResult Edit(ModuleTask task)
+    public async Task<IActionResult> Edit(ModuleTaskViewModel model)
     {
         if (!ModelState.IsValid)
         {
             PopulateDropdowns();
-            return View(task);
+            return View(model);
         }
 
-        var existing = _context.ModuleTasks.Find(task.Id);
-        if (existing == null)
+        var existing = await _context.ModuleTasks
+        .Include(t => t.Options)
+        .FirstOrDefaultAsync(t => t.Id == model.Id);
+
+        if(existing == null)
         {
-            _logger.LogError("[ModuleTaskController] Task not found");
+            _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", model.Id);
             return NotFound();
         }
 
-        existing.ModuleId = task.ModuleId;
-        existing.DifficultyId = task.DifficultyId;
-        existing.Question = task.Question;
-        existing.SortOrder = task.SortOrder;
-        existing.Explanation = task.Explanation;
-        _context.SaveChanges();
+        existing.DifficultyId = model.DifficultyId;
+        existing.Question = model.Question;
+        existing.SortOrder = model.SortOrder;
+        existing.Explanation = model.Explanation;
 
-        return RedirectToAction("Details", "Module", new { id = existing.ModuleId });
+        var options = existing.Options.ToList();
+
+        if(options.Count >=4)
+        {
+            options[0].Text = model.OptionA;
+            options[0].IsCorrect = model.CorrectOption == "A";
+
+            options[1].Text = model.OptionB;
+            options[1].IsCorrect = model.CorrectOption == "B";
+            
+            options[2].Text = model.OptionC;
+            options[2].IsCorrect = model.CorrectOption == "C";
+            
+            options[3].Text = model.OptionD;
+            options[3].IsCorrect = model.CorrectOption == "D";
+        }
+
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction("Details", "Module", new { id = existing.ModuleId});
     }
 
     [Authorize(Roles = "Admin")]
