@@ -183,5 +183,103 @@ public static class DbSeeder
             
         }
 
+        if (!await db.Achievements.AnyAsync())
+        {
+            var achievements = new Achievement[]
+            {
+                new()
+                {
+                    Name = "Snack time",
+                    Description = "Feed your pet for the first time.",
+                    AchievementType = AchievementType.FeedCount,
+                    TargetValue = 1,
+                    ImgUrl = "images/achievement-1.webp"
+                },
+
+                new()
+                {
+                    Name = "Well fed",
+                    Description = "Feed your pet 5 times.",
+                    AchievementType = AchievementType.FeedCount,
+                    TargetValue = 5,
+                    ImgUrl = "images/achievement-2.webp"
+                },
+
+                new()
+                {
+                    Name = "Starting to learn",
+                    Description = "Answer your first task correctly",
+                    AchievementType = AchievementType.TasksCompleted,
+                    TargetValue = 1,
+                    ImgUrl = "images/achievement-3.webp"
+                },
+
+                new()
+                {
+                    Name = "Quiz Master",
+                    Description = "Answer 10 tasks correctly",
+                    AchievementType = AchievementType.TasksCompleted,
+                    TargetValue = 10,
+                    ImgUrl = "images/achievement-4.webp"
+                },
+
+                new()
+                {
+                    Name = "Perfect Start",
+                    Description = "Get 3 tasks right on the first try",
+                    AchievementType = AchievementType.FirstTryCorrect,
+                    TargetValue = 3,
+                    ImgUrl = "images/achievement-5.webp"
+                },
+
+                new()
+                {
+                    Name = "Breaking the ice",
+                    Description = "Complete your first module",
+                    AchievementType = AchievementType.ModulesCompleted,
+                    TargetValue = 1,
+                    ImgUrl = "images/achievement-6.webp"
+                },
+
+                new()
+                {
+                    Name = "Getting chunky",
+                    Description = "Grow your pet to 5000 grams",
+                    AchievementType = AchievementType.PetWeight,
+                    TargetValue = 5000,
+                    ImgUrl = "images/achievement-7.webp"
+                },
+
+                new()
+                {
+                    Name = "On a roll",
+                    Description = "Keep a 3-day study streak",
+                    AchievementType = AchievementType.StreakDays,
+                    TargetValue = 3,
+                    ImgUrl = "images/achievement-8.webp"
+                },
+
+                new()
+                {
+                    Name = "Adventurer",
+                    Description = "Claim your first quest reward",
+                    AchievementType = AchievementType.QuestsClaimed,
+                    TargetValue = 1,
+                    ImgUrl = "images/achievement-9.webp"
+                },
+
+                new()
+                {
+                    Name = "Dedicated learner",
+                    Description = "Complete 3 modules",
+                    AchievementType = AchievementType.ModulesCompleted,
+                    TargetValue = 3,
+                    ImgUrl = "images/achievement-10.webp"
+                }
+            };
+
+            db.Achievements.AddRange(achievements);
+            await db.SaveChangesAsync();
+        }    
     }
 }
