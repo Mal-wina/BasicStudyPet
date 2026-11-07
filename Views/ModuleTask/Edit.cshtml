@@ -1,0 +1,74 @@
+@model BasicStudyPet.ViewModels.ModuleTaskViewModel
+<link rel="stylesheet" href="~/css/adminTask.css" asp-append-version="true" />
+
+@{
+    ViewData["Title"] = "Edit Question";
+}
+
+<section class="admin-task-card">
+    <h1>Edit Question</h1>
+
+    <form asp-controller="ModuleTask"
+            asp-action="Edit"
+            method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ModuleId" />
+
+            <div class="form-group">
+                <label asp-for="Question"></label>
+                <textarea asp-for="Question"></textarea>
+                <span asp-validation-for="Question"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DifficultyId">Difficulty</label>
+                <select asp-for="DifficultyId" asp-items="ViewBag.Difficulties">
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SortOrder">Question Number</label>
+                <input asp-for="SortOrder" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="OptionA">A.</label>
+                <input asp-for="OptionA" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="OptionB">B.</label>
+                <input asp-for="OptionB" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="OptionC">C.</label>
+                <input asp-for="OptionC" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="OptionD">D.</label>
+                <input asp-for="OptionD" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CorrectOption">Correct Answer</label>
+
+                <select asp-for="CorrectOption">
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Explanation"></label>
+                <textarea asp-for="Explanation"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="all-buttons">
+                    Save Changes</button>
+            </form>
+</section>
