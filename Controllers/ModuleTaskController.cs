@@ -330,7 +330,10 @@ public class ModuleTaskController : Controller
             _logger.LogError("[ModuleTaskController] Task not found");
             return NotFound();
         }
+        
+        var moduleId = task.ModuleId;
 
+        _context.ModuleTasks.Remove(task);
         _context.SaveChanges();
 
         return RedirectToAction("Details", "Module", new { id = task.ModuleId });

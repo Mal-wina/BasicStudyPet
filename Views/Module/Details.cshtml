@@ -67,10 +67,17 @@
                         value="@Model.Id" />
                 
             <div class="task-list">
+
+                @{
+                    string[] letters = { "A", "B", "C", "D"};
+                }
+
                 @foreach (var task in Model.AllTasks.OrderBy(t => t.SortOrder))
                 {
+                    int optionIndex = 0;
+                    
                     <div class="task-card">
-                    <h3>Question @(task.SortOrder + 1)</h3>
+                    <h3>Question @task.SortOrder</h3>
 
                     <p class="task-question">@task.Question</p>
                     
@@ -83,8 +90,12 @@
                                             name="answers[@task.Id]"
                                             value="@option.Id" />
 
+                                    <span class="option-letter">
+                                        @letters[optionIndex].
+                                    </span>
                                     @option.Text
                                 </label>
+                                optionIndex++;
                             }
                         </div>
 
@@ -105,11 +116,11 @@
                                 class="task-button">
                                 Edit</a>
 
-                                <button type="submit"
-                                        formaction="@Url.Action("DeleteConfirmed", "ModuleTask", new { id = task.Id })"
-                                        formethod="post"
-                                        class="task-button task-delete-button">
-                                    Delete</button>
+                                <a asp-controller="ModuleTask"
+                                    asp-action="Delete"
+                                    asp-route-id="@task.Id"
+                                    class="task-button task-delete-button">
+                                    Delete</a>
                                     
                                 </div>
                             }
