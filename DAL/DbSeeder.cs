@@ -193,7 +193,7 @@ public static class DbSeeder
                     Description = "Feed your pet for the first time.",
                     AchievementType = AchievementType.FeedCount,
                     TargetValue = 1,
-                    ImgUrl = "images/achievement-1.webp"
+                    ImgUrl = "images/achievement-5.webp"
                 },
 
                 new()
@@ -202,7 +202,7 @@ public static class DbSeeder
                     Description = "Feed your pet 5 times.",
                     AchievementType = AchievementType.FeedCount,
                     TargetValue = 5,
-                    ImgUrl = "images/achievement-2.webp"
+                    ImgUrl = "images/achievement-3.webp"
                 },
 
                 new()
@@ -211,7 +211,7 @@ public static class DbSeeder
                     Description = "Answer your first task correctly",
                     AchievementType = AchievementType.TasksCompleted,
                     TargetValue = 1,
-                    ImgUrl = "images/achievement-3.webp"
+                    ImgUrl = "images/achievement-1.webp"
                 },
 
                 new()
@@ -220,7 +220,7 @@ public static class DbSeeder
                     Description = "Answer 10 tasks correctly",
                     AchievementType = AchievementType.TasksCompleted,
                     TargetValue = 10,
-                    ImgUrl = "images/achievement-4.webp"
+                    ImgUrl = "images/achievement-7.webp"
                 },
 
                 new()
@@ -229,7 +229,7 @@ public static class DbSeeder
                     Description = "Get 3 tasks right on the first try",
                     AchievementType = AchievementType.FirstTryCorrect,
                     TargetValue = 3,
-                    ImgUrl = "images/achievement-5.webp"
+                    ImgUrl = "images/achievement-2.webp"
                 },
 
                 new()
@@ -247,7 +247,7 @@ public static class DbSeeder
                     Description = "Grow your pet to 5000 grams",
                     AchievementType = AchievementType.PetWeight,
                     TargetValue = 5000,
-                    ImgUrl = "images/achievement-7.webp"
+                    ImgUrl = "images/achievement-5.webp"
                 },
 
                 new()
@@ -273,8 +273,8 @@ public static class DbSeeder
                     Name = "Dedicated learner",
                     Description = "Complete 3 modules",
                     AchievementType = AchievementType.ModulesCompleted,
-                    TargetValue = 3,
-                    ImgUrl = "images/achievement-10.webp"
+                    TargetValue = 4,
+                    ImgUrl = "images/achievement-4.webp"
                 }
             };
 
