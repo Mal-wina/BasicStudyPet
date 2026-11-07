@@ -136,6 +136,7 @@ public class ModuleTaskController : Controller
         return RedirectToAction("Details", new { id = taskId });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult Create()
     {
@@ -143,6 +144,7 @@ public class ModuleTaskController : Controller
         return View();
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public IActionResult Create(ModuleTask task)
     {
@@ -158,6 +160,7 @@ public class ModuleTaskController : Controller
         return RedirectToAction("Details", "Module", new { id = task.ModuleId });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult Edit(int id)
     {
@@ -172,6 +175,7 @@ public class ModuleTaskController : Controller
         return View(task);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public IActionResult Edit(ModuleTask task)
     {
@@ -198,6 +202,7 @@ public class ModuleTaskController : Controller
         return RedirectToAction("Details", "Module", new { id = existing.ModuleId });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult Delete(int id)
     {
@@ -210,6 +215,7 @@ public class ModuleTaskController : Controller
         return View(task);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public IActionResult DeleteConfirmed(int id)
     {

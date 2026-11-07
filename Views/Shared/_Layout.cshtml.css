@@ -1,6 +1,10 @@
+
+
 .app-layout {
   min-height: 100vh;
   width: 100%;
+  box-sizing: border-box;
+  padding-left: 230px;
   font-family: "Cinzel", serif;
 }
 
@@ -18,7 +22,6 @@
   padding: 18px 12px;
   display: flex;
   flex-direction: column;
-  align-self: stretch;
   z-index: 1000;
 }
 
@@ -162,10 +165,10 @@
 
 /* main page content */
 .page-content{
-  margin-left: 230px;
-  width: calc(100% - 230px);
+  width: 100%;
   min-height: 100vh;
-  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   background-color:  #080B14;

@@ -1,6 +1,5 @@
 using BasicStudyPet.DAL;
 using BasicStudyPet.Enums;
-using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

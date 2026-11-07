@@ -30,9 +30,6 @@ public class HomeController : Controller
 
     }
 
-    
-
-    [Authorize]
     public async Task<IActionResult> Index()
     {
     
