@@ -156,6 +156,7 @@ public class PetController : Controller
             return View(petEntity);
 
         }
+        _logger.LogInformation("[PetController] Pet with petId {PetId} renamed by user {UserId}", id, currentUser);
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -203,7 +204,7 @@ public class PetController : Controller
             _logger.LogError("[PetController] Could not delete pet with petId {PetId}", id);
             return BadRequest("Pet deletion failed");
         }
-
+        _logger.LogInformation("[PetController] Deleted pet with petId {PetId}", id);
         return RedirectToAction("Create", "Pet");
     }
 
