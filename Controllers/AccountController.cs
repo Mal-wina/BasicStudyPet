@@ -11,10 +11,12 @@ public class AccountController : Controller
 {
     private readonly UserManager<User> _userManager;
     private readonly SignInManager<User> _signInManager;
-    public AccountController(UserManager<User> userManager, SignInManager<User> signInManager)
+    private readonly ILogger<AccountController> _logger;
+    public AccountController(UserManager<User> userManager, ILogger<AccountController> logger, SignInManager<User> signInManager)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _logger = logger;
     }
 
     [AllowAnonymous]
@@ -29,6 +31,7 @@ public class AccountController : Controller
         {
             if (await _userManager.Users.AnyAsync(u => u.Nickname == model.Nickname))
             {
+                _logger.LogInformation("[AccountController] Registration rejected: nickname {Nickname} already taken", model.Nickname);
                 ModelState.AddModelError(nameof(model.Nickname), "That nickname is already taken.");
                 return View(model);
             }
@@ -39,15 +42,33 @@ public class AccountController : Controller
 
             if (result.Succeeded)
             {
-                await _userManager.AddToRoleAsync(user, "User");
+                _logger.LogInformation("[AccountController] User {UserId} registered", user.Id);
+                var roleResult = await _userManager.AddToRoleAsync(user, "User");
+
+                if (!roleResult.Succeeded)
+                {
+                    _logger.LogError("[AccountController] Failed to add user {UserId} to role 'User': {Errors}",
+                    user.Id, string.Join(", ", roleResult.Errors.Select(e => e.Code)));
+                }
+
+
+
                 await _signInManager.SignInAsync(user, isPersistent: false);
                 return RedirectToAction("Index", "Home");
             }
+
+            _logger.LogWarning("[AccountController] Registration failed: {Errors}",
+                string.Join(", ", result.Errors.Select(e => e.Code)));
+
 
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError(string.Empty, error.Description);
             }
+        }
+        else
+        {
+            _logger.LogWarning("[AccountController] Registration form invalid");
         }
         return View(model);
     }
@@ -75,11 +96,19 @@ public class AccountController : Controller
 
             if (result.Succeeded)
             {
+                var user = await _userManager.FindByEmailAsync(model.Email);
+                _logger.LogInformation("[AccountController] User with userId {UserId} logged in", user?.Id);
                 return Redirect(targetUrl);
             }
 
+            _logger.LogWarning("[AccountController] Login failed");
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
         }
+        else
+        {
+            _logger.LogWarning("[AccountController] Login form invalid");
+        }
+
 
         return View(model);
     }
@@ -88,7 +117,10 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> Logout()
     {
+        var userId = _userManager.GetUserId(User);
         await _signInManager.SignOutAsync();
+        _logger.LogInformation("[AccountController] User {UserId} logged out", userId);
         return RedirectToAction("Login", "Account");
+
     }
 }
