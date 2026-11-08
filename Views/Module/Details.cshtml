@@ -65,7 +65,12 @@
                 <input type="hidden"
                         name="moduleId"
                         value="@Model.Id" />
-                
+
+                @if (TempData["SubmitMessage"] != null)
+                {
+                    <p class="answer-feedback">@TempData["SubmitMessage"]</p>
+                }
+                  
             <div class="task-list">
 
                 @{
