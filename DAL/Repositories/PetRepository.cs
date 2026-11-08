@@ -29,7 +29,7 @@ public class PetRepository : IPetRepository
 
     }
 
-    public async Task<IEnumerable<Pet>?> GetAllAsync()
+    public async Task<List<Pet>?> GetAllAsync()
     {
         try
         {
@@ -41,6 +41,7 @@ public class PetRepository : IPetRepository
             return null;
         }
     }
+
 
     public async Task<Pet?> GetPetByUserIdAsync(string userId)
     {

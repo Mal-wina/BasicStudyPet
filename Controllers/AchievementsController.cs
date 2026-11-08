@@ -1,5 +1,7 @@
 using BasicStudyPet.DAL;
+using BasicStudyPet.DAL.Repositories;
 using BasicStudyPet.Enums;
+using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,11 +13,10 @@ namespace BasicStudyPet.Controllers
     public class AchievementsController : Controller
     {
 
-        private readonly StudyPetDbContext _context;
-
-        public AchievementsController(StudyPetDbContext context)
+        private readonly IAchievementRepository _achievementRepository;
+        public AchievementsController(IAchievementRepository achievementRepository)
         {
-            _context = context;
+            _achievementRepository = achievementRepository;
         }
         public async Task<IActionResult> Index(string? searchString, List<AchievementType>? achievementTypes, string? status)
         {
@@ -27,13 +28,14 @@ namespace BasicStudyPet.Controllers
             if (userId == null)
                 return Challenge();
 
-            var achievements = _context.Achievements
-                .Select(a => new AchievementViewModel
-                {
-                    Achievement = a,
-                    IsUnlocked = _context.UserAchievements
-                    .Any(ua => ua.UserId == userId && ua.AchievementId == a.Id)
-                });
+            var allAchievements = await _achievementRepository.GetAllAsync() ?? new List<Achievement>();
+            var unlockedIds = await _achievementRepository.GetUnlockedAchievementIdsAsync(userId) ?? new List<int>();
+
+            var achievements = allAchievements.Select(a => new AchievementViewModel
+            {
+                Achievement = a,
+                IsUnlocked = unlockedIds.Contains(a.Id)
+            });
 
             if (!string.IsNullOrWhiteSpace(searchString))
             {
@@ -60,7 +62,7 @@ namespace BasicStudyPet.Controllers
             }
 
 
-            return View(await achievements.ToListAsync());
+            return View(achievements.ToList());
         }
     }
 }

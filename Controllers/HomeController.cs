@@ -1,13 +1,11 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using BasicStudyPet.Models;
-using BasicStudyPet.DAL;
 using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.EntityFrameworkCore;
 using BasicStudyPet.Services;
-using System.Security.Cryptography.X509Certificates;
+using BasicStudyPet.DAL.Repositories;
 
 namespace BasicStudyPet.Controllers;
 
@@ -15,15 +13,18 @@ namespace BasicStudyPet.Controllers;
 public class HomeController : Controller
 {
 
-    private readonly StudyPetDbContext _context;
     private readonly ILogger<HomeController> _logger;
-
+    private readonly IUserRepository _userRepository;
+    private readonly ILeaderboardRepository _leaderboardRepository;
+    private readonly IModuleRepository _moduleRepository;
     private readonly UserManager<User> _userManager;
     private readonly QuestService _questService;
 
-    public HomeController(StudyPetDbContext context, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService)
+    public HomeController(IUserRepository userRepository, ILeaderboardRepository leaderboardRepository, IModuleRepository moduleRepository, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService)
     {
-        _context = context;
+        _userRepository = userRepository;
+        _leaderboardRepository = leaderboardRepository;
+        _moduleRepository = moduleRepository;
         _userManager = userManager;
         _logger = logger;
         _questService = questService;
@@ -32,11 +33,10 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
-    
+
         var userId = _userManager.GetUserId(User)!;
 
-        var currentUser = _context.Users
-        .Include(u => u.Pet).FirstOrDefault(u => u.Id == userId);
+        var currentUser = await _userRepository.GetUserWithPetByIdAsync(userId);
 
         if (currentUser == null)
         {
@@ -51,13 +51,12 @@ public class HomeController : Controller
         {
             CurrentUser = currentUser,
 
-            CurrentPet = _context.Pets.FirstOrDefault(p => p.UserId == userId),
+            CurrentPet = currentUser.Pet,
 
-            TopPets = _context.Pets.OrderByDescending(p => p.WeightGrams)
-                        .Take(4).ToList(),
-            Modules = _context.Modules.OrderBy(m => m.Id).ToList(),
+            TopPets = await _leaderboardRepository.GetStudentPetsPageAsync(1, 4) ?? new List<Pet>(),
+            Modules = await _moduleRepository.GetAllAsync() ?? [],
             CompletedModules = 5,
-            TotalModules = _context.Modules.Count(),
+            TotalModules = await _moduleRepository.CountAsync() ?? 0,
             UserQuests = userQuests
         };
 

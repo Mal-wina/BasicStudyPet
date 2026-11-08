@@ -18,7 +18,7 @@ public class ModuleRepository : IModuleRepository
     {
         try
         {
-            return await _db.Modules.ToListAsync();
+            return await _db.Modules.OrderBy(m => m.Id).ToListAsync();
         }
         catch (Exception e)
         {
