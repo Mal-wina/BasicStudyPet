@@ -77,6 +77,9 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
 
+    // Apply any pending EF migrations so everyone's local database matches the model.
+    await services.GetRequiredService<StudyPetDbContext>().Database.MigrateAsync();
+
     await DbSeeder.SeedAsync(services.GetRequiredService<StudyPetDbContext>());
     await IdentitySeeder.SeedAsync(
         services.GetRequiredService<UserManager<User>>(),
