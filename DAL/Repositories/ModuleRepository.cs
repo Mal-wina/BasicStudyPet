@@ -14,6 +14,33 @@ public class ModuleRepository : IModuleRepository
         _logger = logger;
     }
 
+    public async Task<List<Module>?> GetAllAsync()
+    {
+        try
+        {
+            return await _db.Modules.ToListAsync();
+        }
+        catch (Exception e)
+        {
+            _logger.LogError("[ModuleRepository] Failed when getting all modules with GetAllAsync(), error message: {e}", e.Message);
+            return null;
+        }
+    }
+
+    public async Task<List<Difficulty>?> GetAllDifficultiesAsync()
+    {
+        try
+        {
+            return await _db.Difficulties.ToListAsync();
+        }
+        catch (Exception e)
+        {
+            _logger.LogError("[ModuleRepository] Failed when getting all difficulties with GetAllDifficultiesAsync(), error message: {e}", e.Message);
+            return null;
+        }
+
+    }
+
     public async Task<Module?> GetModuleByIdAsync(int id)
     {
         try

@@ -5,6 +5,9 @@ namespace BasicStudyPet.DAL.Repositories;
 
 public interface IModuleRepository
 {
+
+    Task<List<Difficulty>?> GetAllDifficultiesAsync();
+    Task<List<Module>?> GetAllAsync();
     Task<Module?> GetModuleByIdAsync(int id);
     Task<Module?> GetModuleWithTasksByIdAsync(int id);
     Task<int?> CountAsync();

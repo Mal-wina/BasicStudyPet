@@ -5,8 +5,19 @@ namespace BasicStudyPet.DAL.Repositories;
 
 public interface IModuleTaskRepository
 {
-    public Task<ModuleTask?> GetTaskByIdAsync(int id);
 
-    public Task<TaskOption?> GetOptionWithTaskAsync(int taskId, int optionId);
+    Task<ModuleTask?> GetTaskByIdAsync(int id);
+
+    Task<ModuleTask?> GetTaskWithOptionsAsync(int id);
+
+    Task<TaskOption?> GetOptionWithTaskAsync(int taskId, int optionId);
+
+    Task<List<int>> GetAllModuleTaskIdsAsync(int moduleId);
+
+    Task<bool> CreateAsync(ModuleTask moduleTask);
+
+    Task<bool> UpdateAsync(ModuleTask moduleTask);
+
+    Task<bool> DeleteModuleTaskAsync(int id);
 
 }
