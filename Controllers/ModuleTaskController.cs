@@ -8,33 +8,41 @@ using BasicStudyPet.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using BasicStudyPet.ViewModels;
-
+using BasicStudyPet.DAL.Repositories;
 namespace BasicStudyPet.Controllers;
 
 [Authorize]
 public class ModuleTaskController : Controller
 {
-    private readonly StudyPetDbContext _context;
     private readonly ILogger<ModuleTaskController> _logger;
     private readonly AchievementService _achievements;
+
+    private readonly IModuleTaskRepository _moduleTaskRepository;
+
+    private readonly IModuleRepository _moduleRepository;
+
+    private readonly IUserRepository _userRepository;
+
+    private readonly ITaskAttemptLogRepository _taskAttemptsLogRepository;
     private readonly UserManager<User> _userManager;
     private readonly QuestService _questService;
     private readonly StreakService _streakService;
 
-    public ModuleTaskController(StudyPetDbContext context, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements, QuestService questService, StreakService streakService)
+    public ModuleTaskController(IUserRepository userRepository, IModuleRepository moduleRepository, ITaskAttemptLogRepository taskAttemptLogRepository, IModuleTaskRepository moduleTaskRepository, UserManager<User> userManager, ILogger<ModuleTaskController> logger, AchievementService achievements, QuestService questService, StreakService streakService)
     {
-        _context = context;
+        _moduleTaskRepository = moduleTaskRepository;
+        _moduleRepository = moduleRepository;
+        _taskAttemptsLogRepository = taskAttemptLogRepository;
+        _userRepository = userRepository;
         _logger = logger;
         _userManager = userManager;
         _achievements = achievements;
         _questService = questService;
         _streakService = streakService;
     }
-    public IActionResult Details(int id)
+    public async Task<IActionResult> Details(int id)
     {
-        var task = _context.ModuleTasks
-        .Include(t => t.Options)
-        .FirstOrDefault(i => i.Id == id);
+        var task = await _moduleTaskRepository.GetTaskWithOptionsAsync(id);
 
 
         if (task == null)
@@ -49,7 +57,6 @@ public class ModuleTaskController : Controller
     [HttpPost]
     public async Task<IActionResult> SubmitAnswer(int moduleId, Dictionary<int, int> answers)
     {
-        //TODO: Need to check for earlier attemps in TaskAttempLog
 
         var userId = _userManager.GetUserId(User)!;
 
@@ -58,19 +65,17 @@ public class ModuleTaskController : Controller
             int taskId = answer.Key;
             int optionId = answer.Value;
 
-        var option = await _context.TaskOptions
-        .Include(o => o.ModuleTask)
-        .FirstOrDefaultAsync(o => o.Id == optionId && o.ModuleTaskId == taskId);
+            var option = await _moduleTaskRepository.GetOptionWithTaskAsync(taskId, optionId);
 
 
-        if (option == null)
-        {
-            _logger.LogError("[ModuleTaskController] Option not found for TaskId {TaskId} and OptionId {OptionId}", taskId, optionId);
-            
-            continue;
-        }
+            if (option == null)
+            {
+                _logger.LogError("[ModuleTaskController] Option not found for TaskId {TaskId} and OptionId {OptionId}", taskId, optionId);
 
-        if(option.IsCorrect)
+                continue;
+            }
+
+            if (option.IsCorrect)
             {
                 TempData[$"AnswerFeedback_{taskId}"] = "Correct Answer!";
             }
@@ -79,65 +84,64 @@ public class ModuleTaskController : Controller
                 TempData[$"AnswerFeedback_{taskId}"] = $"Incorrect answer.";
             }
 
-        bool hasEarlierAttempts = await _context.TaskAttemptLog
-            .AnyAsync(a => a.UserId == userId && a.ModuleTaskId == taskId);
+            bool hasEarlierAttempts = await _taskAttemptsLogRepository.HasEarlierAttemptsAsync(userId, taskId);
 
-        bool alreadySolved = await _context.TaskAttemptLog
-            .AnyAsync(a => a.UserId == userId && a.ModuleTaskId == taskId && a.IsCorrect);
-        
-        bool isFirstTryCorrect = option.IsCorrect && !hasEarlierAttempts;
+            bool alreadySolved = await _taskAttemptsLogRepository.AlreadySolvedAsync(userId, taskId);
 
-        int coinsEarned = 0;
+            bool isFirstTryCorrect = option.IsCorrect && !hasEarlierAttempts;
 
-        if (option.IsCorrect)
-        {
-            if (!alreadySolved)   // only reward the first time the task is solved
+            int coinsEarned = 0;
+
+            if (option.IsCorrect)
             {
-                var player = await _context.Users.FindAsync(userId);
-                var difficulty = await _context.Difficulties.FindAsync(option.ModuleTask.DifficultyId);
-                if (player != null && difficulty != null)
-                {   
-                    coinsEarned = difficulty.CoinsGranted;
-                    player.Wallet += difficulty.CoinsGranted;
-                    await _questService.RecordProgress(userId, QuestType.CoinsEarned, difficulty.CoinsGranted);
-                }    
+                if (!alreadySolved)   // only reward the first time the task is solved
+                {
+                    var player = await _userRepository.GetUserByIdAsync(userId);
+                    var difficulty = option.ModuleTask.Difficulty;
+                    if (player != null && difficulty != null)
+                    {
+                        coinsEarned = difficulty.CoinsGranted;
+                        player.Wallet += difficulty.CoinsGranted;
+                        await _questService.RecordProgress(userId, QuestType.CoinsEarned, difficulty.CoinsGranted);
+                        await _userRepository.UpdateAsync(player);
+                    }
+                }
+            }
+            // FIXED: log the attempt so earlier attempts can be detected next time
+            var taskAttempt = new TaskAttemptLog
+            {
+                UserId = userId,
+                ModuleTaskId = taskId,
+                TaskOptionId = optionId,
+                IsCorrect = option.IsCorrect,
+                CoinsEarned = coinsEarned
+            };
+
+            await _taskAttemptsLogRepository.CreateAsync(taskAttempt);
+
+            if (option.IsCorrect && !alreadySolved)
+            {
+                var player = await _userRepository.GetUserByIdAsync(userId);
+
+                if (player != null)
+                {
+                    _streakService.UpdateStreak(player);
+                    await _userRepository.UpdateAsync(player);
+                }
+                await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
+            }
+
+            if (isFirstTryCorrect)
+            {
+                await _questService.RecordProgress(userId, QuestType.FirstTryCorrect, 1);
             }
         }
-        // FIXED: log the attempt so earlier attempts can be detected next time
-        _context.TaskAttemptLog.Add(new TaskAttemptLog
+
+        if (await IsModuleCompletedAsync(userId, moduleId))
         {
-            UserId = userId,
-            ModuleTaskId = taskId,
-            TaskOptionId = optionId,
-            IsCorrect = option.IsCorrect,
-            CoinsEarned = coinsEarned
-        });
-
-        await _context.SaveChangesAsync();
-
-        if (option.IsCorrect && !alreadySolved)
-        {
-            var player = await _context.Users.FindAsync(userId);
-
-            if (player != null)
-            {
-                _streakService.UpdateStreak(player);
-                await _context.SaveChangesAsync();
-            }
-            await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
+            TempData["ModuleCompleted"] = "You completed the module!";
+            await _questService.RecordProgress(userId, QuestType.CompleteModules, 1);
         }
-    
-        if (isFirstTryCorrect)
-        {
-        await _questService.RecordProgress(userId, QuestType.FirstTryCorrect, 1);
-            }
-        }
-
-            if (await IsModuleCompletedAsync(userId, moduleId))
-            {
-                TempData["ModuleCompleted"] = "You completed the module!";
-                await _questService.RecordProgress(userId, QuestType.CompleteModules, 1);
-            }
         await _achievements.CheckAchievementsAsync(userId, AchievementType.TasksCompleted);
         await _achievements.CheckAchievementsAsync(userId, AchievementType.FirstTryCorrect);
         await _achievements.CheckAchievementsAsync(userId, AchievementType.ModulesCompleted);
@@ -147,9 +151,9 @@ public class ModuleTaskController : Controller
 
     [Authorize(Roles = "Admin")]
     [HttpGet]
-    public IActionResult Create(int moduleId)
+    public async Task<IActionResult> Create(int moduleId)
     {
-        PopulateDropdowns();
+        await PopulateDropdowns();
 
         var model = new ModuleTaskViewModel
         {
@@ -161,11 +165,11 @@ public class ModuleTaskController : Controller
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public IActionResult Create(ModuleTaskViewModel model)
+    public async Task<IActionResult> Create(ModuleTaskViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            PopulateDropdowns();
+            await PopulateDropdowns();
             return View(model);
         }
 
@@ -184,26 +188,25 @@ public class ModuleTaskController : Controller
             IsCorrect = model.CorrectOption == "A"
         });
 
-         task.Options.Add(new TaskOption
+        task.Options.Add(new TaskOption
         {
             Text = model.OptionB,
             IsCorrect = model.CorrectOption == "B"
         });
 
-         task.Options.Add(new TaskOption
+        task.Options.Add(new TaskOption
         {
             Text = model.OptionC,
             IsCorrect = model.CorrectOption == "C"
         });
 
-         task.Options.Add(new TaskOption
+        task.Options.Add(new TaskOption
         {
             Text = model.OptionD,
             IsCorrect = model.CorrectOption == "D"
         });
 
-        _context.ModuleTasks.Add(task);
-        _context.SaveChanges();
+        await _moduleTaskRepository.CreateAsync(task);
 
         return RedirectToAction("Details", "Module", new { id = task.ModuleId });
     }
@@ -212,9 +215,7 @@ public class ModuleTaskController : Controller
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
-        var task = await _context.ModuleTasks
-        .Include( t => t.Options)
-        .FirstOrDefaultAsync(t => t.Id == id);
+        var task = await _moduleTaskRepository.GetTaskWithOptionsAsync(id);
 
 
         if (task == null)
@@ -233,16 +234,16 @@ public class ModuleTaskController : Controller
             SortOrder = task.SortOrder,
             Explanation = task.Explanation,
 
-           OptionA = options.Count > 0 ? options[0].Text : "",
-           OptionB = options.Count > 0 ? options[1].Text : "",
-           OptionC = options.Count > 0 ? options[2].Text : "",
-           OptionD = options.Count > 0 ? options[3].Text : ""
+            OptionA = options.Count > 0 ? options[0].Text : "",
+            OptionB = options.Count > 0 ? options[1].Text : "",
+            OptionC = options.Count > 0 ? options[2].Text : "",
+            OptionD = options.Count > 0 ? options[3].Text : ""
         };
 
         if (options.Count > 0 && options[0].IsCorrect)
         {
             model.CorrectOption = "A";
-        } 
+        }
         else if (options.Count > 1 && options[1].IsCorrect)
         {
             model.CorrectOption = "B";
@@ -256,7 +257,7 @@ public class ModuleTaskController : Controller
             model.CorrectOption = "D";
         }
 
-        PopulateDropdowns();
+        await PopulateDropdowns();
         return View(model);
     }
 
@@ -266,15 +267,13 @@ public class ModuleTaskController : Controller
     {
         if (!ModelState.IsValid)
         {
-            PopulateDropdowns();
+            await PopulateDropdowns();
             return View(model);
         }
 
-        var existing = await _context.ModuleTasks
-        .Include(t => t.Options)
-        .FirstOrDefaultAsync(t => t.Id == model.Id);
+        var existing = await _moduleTaskRepository.GetTaskWithOptionsAsync(model.Id);
 
-        if(existing == null)
+        if (existing == null)
         {
             _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", model.Id);
             return NotFound();
@@ -287,31 +286,31 @@ public class ModuleTaskController : Controller
 
         var options = existing.Options.ToList();
 
-        if(options.Count >=4)
+        if (options.Count >= 4)
         {
             options[0].Text = model.OptionA;
             options[0].IsCorrect = model.CorrectOption == "A";
 
             options[1].Text = model.OptionB;
             options[1].IsCorrect = model.CorrectOption == "B";
-            
+
             options[2].Text = model.OptionC;
             options[2].IsCorrect = model.CorrectOption == "C";
-            
+
             options[3].Text = model.OptionD;
             options[3].IsCorrect = model.CorrectOption == "D";
         }
 
-        await _context.SaveChangesAsync();
+        await _moduleTaskRepository.UpdateAsync(existing);
 
-        return RedirectToAction("Details", "Module", new { id = existing.ModuleId});
+        return RedirectToAction("Details", "Module", new { id = existing.ModuleId });
     }
 
     [Authorize(Roles = "Admin")]
     [HttpGet]
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        var task = _context.ModuleTasks.Find(id);
+        var task = await _moduleTaskRepository.GetTaskByIdAsync(id);
         if (task == null)
         {
             _logger.LogError("[ModuleTaskController] Task not found");
@@ -322,51 +321,38 @@ public class ModuleTaskController : Controller
 
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public IActionResult DeleteConfirmed(int id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var task = _context.ModuleTasks.Find(id);
+        var task = await _moduleTaskRepository.GetTaskByIdAsync(id);
         if (task == null)
         {
             _logger.LogError("[ModuleTaskController] Task not found");
             return NotFound();
         }
-        
-        var moduleId = task.ModuleId;
 
-        _context.ModuleTasks.Remove(task);
-        _context.SaveChanges();
+        await _moduleTaskRepository.DeleteModuleTaskAsync(id);
 
         return RedirectToAction("Details", "Module", new { id = task.ModuleId });
     }
 
-    private void PopulateDropdowns()
+    private async Task PopulateDropdowns()
     {
-        ViewBag.Modules = new SelectList(_context.Modules, "Id", "Name");
-        ViewBag.Difficulties = new SelectList(_context.Difficulties, "Id", "DifficultyLevel");
+        ViewBag.Modules = new SelectList(await _moduleRepository.GetAllAsync() ?? new List<Module>(), "Id", "Name");
+        ViewBag.Difficulties = new SelectList(await _moduleRepository.GetAllDifficultiesAsync() ?? new List<Difficulty>(), "Id", "DifficultyLevel");
     }
 
-    public async Task<bool> IsModuleCompletedAsync(string userId, int moduleId)
-{
-    // all task IDs in the module
-    var taskIds = await _context.ModuleTasks
-        .Where(t => t.ModuleId == moduleId)
-        .Select(t => t.Id)
-        .ToListAsync();
+    private async Task<bool> IsModuleCompletedAsync(string userId, int moduleId)
+    {
+        // all task IDs in the module
+        var taskIds = await _moduleTaskRepository.GetAllModuleTaskIdsAsync(moduleId);
 
-    if (taskIds.Count == 0)
-        return false; 
+        if (taskIds.Count == 0)
+            return false;
 
-    // how many of those tasks the user has solved at least once
-    var solvedCount = await _context.TaskAttemptLog
-        .Where(a => a.UserId == userId
-                 && a.IsCorrect
-                 && a.ModuleTaskId != null
-                 && taskIds.Contains(a.ModuleTaskId.Value))
-        .Select(a => a.ModuleTaskId)
-        .Distinct()
-        .CountAsync();
+        // how many of those tasks the user has solved at least once
+        var solvedCount = await _taskAttemptsLogRepository.SolvedOnceAsync(userId, taskIds) ?? 0;
 
-    return solvedCount == taskIds.Count;
-}
+        return solvedCount == taskIds.Count;
+    }
 
 }
