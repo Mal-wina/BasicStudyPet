@@ -55,8 +55,14 @@ public class ModuleTaskController : Controller
 
 
     [HttpPost]
-    public async Task<IActionResult> SubmitAnswer(int moduleId, Dictionary<int, int> answers)
+    public async Task<IActionResult> SubmitAnswer(int moduleId, Dictionary<int, int>? answers)
     {
+
+        if (answers == null || answers.Count == 0)
+        {
+            TempData["SubmitMessage"] = "Select an answer first.";
+            return RedirectToAction("Details", "Module", new { id = moduleId });
+        }
 
         var userId = _userManager.GetUserId(User)!;
 
@@ -66,7 +72,6 @@ public class ModuleTaskController : Controller
             int optionId = answer.Value;
 
             var option = await _moduleTaskRepository.GetOptionWithTaskAsync(taskId, optionId);
-
 
             if (option == null)
             {
