@@ -7,8 +7,7 @@ namespace BasicStudyPet.DAL.Repositories;
 public interface IPetRepository
 {
     Task<Pet?> GetPetByIdAsync(int id);
-    Task<IEnumerable<Pet>?> GetAllAsync();
-
+    Task<List<Pet>?> GetAllAsync();
     Task<Pet?> GetPetByUserIdAsync(string userId);
 
     Task<bool> DeleteAsync(int id);
