@@ -61,6 +61,7 @@ builder.Services.AddScoped<ILeaderboardRepository, LeaderboardRepository>();
 builder.Services.AddScoped<IModuleTaskRepository, ModuleTaskRepository>();
 
 
+builder.Services.AddScoped<StreakService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

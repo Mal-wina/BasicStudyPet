@@ -42,3 +42,6 @@ body {
   margin-top: 10px;
 }
 
+.all-buttons:hover {
+  color: #6A4779;
+}

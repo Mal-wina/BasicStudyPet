@@ -45,7 +45,7 @@
             @if (Model.CurrentPet != null)
             {
                 <img src="/images/@(Model.CurrentPet.PetType).png" class="pet-image"alt="Students Pet" />
-                <h2>@Model.CurrentPet.Name the Owl</h2>
+                <h2>@Model.CurrentPet.Name the @Model.CurrentPet.PetType</h2>
                 <p class="pet-weight">Weight: @((Model.CurrentPet.WeightGrams / 1000.0).ToString("F1")) kg</p>
                 <p class="feed-cost">
                 <i class="bi bi-coin"></i>
@@ -100,6 +100,7 @@
                 <img src="@quest.IconUrl" class="quest-picture" alt="quest-picture"/>
                 <div class="quest-info">
                     <p class="quest-title">@quest.Name</p>
+                    <p>@quest.Description</p>
                     <p class="quest-progress">@uq.Progress / @quest.TargetValue done</p>
                 </div>
                 <span class="quest-reward">+20

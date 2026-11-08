@@ -322,6 +322,10 @@ namespace BasicStudyPet.Migrations
                     b.Property<int>("CoinsGranted")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("IconUrl")
                         .IsRequired()
                         .HasColumnType("TEXT");

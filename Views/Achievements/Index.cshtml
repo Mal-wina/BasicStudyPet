@@ -2,6 +2,8 @@
 
 @{
         ViewData["Title"] = "Achievements";
+        var unlockedCount = Model.Count(x => x.IsUnlocked);
+        var totalCount = Model.Count();
 }
 
 <section class="achievements-page">
@@ -14,9 +16,9 @@
                         <input name="searchString" type="text" class="achievement-search"
                                placeholder="Search achievements..." />
                         <div class="achievement-filters">
-                                <button class="filter-button">All</button>
-                                <button class="filter-button">Unlocked</button>
-                                <button class="filter-button">Locked</button>
+                                <button class="filter-button" name="status" value="">All</button>
+                                <button class="filter-button" name="status" value="Unlocked">Unlocked</button>
+                                <button class="filter-button" name="status" value="Locked">Locked</button>
                                 <button class="filter-button" name="achievementTypes" value="Pet">Pet</button>
                                 <button class="filter-button" name="achievementTypes" value="StreakDays">Streak</button>
                                 <button class="filter-button" name="achievementTypes" value="Coins">Coins</button>
@@ -27,7 +29,7 @@
                                 </form>
                         </div>
                         <div class="achievements-summary">
-                                <p> 6/ 10 unlocked</p>
+                                <p>@unlockedCount / @totalCount unlocked</p>
                         </div>
                 </div>
 
@@ -38,7 +40,7 @@
                                         <img src="@item.Achievement.ImgUrl" class="achievment-image" alt="First Steps achievment" />
                                         <h2>@item.Achievement.Name</h2>
                                         <p>@item.Achievement.Description</p>
-                                        <span class="achievement-status">Unlocked</span>
+                                        <span class="achievement-status">@(item.IsUnlocked ? "Unlocked" : "Locked")</span>
                                 </div>
                         }
                         <!-- <div class="achievements-card">

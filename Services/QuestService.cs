@@ -32,7 +32,7 @@ public class QuestService
                 .Where(q => q.IsActive)
                 .ToListAsync();
 
-            daily = picks.OrderBy(_ => Random.Shared.Next()).Take(3)
+            daily = picks.OrderBy(_ => Random.Shared.Next()).Take(2)
             .Select(q => new DailyQuest {QuestId = q.Id, Date = today, Quest = q})
             .ToList();
 

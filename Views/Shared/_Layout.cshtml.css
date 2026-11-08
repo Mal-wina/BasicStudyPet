@@ -1,7 +1,10 @@
+
+
 .app-layout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
   width: 100%;
+  overflow: hidden;
   font-family: "Cinzel", serif;
 }
 
@@ -9,13 +12,14 @@
 
 .sidebar {
   width: 230px;
+  height: 100vh;
+  flex-shrink: 0;
   box-sizing: border-box;
   background-color: #15172E;
   border-right: 2px solid #6A4779;
   padding: 18px 12px;
   display: flex;
   flex-direction: column;
-  align-self: stretch;
 }
 
 .sidebar-top {
@@ -73,61 +77,6 @@
   display:none;
 }
 
-.streak-card {
-  margin-top: auto;
-  border: 1px solid #4A355E;
-  border-radius: 7px;
-  padding: 16px 10px;
-  text-align: center;
-}
-
-
-.streak-card h3{
-  margin: 0 0 12px 0;
-  color: #F1D79C;
-  font-size: 20px;
-}
-
-.streak-content{
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 10px;
-}
-
-
-.streak-number {
-  margin: 0;
-  color: #D7A9FF;
-  font-family: "Press Start 2P", cursive;
-  font-size: 25px;
-}
-
-
-.streak-days{
-  margin:0;
-  color:#D9C8A4;
-  font-size: 18px;
-}
-
-.streak-card h3{
-    font-size: 24px;
-}
-
-.streak-number {
-    font-size: 23px;
-}
-
-.streak-days {
-    font-size: 15px;
-}
-
-.footer-image {
-  width: 200px;
-  height: auto;
-  max-width: 100%;
-}
-
 .logout {
   margin-top: 40px;
 }
@@ -158,10 +107,14 @@
 
 /* main page content */
 .page-content{
-  flex: 1;
+  flex:1;
+  height: 100vh;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  min-width: 0;
   background-color:  #080B14;
   color: #E9DFC9;
   padding: 14px 24px;
@@ -172,6 +125,7 @@
 }
 
 /* responsiveness on smaller screens */
+
 @media (max-width: 900px) {
   .sidebar {
     width: 190px;

@@ -75,9 +75,9 @@ public class AchievementService
 
             case AchievementType.ModulesCompleted:
                 return await _context.Modules
-                    .Where(m => m.DeletedAt == null && m.AllTasks.All(t =>
-                        _context.TaskAttemptLog.Any(l =>
-                            l.ModuleTaskId == t.Id && l.UserId == userId && l.IsCorrect)))
+                    .Where(m => m.DeletedAt == null && m.AllTasks.Any() && m.AllTasks.All(t =>
+                    _context.TaskAttemptLog.Any(l =>
+                    l.ModuleTaskId == t.Id && l.UserId == userId && l.IsCorrect)))
                     .CountAsync();
 
             case AchievementType.QuestsClaimed:

@@ -23,8 +23,8 @@
 </head>
 
 <body>
-    @* when we have proper authentication  @if (SignInManager.IsSignedIn(User)) 
-    {*@
+    @if (SignInManager.IsSignedIn(User))
+    {
     <div class="app-layout">
 
         <button class="mobile-menu" id="menuButton">
@@ -67,14 +67,8 @@
                         <span>Achievements</span>
                     </a>
 
-                    <div class="streak-card">
-                        <h3>Study Streak</h3>
-                        <div class="streak-content">
-                            <p class="streak-number">0</p>
-                            @*<p class="streak-number"> @Model.CurrentStreak </p> *@
-                            <p class="streak-days">Days</p>
-                        </div>
-                    </div>
+                    @await Component.InvokeAsync("Streak")
+                    
                     <form asp-controller="Account" asp-action="Logout" method="post" class="logout">
                         <button type="submit" class="logout-button">
                             <i class="bi bi-box-arrow-right"></i>
@@ -92,11 +86,11 @@
             @RenderBody()
         </main>
     </div>
-    @*} 
+    } 
     else
         {
             @RenderBody()
-        } *@
+        } 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/lib/jquery-validation/jquery.validate.min.js" defer></script>

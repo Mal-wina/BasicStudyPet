@@ -62,8 +62,8 @@
 /* task layout */
 
 .task-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 15px;
 }
 
@@ -82,13 +82,7 @@
     padding: 18px;
     display: flex;
     flex-direction: column;
-    min-height: 150px;
-}
-
-.task-description {
-    color: #D9C8A4;
-    flex: 1;
-    margin: 0;
+    min-height: 280px;
 }
 
 .task-card h3 {
@@ -101,7 +95,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 18px;
+    margin-top: auto;
     flex-wrap: wrap;
 }
 
@@ -130,6 +124,38 @@
     color: #F3E8D0;
 }
 
+.task-question {
+    color: #F3E8D0;
+    margin:  0 0 15px 0;
+    line-height: 1.5;
+}
+
+.task-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+
+.task-option {
+    background-color: #1D1B38;
+    border: 1px solid #4A355E;
+    border-radius: 5px;
+    padding: 9px 12px;
+    color: #D9C8A4;
+    cursor: pointer;
+}
+
+.task-option input {
+    margin-right: 8px;
+}
+
+.submit-quiz {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+}
 /* responsive */ 
 
 @media (max-width: 1000px) {
