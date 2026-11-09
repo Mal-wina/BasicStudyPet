@@ -1,6 +1,7 @@
 using BasicStudyPet.DAL;
 using BasicStudyPet.Enums;
 using BasicStudyPet.Models;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration.UserSecrets;
 
@@ -104,11 +105,37 @@ public class QuestService
             if (quest.Progress >= target)
             {
                 quest.CompletedAt = DateTime.UtcNow;
-                user.Wallet += quest.DailyQuest.Quest.CoinsGranted;
+        
             }
 
         }
 
         await _context.SaveChangesAsync();
+    }
+
+    public async Task<bool> ClaimQuest(string userId, int userQuestId)
+    {
+        var userQuest = await _context.UserQuests
+        .Include(uq => uq.DailyQuest)
+            .ThenInclude(dq => dq.Quest)
+        .FirstOrDefaultAsync(uq => uq.Id == userQuestId && uq.UserId == userId);
+
+        //checks
+        if(userQuest == null)
+            return false;
+        if(userQuest.CompletedAt == null)
+            return false;
+        if(userQuest.ClaimedAt != null)
+            return false;
+
+        var user = await _context.Users.FindAsync(userId);
+        if (user == null)
+            return false;
+        
+        userQuest.ClaimedAt = DateTime.UtcNow;
+        user.Wallet += userQuest.DailyQuest.Quest.CoinsGranted;
+
+        await _context.SaveChangesAsync();
+        return true;
     }
 }
