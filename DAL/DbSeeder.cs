@@ -102,7 +102,7 @@ public static class DbSeeder
                     Name = "Hungry Pet",
                     Description = "Feed your pet 2 times",
                     IconUrl = "images/quest-2.webp",
-                    CoinsGranted = 20,
+                    CoinsGranted = 10,
                     QuestType = QuestType.FeedCount,
                     TargetValue = 2,
                     IsActive = true
