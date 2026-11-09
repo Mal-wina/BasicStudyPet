@@ -71,8 +71,9 @@ public class QuestService
         _context.UserQuests.AddRange(userQuests);
         await _context.SaveChangesAsync();
 
-        foreach(var uq in userQuests)
-            uq.DailyQuest = todaysQuests.First(q => q.Id == uq.Id);
+        //redundant?
+        //foreach(var uq in userQuests)
+        //    uq.DailyQuest = todaysQuests.First(q => q.Id == uq.Id);
 
         return userQuests;
 
@@ -80,8 +81,11 @@ public class QuestService
 
     public async Task RecordProgress(string userId, QuestType questType, int amount)
     {
-
+        
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var user = await _context.Users
+        .Where(u => u.Id == userId)
+        .FirstOrDefaultAsync();
 
         var updatedQuests = await _context.UserQuests
         .Include(uq => uq.DailyQuest)
@@ -98,7 +102,11 @@ public class QuestService
             quest.Progress = Math.Min(quest.Progress + amount, target);
 
             if (quest.Progress >= target)
+            {
                 quest.CompletedAt = DateTime.UtcNow;
+                user.Wallet += quest.DailyQuest.Quest.CoinsGranted;
+            }
+
         }
 
         await _context.SaveChangesAsync();
