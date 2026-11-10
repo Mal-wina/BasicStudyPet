@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using BasicStudyPet.Services;
 using BasicStudyPet.DAL.Repositories;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Claims;
 
 namespace BasicStudyPet.Controllers;
 
@@ -61,6 +63,15 @@ public class HomeController : Controller
         };
 
         return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ClaimQuest(int userQuestId)
+    {
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        await _questService.ClaimQuest(userId!, userQuestId);
+        return RedirectToAction(nameof(Index));
     }
 
     public IActionResult Privacy()

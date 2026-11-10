@@ -1,4 +1,5 @@
-﻿@model BasicStudyPet.ViewModels.DashboardViewModel
+﻿@using System.Diagnostics.Eventing.Reader
+@model BasicStudyPet.ViewModels.DashboardViewModel
 @{
     ViewData["Title"] = "Dashboard";
 }
@@ -97,15 +98,41 @@
             var quest = uq.DailyQuest.Quest;
             var dq = uq.DailyQuest;
             <div class="quest-item">
-                <img src="@quest.IconUrl" class="quest-picture" alt="quest-picture"/>
+            <img src="@quest.IconUrl" class="quest-picture" alt="quest-picture"/>
+                @if (uq.CompletedAt == null)
+                {
                 <div class="quest-info">
                     <p class="quest-title">@quest.Name</p>
                     <p>@quest.Description</p>
                     <p class="quest-progress">@uq.Progress / @quest.TargetValue done</p>
                 </div>
-                <span class="quest-reward">+20
+                <span class="quest-reward">+@uq.DailyQuest.Quest.CoinsGranted
                     <i class="bi bi-coin"></i>
                 </span>
+                }
+                else if (uq.CompletedAt != null && uq.ClaimedAt == null)
+                {
+                <div class="quest-info">
+                    <p class="quest-title">@quest.Name</p>
+                    <p>@quest.Description</p>
+                    <p class="quest-progress">Completed!</p>
+                </div>
+                <form asp-controller="Home" asp-action="ClaimQuest" method="post">
+                <input type="hidden" name="userQuestId" value="@uq.Id" />
+                <button type="submit" class="quest-reward">Claim @uq.DailyQuest.Quest.CoinsGranted coins
+                    <i class="bi bi-coin"></i>
+                </button>
+                </form>
+                }
+                else
+                {
+                    <div class="quest-info">
+                    <p class="quest-title">@quest.Name</p>
+                    <p>@quest.Description</p>
+                    <p class="quest-reward">Earned @uq.DailyQuest.Quest.CoinsGranted coins!</p>
+                    </div>
+                }
+                
             </div>
         }
         </section>
