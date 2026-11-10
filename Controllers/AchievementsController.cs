@@ -31,8 +31,20 @@ namespace BasicStudyPet.Controllers
             if (userId == null)
                 return Challenge();
 
-            var allAchievements = await _achievementRepository.GetAllAsync() ?? new List<Achievement>();
-            var unlockedIds = await _achievementRepository.GetUnlockedAchievementIdsAsync(userId) ?? new List<int>();
+            var allAchievements = await _achievementRepository.GetAllAsync();
+            if (allAchievements == null)
+            {
+                _logger.LogWarning("[AchievementsController] Could not load achievements for user with userId {UserId}", userId);
+                allAchievements = new List<Achievement>();
+            }
+
+            var unlockedIds = await _achievementRepository.GetUnlockedAchievementIdsAsync(userId);
+            if (unlockedIds == null)
+            {
+                _logger.LogWarning("[AchievementsController] Could not load unlocked achievements for user with userId {UserId}", userId);
+                unlockedIds = new List<int>();
+            }
+
 
             var achievements = allAchievements.Select(a => new AchievementViewModel
             {
