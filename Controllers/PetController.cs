@@ -44,7 +44,7 @@ public class PetController : Controller
         var pet = await _petRepository.GetPetByIdAsync(id);
         if (pet == null)
         {
-            _logger.LogWarning("[PetController] Pet not found with id {PetId}", id);
+            _logger.LogInformation("[PetController] Pet not found with id {PetId}", id);
             return RedirectToAction("Create");
         }
 
