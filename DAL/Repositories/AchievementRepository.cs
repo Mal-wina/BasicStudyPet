@@ -25,7 +25,7 @@ public class AchievementRepository : IAchievementRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[AchievementRepository] Failed when getting all achievements with GetAllAsync(), error message: {e}", e.Message);
+            _logger.LogError(e, "[AchievementRepository] Failed when getting all achievements with GetAllAsync()");
             return null;
         }
 
@@ -42,7 +42,7 @@ public class AchievementRepository : IAchievementRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[AchievementRepository] Failed when getting unlocked achievements ids for UserId {UserId} with GetUnlockedAchievementIdsAsync(), error message: {e}", userId, e.Message);
+            _logger.LogError(e, "[AchievementRepository] Failed when getting unlocked achievements ids for UserId {UserId} with GetUnlockedAchievementIdsAsync()", userId);
             return null;
         }
     }
