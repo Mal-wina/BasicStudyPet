@@ -42,7 +42,7 @@ public class HomeController : Controller
 
         if (currentUser == null)
         {
-            _logger.LogError("[HomeController] User not found");
+            _logger.LogError("[HomeController] User not found with userId {UserId}", userId);
             return NotFound();
         }
 
@@ -70,7 +70,14 @@ public class HomeController : Controller
     {
 
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        await _questService.ClaimQuest(userId!, userQuestId);
+        if (!await _questService.ClaimQuest(userId!, userQuestId))
+        {
+            _logger.LogWarning("[HomeController] Claiming quest with userQuestId {UserQuestId} failed for user with userId {UserId}", userQuestId, userId);
+        }
+        else
+        {
+            _logger.LogInformation("[HomeController] User with userId {UserId} claimed quest with userQuestId {UserQuestId}", userId, userQuestId);
+        }
         return RedirectToAction(nameof(Index));
     }
 

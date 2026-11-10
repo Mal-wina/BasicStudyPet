@@ -31,7 +31,7 @@ public class PlayerController : Controller
 
         if (user == null)
         {
-            _logger.LogError("[PlayerController] User not found.");
+            _logger.LogError("[PlayerController] User not found with userId {UserId}", userId);
             return NotFound();
         }
 
