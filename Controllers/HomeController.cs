@@ -20,8 +20,9 @@ public class HomeController : Controller
     private readonly IModuleRepository _moduleRepository;
     private readonly UserManager<User> _userManager;
     private readonly QuestService _questService;
+    private readonly IAchievementRepository _achievementRepository;
 
-    public HomeController(IUserRepository userRepository, ILeaderboardRepository leaderboardRepository, IModuleRepository moduleRepository, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService)
+    public HomeController(IUserRepository userRepository, ILeaderboardRepository leaderboardRepository, IModuleRepository moduleRepository, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService, IAchievementRepository achievementRepository)
     {
         _userRepository = userRepository;
         _leaderboardRepository = leaderboardRepository;
@@ -29,6 +30,7 @@ public class HomeController : Controller
         _userManager = userManager;
         _logger = logger;
         _questService = questService;
+        _achievementRepository = achievementRepository;
 
     }
 
@@ -47,6 +49,13 @@ public class HomeController : Controller
 
         var userQuests = await _questService.GetTodaysUserQuests(userId);
 
+        var allAchievements = await _achievementRepository.GetAllAsync() ?? new List<Achievement>();
+        var unlockedIds = await _achievementRepository.GetUnlockedAchievementIdsAsync(userId) ?? new List<int>();
+
+        var unlockedAchievements = allAchievements
+            .Where(a => unlockedIds.Contains(a.Id))
+            .Take(2)
+            .ToList();
 
         var model = new DashboardViewModel
         {
@@ -58,7 +67,8 @@ public class HomeController : Controller
             Modules = await _moduleRepository.GetAllAsync() ?? [],
             CompletedModules = 5,
             TotalModules = await _moduleRepository.CountAsync() ?? 0,
-            UserQuests = userQuests
+            UserQuests = userQuests,
+            UnlockedAchievements = unlockedAchievements
         };
 
         return View(model);

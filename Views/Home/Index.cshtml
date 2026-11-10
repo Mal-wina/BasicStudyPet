@@ -31,7 +31,7 @@
         </div>
 
         <div class="module-picture">
-            <img src="/images/module-wolf.png" alt="Picture of wolf and a castle" />
+            <img src="/images/module-wolf.png" alt="Picture of wolf and a castle"/>
         </div>
     </section>
 
@@ -45,7 +45,7 @@
 
             @if (Model.CurrentPet != null)
             {
-                <img src="/images/@(Model.CurrentPet.PetType).png" class="pet-image"alt="Students Pet" />
+                <img src="/images/@(Model.CurrentPet.PetType).png" class="pet-image"alt="Students Pet"/>
                 <h2>@Model.CurrentPet.Name the @Model.CurrentPet.PetType</h2>
                 <p class="pet-weight">Weight: @((Model.CurrentPet.WeightGrams / 1000.0).ToString("F1")) kg</p>
                 <p class="feed-cost">
@@ -81,7 +81,7 @@
             {
                 <div class="leaderboard-row">
                     <span class="rank">@rank.</span>
-                    <span class="pet-name">@pet.Name</span>
+                    <span class="pet-name">@pet.Name <small>(@pet.User.Nickname)</small></span>
                     <span class="pet-weight-rank">@((pet.WeightGrams / 1000.0).ToString("F1")) kg</span>
                 </div> 
             rank++;
@@ -118,7 +118,7 @@
                     <p class="quest-progress">Completed!</p>
                 </div>
                 <form asp-controller="Home" asp-action="ClaimQuest" method="post">
-                <input type="hidden" name="userQuestId" value="@uq.Id" />
+                <input type="hidden" name="userQuestId" value="@uq.Id"/>
                 <button type="submit" class="quest-reward">Claim @uq.DailyQuest.Quest.CoinsGranted coins
                     <i class="bi bi-coin"></i>
                 </button>
@@ -137,10 +137,10 @@
         }
         </section>
         
-        <section class="progress-dashboard">
-        <h2>Progress in Your Journey</h2>
+            <section class="progress-dashboard">
+                <h2>Progress in Your Journey</h2>
 
-                <img src="/images/progress-books.webp" class="progress-picture" alt="A picture of books" />
+                <img src="/images/progress-books.webp" class="progress-picture" alt="A picture of books"/>
 
                 <p> @Model.CompletedModules/@Model.TotalModules Modules Completed</p>
 
@@ -156,41 +156,31 @@
                     </div>
                 </div>
             </section>
-        <section class="achievements-dashboard">
-            <h2>Achievements</h2>
-            <div class="achievement-list">
-                <div class="achievement-card">
-                    <img src="/images/achievement-1.webp"
-                    class="achievement-image"
-                    alt="Achievement picture" />
+            <section class="achievements-dashboard">
+                <h2>Achievements</h2>
 
-                    <h3>First Steps</h3>
-                </div>
+                @if (Model.UnlockedAchievements.Any())
+                {
+                    <div class="achievement-list">
+                        @foreach (var achievement in Model.UnlockedAchievements)
+                        {
+                            <div class="achievement-card">
+                                <img src="@achievement.ImgUrl" class="achievement-image" alt="@achievement.Name"/>
+                                <h3>@achievement.Name</h3>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p>No achievements yet</p>
+                }
 
-                <div class="achievement-card">
-                    <img src="/images/achievement-2.webp"
-                    class="achievement-image"
-                    alt="Achievement picture" />
-
-                    <h3>Study Master</h3>
-                </div>
-
-                 <div class="achievement-card">
-                    <img src="/images/achievement-3.webp"
-                    class="achievement-image"
-                    alt="Achievement picture" />
-
-                    <h3>Dedicated Learner</h3>
-                </div>
-            </div>
-
-            <div class="achievement-button">
-                <a asp-controller="Achievements"
-                asp-action="Index"
-                class="all-buttons">
-                View more...</a>
-            </div>
-        </section>    
+                <div class="achievement-button">
+                    <a asp-controller="Achievements" asp-action="Index" class="all-buttons">
+                        View more...</a>
+                    </div>
+                </section>
     @*<section class="achievements-dashboard">
         <h2>Achievements</h2>
 
