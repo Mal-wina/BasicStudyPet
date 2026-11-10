@@ -22,7 +22,7 @@ public class LeaderboardRepository : ILeaderboardRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[LeaderboardRepository] CountAsync() failed when CountStudentPetsAsync, error message: {e}", e.Message);
+            _logger.LogError(e, "[LeaderboardRepository] CountAsync() failed when CountStudentPetsAsync");
             return null;
         }
     }
@@ -40,7 +40,7 @@ public class LeaderboardRepository : ILeaderboardRepository
         }
         catch (Exception e)
         {
-            _logger.LogError("[LeaderboardRepository] ToListAsync() failed when GetStudentPetsPageAsync for page {page}, error message: {e}", page, e.Message);
+            _logger.LogError(e, "[LeaderboardRepository] ToListAsync() failed when GetStudentPetsPageAsync for page {Page}", page);
             return null;
         }
     }
