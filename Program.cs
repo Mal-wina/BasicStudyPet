@@ -45,6 +45,7 @@ builder.Services.AddSerilog((services, LoggerConfiguration) =>
 {
     LoggerConfiguration
         .MinimumLevel.Information()
+        .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
         .WriteTo.Console()
         .WriteTo.File($"Logs/app_{DateTime.Now:yyyyMMdd_HHmmss}.log")
         //Filter out Information-level EF database execution logs
