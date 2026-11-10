@@ -14,9 +14,12 @@ namespace BasicStudyPet.Controllers
     {
 
         private readonly IAchievementRepository _achievementRepository;
-        public AchievementsController(IAchievementRepository achievementRepository)
+
+        private readonly ILogger<AchievementsController> _logger;
+        public AchievementsController(IAchievementRepository achievementRepository, ILogger<AchievementsController> logger)
         {
             _achievementRepository = achievementRepository;
+            _logger = logger;
         }
         public async Task<IActionResult> Index(string? searchString, List<AchievementType>? achievementTypes, string? status)
         {

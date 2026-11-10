@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using BasicStudyPet.Services;
 using BasicStudyPet.DAL.Repositories;
-using System.Security.Cryptography.X509Certificates;
 using System.Security.Claims;
 
 namespace BasicStudyPet.Controllers;
