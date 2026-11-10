@@ -6,6 +6,7 @@ using BasicStudyPet.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 
 namespace BasicStudyPet.Controllers;
 
@@ -123,7 +124,10 @@ public class PetController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, string name)
+    public async Task<IActionResult> Edit(int id,
+    [Required(ErrorMessage = "The name is required")]
+    [RegularExpression(@"[a-zA-ZæøåÆØÅ ]{3,20}", ErrorMessage = "The name must be letters between 3 and 20 characters long")]
+    string name)
     {
 
         var petEntity = await _petRepository.GetPetByIdAsync(id);

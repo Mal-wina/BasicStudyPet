@@ -25,76 +25,74 @@
 <body>
     @if (SignInManager.IsSignedIn(User))
     {
-    <div class="app-layout">
+        <div class="app-layout">
 
-        <button class="mobile-menu" id="menuButton">
-            <i class="bi bi-list"></i>
-        </button>
+            <button class="mobile-menu" id="menuButton">
+                <i class="bi bi-list"></i>
+            </button>
     
-        <aside class="sidebar" id="sidebar">
+            <aside class="sidebar" id="sidebar">
 
-            <div class="sidebar-top">
-                <div class="logo">
-                    <h1>StudyPet</h1>
-                </div>
+                <div class="sidebar-top">
+                    <div class="logo">
+                        <h1>StudyPet</h1>
+                    </div>
 
-            @await Component.InvokeAsync("UserProfile")
+                    @await Component.InvokeAsync("UserProfile")
 
-            <nav class="side-nav">
+                    <nav class="side-nav">
 
-                    <a class="sidebar-link" asp-controller="Home" asp-action="Index">
-                        <i class="bi bi-grid-fill"></i>
-                        <span>Dashboard</span>
-                    </a>
+                        <a class="sidebar-link" asp-controller="Home" asp-action="Index">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
 
-                    <a class="sidebar-link" asp-controller="Player" asp-action="Index">
-                        <i class="bi bi-person-fill"></i>
-                        <span>Profile</span>
-                    </a>
+                        <a class="sidebar-link" asp-controller="Player" asp-action="Index">
+                            <i class="bi bi-person-fill"></i>
+                            <span>Profile</span>
+                        </a>
 
-                    <a class="sidebar-link" asp-controller="Pet" asp-action="Index">
-                        <i class="bi bi-feather"></i>
-                        <span>Pet</span>
-                    </a>
+                        <a class="sidebar-link" asp-controller="Pet" asp-action="Index">
+                            <i class="bi bi-feather"></i>
+                            <span>Pet</span>
+                        </a>
 
-                    <a class="sidebar-link" asp-controller="Leaderboard" asp-action="Index">
-                        <i class="bi bi-trophy-fill"></i>
-                        <span>Leaderboard</span>
-                    </a>
+                        <a class="sidebar-link" asp-controller="Leaderboard" asp-action="Index">
+                            <i class="bi bi-trophy-fill"></i>
+                            <span>Leaderboard</span>
+                        </a>
 
-                    <a class="sidebar-link" asp-controller="Achievements" asp-action="Index">
-                        <i class="bi bi-award-fill"></i>
-                        <span>Achievements</span>
-                    </a>
+                        <a class="sidebar-link" asp-controller="Achievements" asp-action="Index">
+                            <i class="bi bi-award-fill"></i>
+                            <span>Achievements</span>
+                        </a>
 
-                    @await Component.InvokeAsync("Streak")
+                        @await Component.InvokeAsync("Streak")
                     
-                    <form asp-controller="Account" asp-action="Logout" method="post" class="logout">
-                        <button type="submit" class="logout-button">
-                            <i class="bi bi-box-arrow-right"></i>
-                            <span>Logout</span>
-                        </button>
-                    </form>
-                </nav>
-            </div>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="logout">
+                            <button type="submit" class="logout-button">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Logout</span>
+                            </button>
+                        </form>
+                    </nav>
+                </div>
         
         
-        </aside>
+            </aside>
 
     
-        <main role="main" class="page-content @(isPetPage ? "no-padding" : "")">
-            @RenderBody()
-        </main>
-    </div>
-    } 
+            <main role="main" class="page-content @(isPetPage ? "no-padding" : "")">
+                @RenderBody()
+            </main>
+        </div>
+    }
     else
-        {
-            @RenderBody()
-        } 
+    {
+        @RenderBody()
+    }
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/lib/jquery-validation/jquery.validate.min.js" defer></script>
-    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js" defer></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
