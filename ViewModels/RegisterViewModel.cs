@@ -14,7 +14,8 @@ namespace BasicStudyPet.ViewModels
 
         [Required]
         [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be at least 6 characters long.")]
-        [RegularExpression(@"^(?=.*[A-Z])(?=.*[a-zA-Z0-9]).{6,}$", ErrorMessage = "Password must contain at least one capital letter and one special character.")]
+        [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{6,}$",
+            ErrorMessage = "Password must have at least 6 characters, with an uppercase letter, a lowercase letter, a number and a special character.")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
 
