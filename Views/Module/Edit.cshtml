@@ -4,9 +4,8 @@
 <section class="admin-module">
     <h1>Edit Module</h1>
 
-    <form asp-action="Edit"
-        method="post"
-        class="admin-module-form">
+    <form asp-action="Edit" method="post" class="admin-module-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
         <input type="hidden" asp-for="Id" />
         
@@ -26,5 +25,5 @@
                 Cancel
             </a>
         </div>
-        </form>
+    </form>
 </section>

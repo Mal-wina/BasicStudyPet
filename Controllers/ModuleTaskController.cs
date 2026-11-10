@@ -1,7 +1,5 @@
 using BasicStudyPet.Models;
-using BasicStudyPet.DAL;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using BasicStudyPet.Services;
 using BasicStudyPet.Enums;
@@ -47,7 +45,7 @@ public class ModuleTaskController : Controller
 
         if (task == null)
         {
-            _logger.LogError("[ModuleTaskController] Task not found");
+            _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", id);
             return NotFound();
         }
         return View(task);
@@ -108,11 +106,18 @@ public class ModuleTaskController : Controller
                         coinsEarned = difficulty.CoinsGranted;
                         player.Wallet += difficulty.CoinsGranted;
                         await _questService.RecordProgress(userId, QuestType.CoinsEarned, difficulty.CoinsGranted);
-                        await _userRepository.UpdateAsync(player);
+                        if (!await _userRepository.UpdateAsync(player))
+                        {
+                            _logger.LogError("[ModuleTaskController] Failed to save {Coins} coins for user with userId {UserId} on TaskId {TaskId}", coinsEarned, userId, taskId);
+                        }
+                    }
+                    else
+                    {
+                        _logger.LogWarning("[ModuleTaskController] Could not reward coins for TaskId {TaskId}, user or difficulty missing", taskId);
                     }
                 }
             }
-            // FIXED: log the attempt so earlier attempts can be detected next time
+            // log the attempt so earlier attempts can be detected next time
             var taskAttempt = new TaskAttemptLog
             {
                 UserId = userId,
@@ -122,7 +127,10 @@ public class ModuleTaskController : Controller
                 CoinsEarned = coinsEarned
             };
 
-            await _taskAttemptsLogRepository.CreateAsync(taskAttempt);
+            if (!await _taskAttemptsLogRepository.CreateAsync(taskAttempt))
+            {
+                _logger.LogError("[ModuleTaskController] Failed to save task attempt for user with userId {UserId} on TaskId {TaskId}", userId, taskId);
+            }
 
             if (option.IsCorrect && !alreadySolved)
             {
@@ -131,7 +139,14 @@ public class ModuleTaskController : Controller
                 if (player != null)
                 {
                     _streakService.UpdateStreak(player);
-                    await _userRepository.UpdateAsync(player);
+                    if (!await _userRepository.UpdateAsync(player))
+                    {
+                        _logger.LogError("[ModuleTaskController] Failed to save streak for user with userId {UserId}", userId);
+                    }
+                }
+                else
+                {
+                    _logger.LogWarning("[ModuleTaskController] Could not update streak: user not found with userId {UserId}", userId);
                 }
                 await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
             }
@@ -174,6 +189,7 @@ public class ModuleTaskController : Controller
     {
         if (!ModelState.IsValid)
         {
+            _logger.LogWarning("[ModuleTaskController] Task creation form invalid for moduleId {ModuleId}", model.ModuleId);
             await PopulateDropdowns();
             return View(model);
         }
@@ -211,7 +227,14 @@ public class ModuleTaskController : Controller
             IsCorrect = model.CorrectOption == "D"
         });
 
-        await _moduleTaskRepository.CreateAsync(task);
+        if (!await _moduleTaskRepository.CreateAsync(task))
+        {
+            _logger.LogError("[ModuleTaskController] Failed to create task for moduleId {ModuleId}", model.ModuleId);
+            ModelState.AddModelError("", "Failed to create task");
+            await PopulateDropdowns();
+            return View(model);
+        }
+        _logger.LogInformation("[ModuleTaskController] Task created with TaskId {TaskId}", task.Id);
 
         return RedirectToAction("Details", "Module", new { id = task.ModuleId });
     }
@@ -240,9 +263,9 @@ public class ModuleTaskController : Controller
             Explanation = task.Explanation,
 
             OptionA = options.Count > 0 ? options[0].Text : "",
-            OptionB = options.Count > 0 ? options[1].Text : "",
-            OptionC = options.Count > 0 ? options[2].Text : "",
-            OptionD = options.Count > 0 ? options[3].Text : ""
+            OptionB = options.Count > 1 ? options[1].Text : "",
+            OptionC = options.Count > 2 ? options[2].Text : "",
+            OptionD = options.Count > 3 ? options[3].Text : ""
         };
 
         if (options.Count > 0 && options[0].IsCorrect)
@@ -272,6 +295,7 @@ public class ModuleTaskController : Controller
     {
         if (!ModelState.IsValid)
         {
+            _logger.LogWarning("[ModuleTaskController] Task edit form invalid for TaskId {TaskId}", model.Id);
             await PopulateDropdowns();
             return View(model);
         }
@@ -305,8 +329,19 @@ public class ModuleTaskController : Controller
             options[3].Text = model.OptionD;
             options[3].IsCorrect = model.CorrectOption == "D";
         }
+        else
+        {
+            _logger.LogWarning("[ModuleTaskController] TaskId {TaskId} has fewer than 4 options, option changes were not saved", existing.Id);
+        }
 
-        await _moduleTaskRepository.UpdateAsync(existing);
+        if (!await _moduleTaskRepository.UpdateAsync(existing))
+        {
+            _logger.LogError("[ModuleTaskController] Failed to update task with TaskId {TaskId}", existing.Id);
+            ModelState.AddModelError("", "Failed to update task");
+            await PopulateDropdowns();
+            return View(model);
+        }
+        _logger.LogInformation("[ModuleTaskController] Task updated with TaskId {TaskId}", existing.Id);
 
         return RedirectToAction("Details", "Module", new { id = existing.ModuleId });
     }
@@ -318,7 +353,7 @@ public class ModuleTaskController : Controller
         var task = await _moduleTaskRepository.GetTaskByIdAsync(id);
         if (task == null)
         {
-            _logger.LogError("[ModuleTaskController] Task not found");
+            _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", id);
             return NotFound();
         }
         return View(task);
@@ -331,12 +366,16 @@ public class ModuleTaskController : Controller
         var task = await _moduleTaskRepository.GetTaskByIdAsync(id);
         if (task == null)
         {
-            _logger.LogError("[ModuleTaskController] Task not found");
+            _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", id);
             return NotFound();
         }
 
-        await _moduleTaskRepository.DeleteModuleTaskAsync(id);
-
+        if (!await _moduleTaskRepository.DeleteModuleTaskAsync(id))
+        {
+            _logger.LogError("[ModuleTaskController] Deletion failed for task with TaskId {TaskId}", id);
+            return BadRequest("Task deletion failed");
+        }
+        _logger.LogInformation("[ModuleTaskController] Deleted task with TaskId {TaskId}", id);
         return RedirectToAction("Details", "Module", new { id = task.ModuleId });
     }
 
