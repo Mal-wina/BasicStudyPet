@@ -49,7 +49,7 @@ public class LeaderboardRepository : ILeaderboardRepository
     {
         var adminRoleId = _db.Roles.Where(r => r.Name == "Admin").Select(r => r.Id);
 
-        return _db.Pets.Where(p => !_db
-        .UserRoles.Any(ur => ur.UserId == p.UserId && adminRoleId.Contains(ur.RoleId)));
+        return _db.Pets.Include(p => p.User).Where(p => !_db
+            .UserRoles.Any(ur => ur.UserId == p.UserId && adminRoleId.Contains(ur.RoleId)));
     }
 }

@@ -13,5 +13,7 @@ namespace BasicStudyPet.ViewModels
         public List<UserQuest>? UserQuests { get; set; }
 
         public List<Module> Modules { get; set; } = new();
+
+        public List<Achievement> UnlockedAchievements { get; set; } = new();
     }
 }
