@@ -31,7 +31,7 @@
                     {
                         <img src="/images/@(Model.Pet.PetType).png" class="profile-pet-picture" alt="User's pet" />
 
-                        <h3>@Model.Pet.Name the Owl</h3>
+                        <h3>@Model.Pet.Name the @Model.Pet.PetType</h3>
                         <p>Weight: @((Model.Pet.WeightGrams / 1000.0).ToString("F1")) kg</p>
                     }
                     else

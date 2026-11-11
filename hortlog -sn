@@ -1,0 +1,255 @@
+[33mcommit 23c9cff0e43e33de7016fb2ac350e2ab38031325[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Oct 15 14:11:25 2026 +0200
+
+    simple html and css for login
+
+ Logs/app_20261015_130837.log   |   1 [32m+[m
+ Logs/app_20261015_133311.log   | 159 [32m++++++++++++++++++++++++++[m
+ Logs/app_20261015_135837.log   |  55 [32m+++++++++[m
+ Logs/app_20261015_135924.log   |  55 [32m+++++++++[m
+ Logs/app_20261015_140020.log   |  55 [32m+++++++++[m
+ Logs/app_20261015_140144.log   | 247 [32m+++++++++++++++++++++++++++++++++++++++++[m
+ Logs/app_20261015_140352.log   |  55 [32m+++++++++[m
+ Logs/app_20261015_140417.log   |  55 [32m+++++++++[m
+ Logs/app_20261015_140438.log   |  55 [32m+++++++++[m
+ Logs/app_20261015_140454.log   |  55 [32m+++++++++[m
+ Logs/app_20261015_140516.log   | 151 [32m+++++++++++++++++++++++++[m
+ Logs/app_20261015_140650.log   |  55 [32m+++++++++[m
+ Logs/app_20261015_140735.log   |  99 [32m+++++++++++++++++[m
+ StudyPetDatabase.db-wal        |   0
+ Views/Account/Login.cshtml     |  32 [32m+++[m[31m---[m
+ Views/Account/Login.cshtml.css |  37 [32m++++++[m
+ 16 files changed, 1151 insertions(+), 15 deletions(-)
+
+[33mcommit d71dd4fb2c84d480056de7b15210e48fe894ca85[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Oct 15 13:26:19 2026 +0200
+
+    added the account controller
+
+ Controllers/AccountController.cs |  80 [32m++++++++++++++++[m
+ Data/StudyPetDbContext.cs        |   3 [32m+[m[31m-[m
+ Logs/app_20261015_130240.log     |   0
+ Logs/app_20261015_130543.log     |   0
+ Logs/app_20261015_130837.log     | 191 [32m+++++++++++++++++++++++++++++++++++++++[m
+ Views/Account/Login.cshtml       |  35 [32m+++++++[m
+ Views/Account/Login.cshtml.css   |   7 [32m++[m
+ Views/Account/Register.cshtml    |   0
+ 8 files changed, 315 insertions(+), 1 deletion(-)
+
+[33mcommit 2d7f0b76d0e69d2118656666c511612b3cef5a42[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Oct 15 12:51:20 2026 +0200
+
+    added login and register viewmodels
+
+ Logs/app_20261015_123056.log    |  1 [32m+[m
+ ViewModels/LoginViewModel.cs    | 19 [32m+++++++++++++++++++[m
+ ViewModels/RegisterViewModel.cs | 21 [32m+++++++++++++++++++++[m
+ 3 files changed, 41 insertions(+)
+
+[33mcommit 19cbe74dfad12b8226ea7060755ac651b6cd7879[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Oct 15 12:39:52 2026 +0200
+
+    small fix in program.cs
+
+ Program.cs | 1 [32m+[m
+ 1 file changed, 1 insertion(+)
+
+[33mcommit bccf902f0518aa010d5eb3861ad79e286bbf5e63[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Oct 15 12:35:54 2026 +0200
+
+    added packages and authentication middleware in program.cs
+
+ Data/StudyPetDbContext.cs    |  3 [32m+[m[31m-[m
+ Logs/app_20261015_123056.log | 69 [32m++++++++++++++++++++++++++++++++++++++++++++[m
+ Program.cs                   |  8 [32m+++++[m
+ 3 files changed, 79 insertions(+), 1 deletion(-)
+
+[33mcommit b8f324e3d27ca017f1033721ca1eaf0b3df5c5c3[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Tue Oct 6 14:34:11 2026 +0200
+
+    installed packages for authorization
+
+ BasicStudyPet.csproj | 2 [32m++[m
+ 1 file changed, 2 insertions(+)
+
+[33mcommit 0f2344df627c4e3bd803900cf153f6ccaa2a6307[m
+Merge: 58253ef 3f7e1a1
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Sun Sep 20 16:51:35 2026 +0200
+
+    Merge branch 'main' of https://github.com/Mal-wina/BasicStudyPet
+
+[33mcommit 58253ef017bb460f4d362a5744a147780cdb14d7[m
+Merge: abb85ae a50b34d
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Sun Sep 20 16:51:20 2026 +0200
+
+    Merge branch 'dashboard-dynamic-views'
+
+[33mcommit a50b34db3c1781f23362404ccf9c7e5ed9bd6e0b[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Sun Sep 20 16:50:12 2026 +0200
+
+    fix on smaller laptop
+
+ Views/Shared/_Layout.cshtml.css | 7 [32m+++[m[31m----[m
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+[33mcommit 890d7713c03e2a5ee342fb7a075cfdc3f17ff911[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:52:06 2026 +0200
+
+    database files
+
+ StudyPetDatabase.db-shm | Bin [31m32768[m -> [32m0[m bytes
+ StudyPetDatabase.db-wal |   0
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+[33mcommit f5c42a5814dca6f9f85d148f985108d173e77b63[m
+Merge: 6c5fb3d 538c61d
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:49:47 2026 +0200
+
+    Merge branch 'pet-view'
+
+[33mcommit 6c5fb3dc57d86b4823c28f7aa41bbf2eacb4e06e[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:49:05 2026 +0200
+
+    database files
+
+ StudyPetDatabase.db-shm | Bin [31m0[m -> [32m32768[m bytes
+ StudyPetDatabase.db-wal |   0
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+[33mcommit 538c61d65b65ecdb320b6d5e4628d9232856ca14[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:46:40 2026 +0200
+
+    added delete views
+
+ StudyPetDatabase.db-shm     | Bin [31m0[m -> [32m32768[m bytes
+ StudyPetDatabase.db-wal     |   0
+ Views/Pet/Create.cshtml.css |   4 [32m++[m[31m--[m
+ Views/Pet/Delete.cshtml     |   0
+ Views/Pet/Delete.cshtml.css |   0
+ 5 files changed, 2 insertions(+), 2 deletions(-)
+
+[33mcommit fc1edf7427038ae6f17b967d27e8fc3fe8c49277[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:38:35 2026 +0200
+
+    added basic styling for edit view
+
+ Views/Pet/Edit.cshtml     |  2 [32m+[m[31m-[m
+ Views/Pet/Edit.cshtml.css | 71 [32m+++++++++++++++++++++++++++++++++++++++++++++++[m
+ 2 files changed, 72 insertions(+), 1 deletion(-)
+
+[33mcommit 56eb5ce4f875ff3e6f5e34d7fd83e75e8e792dd7[m
+Merge: 29c33a6 b82b2cf
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:37:03 2026 +0200
+
+    Merge branch 'pet-view'
+
+[33mcommit b82b2cf289c42531217fac774bce37fb6bc45dc6[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:35:59 2026 +0200
+
+    added edit html
+
+ StudyPetDatabase.db-shm                            | Bin [31m32768[m -> [32m0[m bytes
+ Views/Pet/Edit.cshtml                              |  28 [32m+++++++++++++++++++++[m
+ .../Pet/Edit.cshtml.css                            |   0
+ 3 files changed, 28 insertions(+)
+
+[33mcommit f27177a7a917570e1231cbb044552e7cf266617b[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:26:23 2026 +0200
+
+    added styles to create pet view
+
+ StudyPetDatabase.db-shm     | Bin [31m0[m -> [32m32768[m bytes
+ StudyPetDatabase.db-wal     |   0
+ Views/Pet/Create.cshtml.css |  71 [32m++++++++++++++++++++++++++++++++++++++++++++[m
+ 3 files changed, 71 insertions(+)
+
+[33mcommit c268584d662c35d7004adf6c759417380f3235a4[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 13:08:22 2026 +0200
+
+    added basic html for create pet view
+
+ Views/Pet/Create.cshtml | 36 [32m+++++++++++++++++[m[31m-------------------[m
+ 1 file changed, 17 insertions(+), 19 deletions(-)
+
+[33mcommit 53e0a29b0dd150b40e629086d953ba7827973b73[m
+Merge: 5811a3f da9b602
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 12:52:09 2026 +0200
+
+    Merge branch 'main' of https://github.com/Mal-wina/BasicStudyPet
+
+[33mcommit 5811a3f32e932f463b0e32ce093e45b983c4cc1d[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 17 12:51:52 2026 +0200
+
+    removed QuestController
+
+ Controllers/QuestsController.cs | 30 [31m------------------------------[m
+ 1 file changed, 30 deletions(-)
+
+[33mcommit fdc71291d9373966b2880d08ace51d78fd5ba8c1[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 10 13:49:39 2026 +0200
+
+    frontend layout changes
+
+ Views/Home/Index.cshtml.css     | 33 [32m++++++++++++++++++++++++++++++[m[31m---[m
+ Views/Shared/_Layout.cshtml.css | 10 [32m+++++++[m[31m---[m
+ 2 files changed, 37 insertions(+), 6 deletions(-)
+
+[33mcommit 789017ad1227342d9b17059048edd71fb65c4754[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 10 13:07:28 2026 +0200
+
+    fixing the content of the dashboard and how it looks on the laptop
+
+ Views/Home/Index.cshtml         |  61 [31m---------------------[m
+ Views/Home/Index.cshtml.css     | 116 [32m+++++++++++++[m[31m---------------------------[m
+ Views/Shared/_Layout.cshtml     |  16 [32m+[m[31m-----[m
+ Views/Shared/_Layout.cshtml.css |  55 [32m+++[m[31m----------------[m
+ 4 files changed, 43 insertions(+), 205 deletions(-)
+
+[33mcommit 4a181e0bf93a32b8db6842eaa2e2d0f34d1eb3be[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 3 14:08:27 2026 +0200
+
+    added player modules
+
+ Models/Player.cs | 13 [32m+++++++++++++[m
+ 1 file changed, 13 insertions(+)
+
+[33mcommit 16a45a7836aa1eebebd1583c9ae22a0b3406f2e3[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 3 13:33:27 2026 +0200
+
+    updated navbar with streak and links
+
+ Views/Shared/_Layout.cshtml | 22 [32m+++++++++++++++++[m[31m-----[m
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+[33mcommit 021f0c4bb56d89044e97cbe9fac3654a903402ea[m
+Author: [1;31mMal-wina[m <macza3623@oslomet.no>
+Date:   Thu Sep 3 13:22:31 2026 +0200
+
+    created navbar
+
+ Views/Shared/_Layout.cshtml | 64 [32m++++++++++++++++++++++++++[m[31m-------------------[m
+ 1 file changed, 37 insertions(+), 27 deletions(-)
