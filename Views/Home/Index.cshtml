@@ -48,6 +48,14 @@
                 <img src="/images/@(Model.CurrentPet.PetType).png" class="pet-image"alt="Students Pet"/>
                 <h2>@Model.CurrentPet.Name the @Model.CurrentPet.PetType</h2>
                 <p class="pet-weight">Weight: @((Model.CurrentPet.WeightGrams / 1000.0).ToString("F1")) kg</p>
+                
+                @if (Model.CurrentUser != null)
+                { 
+                    <span>
+                    <i class="bi bi-wallet2"></i> @Model.CurrentUser.Wallet coins
+                    </span>
+                }
+
                 <p class="feed-cost">
                 <i class="bi bi-coin"></i>
                     Costs 10 coins

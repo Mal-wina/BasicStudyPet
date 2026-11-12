@@ -33,6 +33,15 @@
 
                         <h3>@Model.Pet.Name the @Model.Pet.PetType</h3>
                         <p>Weight: @((Model.Pet.WeightGrams / 1000.0).ToString("F1")) kg</p>
+
+                         <form asp-controller="Pet"
+                            asp-action="FeedPet"
+                            asp-route-petId="@Model.Pet.Id"
+                            method="post">
+                            <button type="submit" class="all-buttons">
+                                Feed @Model.Pet.Name
+                            </button>
+                        </form>
                     }
                     else
                     {
