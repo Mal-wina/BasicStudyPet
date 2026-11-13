@@ -134,4 +134,23 @@ public class ModuleRepository : IModuleRepository
             return false;
         }
     }
+
+    public async Task<int?> CountCompletedModulesAsync(string userId)
+    {
+        try
+        {
+            return await _db.Modules.CountAsync(m =>
+                m.AllTasks.Any() &&
+                m.AllTasks.All(t =>
+                    _db.TaskAttemptLog.Any(a =>
+                        a.UserId == userId &&
+                        a.IsCorrect &&
+                        a.ModuleTaskId == t.Id)));
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "[ModuleRepository] Failed to count completed modules for user with UserId {UserId}", userId);
+            return null;
+        }
+    }
 }
