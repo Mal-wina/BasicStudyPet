@@ -65,10 +65,11 @@ public class HomeController : Controller
 
             TopPets = await _leaderboardRepository.GetStudentPetsPageAsync(1, 4) ?? new List<Pet>(),
             Modules = await _moduleRepository.GetAllAsync() ?? [],
-            CompletedModules = 5,
+            CompletedModules = await _moduleRepository.CountCompletedModulesAsync(userId),
             TotalModules = await _moduleRepository.CountAsync() ?? 0,
             UserQuests = userQuests,
             UnlockedAchievements = unlockedAchievements
+            
         };
 
         return View(model);
