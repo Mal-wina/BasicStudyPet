@@ -146,7 +146,7 @@ public class ModuleTaskController : Controller
                 }
                 else
                 {
-                    _logger.LogWarning("[ModuleTaskController] Could not update streak: user not found with userId {UserId}", userId);
+                    _logger.LogError("[ModuleTaskController] Could not update streak: user not found with userId {UserId}", userId);
                 }
                 await _questService.RecordProgress(userId, QuestType.CompleteTasks, 1);
             }

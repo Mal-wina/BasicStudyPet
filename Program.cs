@@ -62,6 +62,7 @@ builder.Services.AddScoped<ILeaderboardRepository, LeaderboardRepository>();
 builder.Services.AddScoped<IModuleTaskRepository, ModuleTaskRepository>();
 builder.Services.AddScoped<ITaskAttemptLogRepository, TaskAttemptLogRepository>();
 builder.Services.AddScoped<IAchievementRepository, AchievementRepository>();
+builder.Services.AddScoped<IQuestRepository, QuestRepository>();
 
 
 builder.Services.AddScoped<StreakService>();
