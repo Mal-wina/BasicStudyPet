@@ -1,5 +1,6 @@
 
 
+using BasicStudyPet.Enums;
 using BasicStudyPet.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,11 +13,18 @@ public class AchievementRepository : IAchievementRepository
 
     private readonly ILogger<AchievementRepository> _logger;
 
+
     public AchievementRepository(StudyPetDbContext db, ILogger<AchievementRepository> logger)
     {
         _db = db;
         _logger = logger;
     }
+
+    public Task<bool> AddUserAchievementsAsync(List<UserAchievement> userAchievements)
+    {
+        throw new NotImplementedException();
+    }
+
     public async Task<List<Achievement>?> GetAllAsync()
     {
         try
@@ -29,6 +37,11 @@ public class AchievementRepository : IAchievementRepository
             return null;
         }
 
+    }
+
+    public Task<int?> GetProgressAsync(string userId, AchievementType type)
+    {
+        throw new NotImplementedException();
     }
 
     public async Task<List<int>?> GetUnlockedAchievementIdsAsync(string userId)

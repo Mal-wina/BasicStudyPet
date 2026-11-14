@@ -1,4 +1,5 @@
 using BasicStudyPet.DAL;
+using BasicStudyPet.DAL.Repositories;
 using BasicStudyPet.Enums;
 using BasicStudyPet.Models;
 using Microsoft.EntityFrameworkCore;
@@ -11,9 +12,12 @@ public class AchievementService
     private readonly StudyPetDbContext _context;
     private readonly ILogger<AchievementService> _logger;
 
-    public AchievementService(StudyPetDbContext context, ILogger<AchievementService> logger)
+    private readonly IAchievementRepository _achievementRepository;
+
+    public AchievementService(StudyPetDbContext context, IAchievementRepository achievementRepository, ILogger<AchievementService> logger)
     {
         _context = context;
+        _achievementRepository = achievementRepository;
         _logger = logger;
     }
 
@@ -23,34 +27,42 @@ public class AchievementService
         int progress = await GetProgressAsync(userId, type);
 
 
-        var earnedIds = await _context.UserAchievements
-            .Where(ua => ua.UserId == userId)
-            .Select(ua => ua.AchievementId)
-            .ToListAsync();
+        var earnedIds = await _achievementRepository.GetUnlockedAchievementIdsAsync(userId);
 
-        var toAward = await _context.Achievements
+        var allAchievements = await _achievementRepository.GetAllAsync();
+
+        if (earnedIds == null || allAchievements == null)
+        {
+            _logger.LogWarning("[AchievementService] Could not load achievements for user with userId {UserId}", userId);
+            return;
+        }
+
+        var toAward = allAchievements
             .Where(a => a.AchievementType == type
-                     && a.DeletedAt == null
                      && a.TargetValue <= progress
                      && !earnedIds.Contains(a.Id))
-            .ToListAsync();
+            .ToList();
 
         if (toAward.Count == 0) return;
 
 
-        foreach (var achievement in toAward)
+        var userAchievements = toAward.Select(a => new UserAchievement
         {
-            _context.UserAchievements.Add(new UserAchievement
-            {
-                UserId = userId,
-                AchievementId = achievement.Id,
-                EarnedAt = DateTime.UtcNow
-            });
-            _logger.LogInformation("[AchievementService] User {UserId} earned '{Name}'",
-                userId, achievement.Name);
+            UserId = userId,
+            AchievementId = a.Id,
+            EarnedAt = DateTime.UtcNow
+        }).ToList();
+
+        if (!await _achievementRepository.AddUserAchievementsAsync(userAchievements))
+        {
+            _logger.LogError("[AchievementService] Failed to save {Count} achievements for user with userId {UserId}", userAchievements.Count, userId);
+            return;
         }
 
-        await _context.SaveChangesAsync();
+        foreach (var achievement in toAward)
+        {
+            _logger.LogInformation("[AchievementService] User with userId {UserId} earned achievement {AchievementName}", userId, achievement.Name);
+        }
     }
 
     private async Task<int> GetProgressAsync(string userId, AchievementType type)
