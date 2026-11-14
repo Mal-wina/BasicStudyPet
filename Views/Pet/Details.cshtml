@@ -8,13 +8,13 @@
 <section class="pet-page">
    
     
-    <div class="pet-card"> 
+    <div class="pet-card">
         <h1>Your Pet</h1>
-        <img src="/images/@(Model.PetType).png" class="profile-pet-picture" alt="Owl" />
+        <img src="/images/@(Model.PetType).png" class="profile-pet-picture" alt="@Model.PetType" />
 
         <h2>@Model.Name</h2>
 
-        <p>Weight: @((Model.WeightGrams / 1000).ToString("F1")) KG</p>
+        <p>Weight: @((Model.WeightGrams / 1000.0).ToString("F1")) kg</p>
 
         <p>Type: @Model.PetType</p>
 

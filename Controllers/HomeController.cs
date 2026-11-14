@@ -57,6 +57,11 @@ public class HomeController : Controller
             .Take(2)
             .ToList();
 
+        var completedModules = await _moduleRepository.CountCompletedModulesAsync(userId);
+        if (completedModules == null)
+        {
+            _logger.LogWarning("[HomeController] Could not count completed modules for user with userId {UserId}", userId);
+        }
         var model = new DashboardViewModel
         {
             CurrentUser = currentUser,
@@ -65,11 +70,11 @@ public class HomeController : Controller
 
             TopPets = await _leaderboardRepository.GetStudentPetsPageAsync(1, 4) ?? new List<Pet>(),
             Modules = await _moduleRepository.GetAllAsync() ?? [],
-            CompletedModules = await _moduleRepository.CountCompletedModulesAsync(userId),
+            CompletedModules = completedModules ?? 0,
             TotalModules = await _moduleRepository.CountAsync() ?? 0,
             UserQuests = userQuests,
             UnlockedAchievements = unlockedAchievements
-            
+
         };
 
         return View(model);
