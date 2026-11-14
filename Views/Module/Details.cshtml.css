@@ -91,6 +91,28 @@
     margin: 0 0 10px 0;
 }
 
+/* correct and incorrect answers to questions */
+
+.task-card.question-correct {
+    border: 2px solid #4CA570;
+    background-color: rgba(76, 175, 112, 0.08);
+}
+
+.task-card.question-incorrect {
+    border: 2px solid #C95757;
+    background-color: rgba(120, 45, 55, 0.22);
+}
+
+.question-correct .answer-feedback {
+    color: #72D98B;
+    font-weight: 600;
+}
+
+.question-incorrect .answer-feedback {
+    color: #E47A7A;
+    font-weight: 600;
+}
+
 .task-card-buttons {
     display: flex;
     align-items: center;
