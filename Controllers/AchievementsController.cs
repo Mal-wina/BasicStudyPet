@@ -76,6 +76,10 @@ namespace BasicStudyPet.Controllers
                 .Where(a => !a.IsUnlocked);
             }
 
+            achievements = achievements
+            .OrderByDescending(a => a.IsUnlocked)
+            .ThenBy(a => a.Achievement.Id);
+
 
             return View(achievements.ToList());
         }
