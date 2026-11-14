@@ -39,9 +39,64 @@ public class AchievementRepository : IAchievementRepository
 
     }
 
-    public Task<int?> GetProgressAsync(string userId, AchievementType type)
+    public async Task<int?> GetProgressAsync(string userId, AchievementType type)
     {
-        throw new NotImplementedException();
+        try
+        {
+            switch (type)
+            {
+                case AchievementType.FeedCount:
+                    return await _db.FeedingLog
+                        .CountAsync(f => f.Pet.UserId == userId);
+
+                case AchievementType.TasksCompleted:
+                    return await _db.TaskAttemptLog
+                        .CountAsync(t => t.UserId == userId && t.IsCorrect);
+
+                case AchievementType.FirstTryCorrect:
+                    var firstAttempts = await _db.TaskAttemptLog
+                        .Where(t => t.UserId == userId)
+                        .GroupBy(t => t.ModuleTaskId)
+                        .Select(g => g.OrderBy(t => t.CreatedAt).First())
+                        .ToListAsync();
+                    return firstAttempts.Count(t => t.IsCorrect);
+
+                case AchievementType.ModulesCompleted:
+                    return await _db.Modules
+                        .Where(m => m.AllTasks.Any() && m.AllTasks.All(t =>
+                        _db.TaskAttemptLog.Any(l =>
+                        l.ModuleTaskId == t.Id && l.UserId == userId && l.IsCorrect)))
+                        .CountAsync();
+
+                case AchievementType.QuestsClaimed:
+                    return await _db.UserQuests
+                        .CountAsync(q => q.UserId == userId && q.ClaimedAt != null);
+
+                case AchievementType.PetWeight:
+                    var weight = await _db.Pets
+                        .Where(p => p.UserId == userId)
+                        .Select(p => (int?)p.WeightGrams)
+                        .FirstOrDefaultAsync();
+                    return weight ?? 0;
+
+                case AchievementType.StreakDays:
+                    var streak = await _db.Users
+                        .Where(u => u.Id == userId)
+                        .Select(u => (int?)u.Streak)
+                        .FirstOrDefaultAsync();
+                    return streak ?? 0;
+
+                default:
+                    return 0;
+            }
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "[AchievementRepository] Failed to get progress of type {AchievementType} for user with userId {UserId}", type, userId);
+            return null;
+        }
+
+
     }
 
     public async Task<List<int>?> GetUnlockedAchievementIdsAsync(string userId)
