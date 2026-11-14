@@ -20,9 +20,20 @@ public class AchievementRepository : IAchievementRepository
         _logger = logger;
     }
 
-    public Task<bool> AddUserAchievementsAsync(List<UserAchievement> userAchievements)
+    public async Task<bool> AddUserAchievementsAsync(List<UserAchievement> userAchievements)
     {
-        throw new NotImplementedException();
+        try
+        {
+            _db.UserAchievements.AddRange(userAchievements);
+            await _db.SaveChangesAsync();
+            return true;
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "[AchievementRepository] Failed to add {Count} achievements for user with userId {UserId}",
+                userAchievements.Count, userAchievements.FirstOrDefault()?.UserId);
+            return false;
+        }
     }
 
     public async Task<List<Achievement>?> GetAllAsync()
