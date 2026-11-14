@@ -2,6 +2,7 @@ using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using BasicStudyPet.DAL.Repositories;
+using SQLitePCL;
 
 namespace BasicStudyPet.Controllers;
 
@@ -17,6 +18,18 @@ public class ModuleController : Controller
         _logger = logger;
     }
 
+
+    public async Task<IActionResult> Index()
+    {
+        var modules = await _moduleRepository.GetAllAsync();
+
+        if (modules == null)
+        {
+            _logger.LogWarning("[ModuleController] Failed to get modules");
+            return View(new List<Module>());
+        }
+        return View(modules);
+    }
 
     public async Task<IActionResult> Details(int id)
     {

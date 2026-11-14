@@ -81,7 +81,19 @@
                 {
                     int optionIndex = 0;
                     
-                    <div class="task-card">
+                    var feedback = TempData[$"AnswerFeedback_{task.Id}"]?.ToString();
+                    var feedbackClass = "";
+
+                    if(feedback == "Correct Answer!")
+                    {
+                        feedbackClass = "question-correct";
+                    }
+                    else if (feedback == "Incorrect answer.")
+                    {
+                        feedbackClass = "question-incorrect";
+                    }
+
+                    <div class="task-card @feedbackClass">
                     <h3>Question @task.SortOrder</h3>
 
                     <p class="task-question">@task.Question</p>
@@ -104,10 +116,10 @@
                             }
                         </div>
 
-                        @if(TempData[$"AnswerFeedback_{task.Id}"] != null)
+                        @if (feedback != null)
                                 {
                                     <p class="answer-feedback">
-                                        @TempData[$"AnswerFeedback_{task.Id}"]
+                                        @feedback
                                     </p>
                                 }
 

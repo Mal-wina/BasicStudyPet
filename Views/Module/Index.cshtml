@@ -1,0 +1,33 @@
+@model List<BasicStudyPet.Models.Module>
+
+@{
+    ViewData["Title"] = "Modules";
+}
+
+<section class="modules-page">
+        <div class="modules-page-header">
+            <h1>Modules</h1>
+        </div>
+
+        <div class="modules-grid">
+
+            @{
+                int moduleNumber = 1;
+            }
+
+            @foreach (var module in Model)
+            {
+                <a asp-controller="Module" asp-action="Details" asp-route-id="@module.Id" class="module-card">
+            
+
+                    <span class="module-number">@moduleNumber</span>
+                    <i class="bi bi-code-slash"></i>
+                    <p>@module.Name</p>
+                </a>
+
+                moduleNumber++;
+            }
+        
+        </div>
+        
+    </section>

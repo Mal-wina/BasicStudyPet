@@ -20,6 +20,15 @@
 
         <div class="pet-options">
 
+            <form asp-controller="Pet"
+                    asp-action="FeedPet"
+                    asp-route-petId="@Model.Id"
+                    method="post">
+                    <button type="submit" class="all-buttons">
+                        Feed @Model.Name
+                    </button>
+                </form>
+
             <a asp-controller="Pet" asp-action="Edit" asp-route-id="@Model.Id" class="all-buttons">
                 Edit Pet
             </a>
