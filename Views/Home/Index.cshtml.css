@@ -129,6 +129,10 @@
     padding: 20px;
 }
 
+.pet-main-page h2  {
+    font-size: 30px;
+}
+
 .pet-image {
     width: 150px;
     max-width: 150px;
@@ -150,7 +154,7 @@
 
 .feed-cost {
     color:#E0A93B;
-    font-size: 15px;
+    font-size: 16px;
     margin: 0 0 4px 0;
 }
 

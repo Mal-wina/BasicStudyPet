@@ -18,7 +18,10 @@ public class ModuleRepository : IModuleRepository
     {
         try
         {
-            return await _db.Modules.OrderBy(m => m.Id).ToListAsync();
+            return await _db.Modules
+                .Where(m => m.DeletedAt == null)
+                .OrderBy(m => m.Id)
+                .ToListAsync();
         }
         catch (Exception e)
         {
