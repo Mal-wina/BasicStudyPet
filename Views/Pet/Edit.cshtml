@@ -10,8 +10,8 @@
 
     <div class="pet-card">
         <h1>Edit your pet</h1>
-        <img src="/images/@(Model.PetType).png" class="pet-picture" alt="Owl" />
-        <h2>Owl</h2>
+        <img src="/images/@(Model.PetType).png" class="pet-picture" alt="@Model.PetType" />
+        <h2>@Model.PetType</h2>
     
 
         <form asp-action="Edit" method="post">
