@@ -473,7 +473,7 @@ public static class DbSeeder
                 {
                     Name = "Getting chunky",
                     Description = "Grow your pet to 5000 grams",
-                    AchievementType = AchievementType.PetWeight,
+                    AchievementType = AchievementType.Pet,
                     TargetValue = 5000,
                     ImgUrl = "images/achievement-5.webp"
                 },
