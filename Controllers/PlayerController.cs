@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using BasicStudyPet.DAL.Repositories;
+using SQLitePCL;
 
 namespace BasicStudyPet.Controllers;
 
@@ -35,7 +36,7 @@ public class PlayerController : Controller
             return NotFound();
         }
 
-        ViewBag.CompletedModules = 5; // testing only
+        ViewBag.CompletedModules = await _moduleRepository.CountCompletedModulesAsync(userId) ?? 0;
         ViewBag.TotalModules = await _moduleRepository.CountAsync() ?? 0;
         return View(user);
     }

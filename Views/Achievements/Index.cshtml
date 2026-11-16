@@ -36,8 +36,8 @@
                 <div class="achievement-grid">
                         @foreach (var item in Model)
                         {
-                                <div class="achievments-card">
-                                        <img src="@item.Achievement.ImgUrl" class="achievment-image" alt="First Steps achievment" />
+                                <div class="achievements-card">
+                                        <img src="@item.Achievement.ImgUrl" class="achievement-image" alt="First Steps achievment" />
                                         <h2>@item.Achievement.Name</h2>
                                         <p>@item.Achievement.Description</p>
                                         <span class="achievement-status">@(item.IsUnlocked ? "Unlocked" : "Locked")</span>
