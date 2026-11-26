@@ -165,6 +165,7 @@ public class ModuleTaskController : Controller
         await _achievements.CheckAchievementsAsync(userId, AchievementType.TasksCompleted);
         await _achievements.CheckAchievementsAsync(userId, AchievementType.FirstTryCorrect);
         await _achievements.CheckAchievementsAsync(userId, AchievementType.ModulesCompleted);
+        await _achievements.CheckAchievementsAsync(userId, AchievementType.StreakDays);
 
         return RedirectToAction("Details", "Module", new { id = moduleId });
     }

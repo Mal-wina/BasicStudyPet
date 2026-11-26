@@ -37,7 +37,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 1,
-                DifficultyId = 2, 
+                DifficultyId = 2,
                 SortOrder = 1,
                 Question = "What is the '.gitignore' file used for",
                 Explanation = "The .gitignore file lists the files and folders that Git should not track, like bin/, obj/, local databases or log files. That way they never end up in the repository by accident.",
@@ -52,7 +52,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 1,
-                DifficultyId = 1, 
+                DifficultyId = 1,
                 SortOrder = 2,
                 Question = "What is the difference between git commit and git push?",
                 Explanation = "git commit saves your staged changes as a snapshot in your local repository, so nobody else sees it yet. git push uploads your commits to the remote repository (like GitHub) so your teammates can get them with git pull.",
@@ -67,7 +67,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 1,
-                DifficultyId = 1, 
+                DifficultyId = 1,
                 SortOrder = 3,
                 Question = "What is a NuGet package in a .NET project?",
                 Explanation = "A NuGet package is a bundle of reusable code (a library) that you can add to your project instead of writing it yourself. Examples in this project are Serilog for logging and Entity Framework Core for the database. They are listed as PackageReference lines in the .csproj file.",
@@ -86,7 +86,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 2,
-                DifficultyId = 1, 
+                DifficultyId = 1,
                 SortOrder = 1,
                 Question = "What is the difference between a static and a dynamic web application?",
                 Explanation = "A static site is just HTML, CSS and JS files, so every visitor gets exactly the same thing. A dynamic app runs code on the server (often with a database), so the page can change per user or per request, like a profile page or a shopping cart.",
@@ -101,7 +101,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 2,
-                DifficultyId = 1, 
+                DifficultyId = 1,
                 SortOrder = 2,
                 Question = "Why do we choose .NET Core and what are the advantages?",
                 Explanation = "Modern .NET (.NET Core) is cross-platform, so it runs on Windows, Linux and macOS. It is open source, fast, and has dependency injection, configuration and logging built in. You can also use it for websites, APIs and more, all on the same platform.",
@@ -116,7 +116,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 2,
-                DifficultyId = 2, 
+                DifficultyId = 2,
                 SortOrder = 3,
                 Question = "What are server-side rendered applications? Client-side rendered applications? API service?",
                 Explanation = "Server-side rendered (SSR): the server builds the full HTML and sends it to the browser, like MVC with Razor views. Client-side rendered (CSR): the browser gets a mostly empty page and JavaScript (like React) builds the UI. An API service doesn't have a UI at all, it just returns data, usually JSON, for other apps to use.",
@@ -135,7 +135,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 3,
-                DifficultyId = 1, 
+                DifficultyId = 1,
                 SortOrder = 1,
                 Question = "What is Model-View-Controller (MVC)?",
                 Explanation = "MVC is a design pattern that splits an app into three parts: the Model (data and logic), the View (what the user sees) and the Controller (handles the requests and connects the other two).",
@@ -150,7 +150,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 3,
-                DifficultyId = 1, 
+                DifficultyId = 1,
                 SortOrder = 2,
                 Question = "What is the primary purpose of the MVC pattern?",
                 Explanation = "The main idea is separation of concerns: data, UI and request handling are kept apart. That makes the code easier to maintain and test, and several people can work on different parts at the same time.",
@@ -165,7 +165,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 3,
-                DifficultyId = 2, 
+                DifficultyId = 2,
                 SortOrder = 3,
                 Question = "Explain the role of each component: Model, View, and Controller. How do they interact with each other to handle a user request?",
                 Explanation = "The request first hits the Controller. It uses the Model to get or change data, then picks a View and passes the data to it. The View turns that into HTML for the user. The Model holds the data and business logic, and the View only shows things.",
@@ -184,7 +184,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 4,
-                DifficultyId = 2, 
+                DifficultyId = 2,
                 SortOrder = 1,
                 Question = "What is a partial view?",
                 Explanation = "A partial view is a reusable piece of a view, like a navbar, a card or a form, that you render inside other views so you don't copy-paste the same HTML. You use it with <partial name=\"_Card\" model=\"...\" />, and the file name usually starts with an underscore. It is not the same as a layout, which wraps a whole page.",
@@ -199,7 +199,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 4,
-                DifficultyId = 2, 
+                DifficultyId = 2,
                 SortOrder = 2,
                 Question = "What is the purpose of a ViewModel, and how is it used to pass data to a view?",
                 Explanation = "A ViewModel is a class made just for one view, with exactly the properties that view needs (it can combine data from several models). The controller fills it and passes it with return View(viewModel), and the view receives it with @model. That way you don't send the whole database entity to the view.",
@@ -233,7 +233,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 5,
-                DifficultyId = 1, 
+                DifficultyId = 1,
                 SortOrder = 1,
                 Question = "What are dynamic views?",
                 Explanation = "Dynamic views are views whose content changes depending on the data they get. With Razor you can mix C# into the HTML, for example loops, if-statements and model values, so the same view can show different things for different users or data.",
@@ -248,7 +248,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 5,
-                DifficultyId = 2, 
+                DifficultyId = 2,
                 SortOrder = 2,
                 Question = "Name three common application layers in a web application built with .NET Core and briefly describe the function of each.",
                 Explanation = "A common setup is: presentation layer (controllers and views, handles the user interface and requests), business logic layer (services with the rules of the app), and data access layer (repositories and EF Core, talks to the database). Splitting it up makes the code easier to read, test and change.",
@@ -263,7 +263,7 @@ public static class DbSeeder
             new ModuleTask
             {
                 ModuleId = 5,
-                DifficultyId = 3, 
+                DifficultyId = 3,
                 SortOrder = 3,
                 Question = "Besides MVC, what are two other ASP.NET Core application frameworks, and what are their key differences?",
                 Explanation = "Razor Pages is page-based: each page has its own .cshtml file and a page model with the handlers, so there is less setup than MVC. Blazor lets you build interactive UI with C# components instead of JavaScript, and it can run on the server or in the browser with WebAssembly. (Web API is another option if you only need an API without views.)",
@@ -325,7 +325,7 @@ public static class DbSeeder
                     QuestType = QuestType.FeedCount,
                     TargetValue = 2,
                     IsActive = true
-                    
+
                 },
 
                 new()
@@ -408,7 +408,7 @@ public static class DbSeeder
 
             db.Quests.AddRange(Quests);
             await db.SaveChangesAsync();
-            
+
         }
 
         if (!await db.Achievements.AnyAsync())
@@ -473,7 +473,7 @@ public static class DbSeeder
                 {
                     Name = "Getting chunky",
                     Description = "Grow your pet to 5000 grams",
-                    AchievementType = AchievementType.Pet,
+                    AchievementType = AchievementType.PetWeight,
                     TargetValue = 5000,
                     ImgUrl = "images/achievement-5.webp"
                 },
@@ -501,13 +501,13 @@ public static class DbSeeder
                     Name = "Dedicated learner",
                     Description = "Complete 3 modules",
                     AchievementType = AchievementType.ModulesCompleted,
-                    TargetValue = 4,
+                    TargetValue = 3,
                     ImgUrl = "images/achievement-4.webp"
                 }
             };
 
             db.Achievements.AddRange(achievements);
             await db.SaveChangesAsync();
-        }    
+        }
     }
 }

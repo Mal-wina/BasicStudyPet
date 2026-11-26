@@ -17,17 +17,24 @@ public class PetController : Controller
     private readonly IUserRepository _userRepository;
     private readonly ILogger<PetController> _logger;
     private readonly UserManager<User> _userManager;
-
+    private readonly AchievementService _achievementService;
     private readonly IPetRepository _petRepository;
-    private readonly QuestService _questservice;
+    private readonly QuestService _questService;
 
-    public PetController(IUserRepository userRepository, UserManager<User> userManager, QuestService questService, ILogger<PetController> logger, IPetRepository petRepository)
+    public PetController(
+        IUserRepository userRepository,
+        UserManager<User> userManager,
+        QuestService questService,
+        AchievementService achievementService,
+        ILogger<PetController> logger,
+        IPetRepository petRepository)
     {
         _userRepository = userRepository;
         _logger = logger;
         _userManager = userManager;
         _petRepository = petRepository;
-        _questservice = questService;
+        _questService = questService;
+        _achievementService = achievementService;
     }
 
     public async Task<IActionResult> Index()
@@ -246,8 +253,10 @@ public class PetController : Controller
                 TempData["FeedError"] = "Something went wrong. Please try again";
                 break;
             case FeedPetResult.Success:
-                await _questservice.RecordProgress(userId, QuestType.FeedCount, 1);
-                await _questservice.RecordProgress(userId, QuestType.CoinsSpent, 10);
+                await _questService.RecordProgress(userId, QuestType.FeedCount, 1);
+                await _questService.RecordProgress(userId, QuestType.CoinsSpent, 10);
+                await _achievementService.CheckAchievementsAsync(userId, AchievementType.FeedCount);
+                await _achievementService.CheckAchievementsAsync(userId, AchievementType.PetWeight);
                 break;
         }
 
