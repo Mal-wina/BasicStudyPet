@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using BasicStudyPet.Services;
 using BasicStudyPet.DAL.Repositories;
 using System.Security.Claims;
+using BasicStudyPet.Enums;
 
 namespace BasicStudyPet.Controllers;
 
@@ -21,8 +22,17 @@ public class HomeController : Controller
     private readonly UserManager<User> _userManager;
     private readonly QuestService _questService;
     private readonly IAchievementRepository _achievementRepository;
+    private readonly AchievementService _achievementService;
 
-    public HomeController(IUserRepository userRepository, ILeaderboardRepository leaderboardRepository, IModuleRepository moduleRepository, ILogger<HomeController> logger, UserManager<User> userManager, QuestService questService, IAchievementRepository achievementRepository)
+    public HomeController(
+        IUserRepository userRepository,
+        ILeaderboardRepository leaderboardRepository,
+        IModuleRepository moduleRepository,
+        ILogger<HomeController> logger,
+        UserManager<User> userManager,
+        QuestService questService,
+        AchievementService achievementService,
+        IAchievementRepository achievementRepository)
     {
         _userRepository = userRepository;
         _leaderboardRepository = leaderboardRepository;
@@ -31,6 +41,7 @@ public class HomeController : Controller
         _logger = logger;
         _questService = questService;
         _achievementRepository = achievementRepository;
+        _achievementService = achievementService;
 
     }
 
@@ -92,6 +103,7 @@ public class HomeController : Controller
         else
         {
             _logger.LogInformation("[HomeController] User with userId {UserId} claimed quest with userQuestId {UserQuestId}", userId, userQuestId);
+            await _achievementService.CheckAchievementsAsync(userId!, AchievementType.QuestsClaimed);
         }
         return RedirectToAction(nameof(Index));
     }
