@@ -39,17 +39,17 @@
 
                 <div class="profile-picture-choice">
                     <label>
-                        <input asp-for="ProfilePicture" type="radio" value="profile1.png" />
+                        <input asp-for="ProfilePicture" type="radio" value="profile-picture-1.webp" />
                         <img src="~/images/profile-picture-1.webp" alt="Profile picture 1" />
                     </label>
 
                     <label>
-                        <input asp-for="ProfilePicture" type="radio" value="profile2.png" />
+                        <input asp-for="ProfilePicture" type="radio" value="profile-picture-2.webp" />
                         <img src="~/images/profile-picture-2.webp" alt="Profile picture 2" />
                     </label>
                 </div>
 
-                <span asp-validation-for="ProfilePicture" class="validation"></span>
+                <span asp-validation-for="ProfilePicture" class="validation-message"></span>
             </div>
             
             <button type="submit" class="all-buttons">Create Account</button>

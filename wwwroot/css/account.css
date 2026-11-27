@@ -86,7 +86,10 @@
 }
 
 .profile-picture-choice input {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
 }
 
 .profile-picture-choice img {

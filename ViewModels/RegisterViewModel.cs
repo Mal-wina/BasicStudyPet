@@ -26,7 +26,7 @@ namespace BasicStudyPet.ViewModels
 
         public string ConfirmedPassword { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Please choose a profile picture.")]
         public string ProfilePicture { get; set; } = "";
     }
 }

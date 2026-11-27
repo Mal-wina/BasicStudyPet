@@ -10,151 +10,133 @@
         <p class="module-number"> Module @Model.Id</p>
         <h1> @Model.Name</h1>
 
-    @if (User.IsInRole("Admin"))
-    {
-        <div class="admin-options">
-            <a asp-controller="Module"
-                asp-action="Edit"
-                asp-route-id="@Model.Id"
-                class="all-buttons">
-                Edit Module</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="admin-options">
+                <a asp-controller="Module" asp-action="Edit" asp-route-id="@Model.Id" class="all-buttons">
+                    Edit Module</a>
 
-                <a asp-controller="Module"
-                asp-action="Create"
-                class="all-buttons">
-                Add Module</a>
+                    <a asp-controller="Module" asp-action="Create" class="all-buttons">
+                        Add Module</a>
 
-                <form asp-controller="Module"
-                asp-action="DeleteConfirmed"
-                asp-route-id="@Model.Id"
-                method="post"
-                onsubmit="return confirm('Are you sure you want to delete @Model.Name?')">
-                <button type="submit" class="all-buttons delete-button">
-                    Delete Module
-                </button>
-                </form>
-        </div>
-    }
-    </div>
-
-    @* section with questions in each module *@
-    
-    <div class="task-section">
-        <div class="task-title">
-
-            @if (User.IsInRole("Admin"))
-            {
-                <a asp-controller="ModuleTask"
-                asp-action="Create"
-                asp-route-moduleId="@Model.Id"
-                class="all-buttons">
-                + Add Question</a>
-            }
-            </div>
-
-            @if (Model.AllTasks.Count == 0)
-    {
-        <p>This module has no tasks yet.</p>
-    }
-    else
-    {   
-        <form asp-controller="ModuleTask"
-                asp-action="SubmitAnswer"
-                method="post">
-
-                <input type="hidden"
-                        name="moduleId"
-                        value="@Model.Id" />
-
-                @if (TempData["SubmitMessage"] != null)
-                {
-                    <p class="answer-feedback">@TempData["SubmitMessage"]</p>
-                }
-                  
-            <div class="task-list">
-
-                @{
-                    string[] letters = { "A", "B", "C", "D"};
-                }
-
-                @foreach (var task in Model.AllTasks.OrderBy(t => t.SortOrder))
-                {
-                    int optionIndex = 0;
-                    
-                    var feedback = TempData[$"AnswerFeedback_{task.Id}"]?.ToString();
-                    var feedbackClass = "";
-
-                    if(feedback == "Correct Answer!")
-                    {
-                        feedbackClass = "question-correct";
-                    }
-                    else if (feedback == "Incorrect answer.")
-                    {
-                        feedbackClass = "question-incorrect";
-                    }
-
-                    <div class="task-card @feedbackClass">
-                    <h3>Question @task.SortOrder</h3>
-
-                    <p class="task-question">@task.Question</p>
-                    
-                    <div class="task-options">
-                        @foreach(var option in task.Options)
-                            {
-                                <label class="task-option">
-
-                                    <input type="radio"
-                                            name="answers[@task.Id]"
-                                            value="@option.Id" />
-
-                                    <span class="option-letter">
-                                        @letters[optionIndex].
-                                    </span>
-                                    @option.Text
-                                </label>
-                                optionIndex++;
-                            }
-                        </div>
-
-                        @if (feedback != null)
-                                {
-                                    <p class="answer-feedback">
-                                        @feedback
-                                    </p>
-                                }
-
-                    @if (User.IsInRole("Admin"))
-                    {   
-                                <div class="task-card-buttons">
-
-                                <a asp-controller="ModuleTask"
-                                asp-action="Edit"
-                                asp-route-id="@task.Id"
-                                class="task-button">
-                                Edit</a>
-
-                                <a asp-controller="ModuleTask"
-                                    asp-action="Delete"
-                                    asp-route-id="@task.Id"
-                                    class="task-button task-delete-button">
-                                    Delete</a>
-                                    
-                                </div>
-                            }
+                        <form asp-controller="Module" asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post"
+                              onsubmit="return confirm('Are you sure you want to delete @Model.Name?')">
+                            <button type="submit" class="all-buttons delete-button">
+                                Delete Module
+                            </button>
+                        </form>
                     </div>
                 }
-                </div>
-
-                @if(!User.IsInRole("Admin"))
-                {
-                <div class="submit-quiz">
-                    <button type="submit"
-                            class="all-buttons">
-                            Submit answers
-                            </button>
-                </div>
-            }
-            </form>
-            }
             </div>
-</section>
+
+            @* section with questions in each module *@
+    
+            <div class="task-section">
+                <div class="task-title">
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="ModuleTask" asp-action="Create" asp-route-moduleId="@Model.Id" class="all-buttons">
+                            + Add Question</a>
+                        }
+                    </div>
+
+                    @if (Model.AllTasks.Count == 0)
+                    {
+                        <p>This module has no tasks yet.</p>
+                    }
+                    else
+                    {
+                        <form asp-controller="ModuleTask" asp-action="SubmitAnswer" method="post">
+
+                            <input type="hidden" name="moduleId" value="@Model.Id" />
+
+                            @if (TempData["SubmitMessage"] != null)
+                            {
+                                <p class="answer-feedback">@TempData["SubmitMessage"]</p>
+                            }
+                  
+                            <div class="task-list">
+
+                                @{
+                                    string[] letters = { "A", "B", "C", "D" };
+                                    var taskStatuses = ViewBag.TaskStatuses as Dictionary<int, bool> ?? new Dictionary<int, bool>();
+                                }
+
+                                @foreach (var task in Model.AllTasks.OrderBy(t => t.SortOrder))
+                                {
+                                    int optionIndex = 0;
+                    
+                                    var feedback = TempData[$"AnswerFeedback_{task.Id}"]?.ToString();
+                                    var feedbackClass = "";
+
+                                    if (feedback == "Correct Answer!")
+                                    {
+                                        feedbackClass = "question-correct";
+                                    }
+                                    else if (feedback == "Incorrect answer.")
+                                    {
+                                        feedbackClass = "question-incorrect";
+                                    }
+                                    if (feedbackClass == "" && taskStatuses.TryGetValue(task.Id, out var solved))
+                                    {
+                                        feedbackClass = solved ? "question-correct" : "question-incorrect";
+                                    }
+
+                                    <div class="task-card @feedbackClass">
+                                        <h3>Question @task.SortOrder</h3>
+
+                                        <p class="task-question">@task.Question</p>
+                    
+                                        <div class="task-options">
+                                            @foreach (var option in task.Options)
+                                            {
+                                                <label class="task-option">
+
+                                                    <input type="radio" name="answers[@task.Id]" value="@option.Id" />
+
+                                                    <span class="option-letter">
+                                                        @letters[optionIndex].
+                                                    </span>
+                                                    @option.Text
+                                                </label>
+                                                optionIndex++;
+                                            }
+                                        </div>
+
+                                        @if (feedback != null)
+                                        {
+                                            <p class="answer-feedback">
+                                                @feedback
+                                            </p>
+                                        }
+
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <div class="task-card-buttons">
+
+                                                <a asp-controller="ModuleTask" asp-action="Edit" asp-route-id="@task.Id" class="task-button">
+                                                    Edit</a>
+
+                                                    <a asp-controller="ModuleTask" asp-action="Delete" asp-route-id="@task.Id"
+                                                       class="task-button task-delete-button">
+                                                        Delete</a>
+                                    
+                                                    </div>
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+
+                                    @if (!User.IsInRole("Admin"))
+                                    {
+                                        <div class="submit-quiz">
+                                            <button type="submit" class="all-buttons">
+                                                Submit answers
+                                            </button>
+                                        </div>
+                                    }
+                                </form>
+                            }
+                        </div>
+                    </section>

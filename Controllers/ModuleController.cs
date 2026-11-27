@@ -2,7 +2,7 @@ using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using BasicStudyPet.DAL.Repositories;
-using SQLitePCL;
+using System.Security.Claims;
 
 namespace BasicStudyPet.Controllers;
 
@@ -10,11 +10,13 @@ namespace BasicStudyPet.Controllers;
 public class ModuleController : Controller
 {
     private readonly IModuleRepository _moduleRepository;
+    private readonly ITaskAttemptLogRepository _taskAttemptLogRepository;
     private readonly ILogger<ModuleController> _logger;
 
-    public ModuleController(IModuleRepository moduleRepository, ILogger<ModuleController> logger)
+    public ModuleController(IModuleRepository moduleRepository, ITaskAttemptLogRepository taskAttemptLogRepository, ILogger<ModuleController> logger)
     {
         _moduleRepository = moduleRepository;
+        _taskAttemptLogRepository = taskAttemptLogRepository;
         _logger = logger;
     }
 
@@ -40,6 +42,17 @@ public class ModuleController : Controller
             _logger.LogError("[ModuleController] Module not found with moduleId {ModuleId}", id);
             return NotFound();
         }
+
+        var userId = User?.FindFirstValue(ClaimTypes.NameIdentifier);
+        var taskStatuses = new Dictionary<int, bool>();
+
+        if (userId != null)
+        {
+            var taskIds = module.AllTasks.Select(t => t.Id).ToList();
+            taskStatuses = await _taskAttemptLogRepository.GetTaskStatusesAsync(userId, taskIds);
+        }
+
+        ViewBag.TaskStatuses = taskStatuses;
 
         return View(module);
     }
