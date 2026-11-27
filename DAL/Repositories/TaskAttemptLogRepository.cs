@@ -95,4 +95,26 @@ public class TaskAttemptLogRepository : ITaskAttemptLogRepository
             return null;
         }
     }
+    public async Task<Dictionary<int, bool>> GetTaskStatusesAsync(string userId, List<int> taskIds)
+    {
+        try
+        {
+            return await _db.TaskAttemptLog
+                .Where(a => a.UserId == userId
+                         && a.ModuleTaskId != null
+                         && taskIds.Contains(a.ModuleTaskId.Value))
+                .GroupBy(a => a.ModuleTaskId!.Value)
+                .Select(g => new
+                {
+                    TaskId = g.Key,
+                    Solved = g.Any(a => a.IsCorrect)
+                })
+                .ToDictionaryAsync(x => x.TaskId, x => x.Solved);
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "[TaskAttemptLogRepository] Failed when fetching task statuses for user with userId {UserId}", userId);
+            return new Dictionary<int, bool>();
+        }
+    }
 }

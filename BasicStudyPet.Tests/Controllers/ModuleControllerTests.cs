@@ -19,6 +19,7 @@ public class ModuleControllerTests
         //Arrange
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         var testModule = new Module
         {
@@ -28,7 +29,7 @@ public class ModuleControllerTests
         };
 
         mockModuleRepository.GetModuleWithTasksByIdAsync(1).Returns(testModule);
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
 
         //Act
         var result = await moduleController.Details(1);
@@ -48,9 +49,10 @@ public class ModuleControllerTests
         //Arrange
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         mockModuleRepository.GetModuleWithTasksByIdAsync(50).Returns((Module?)null);
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
 
         //Act
         var result = await moduleController.Details(50);
@@ -74,11 +76,12 @@ public class ModuleControllerTests
         };
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         mockModuleRepository.CountAsync().Returns(3);
         mockModuleRepository.CreateAsync(testModule).Returns(true);
 
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
 
         //Act
         var result = await moduleController.Create(testModule);
@@ -105,11 +108,12 @@ public class ModuleControllerTests
         };
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         mockModuleRepository.CountAsync().Returns(3);
         mockModuleRepository.CreateAsync(testModule).Returns(false);
 
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
 
         //Act
         var result = await moduleController.Create(testModule);
@@ -135,10 +139,11 @@ public class ModuleControllerTests
         };
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         mockModuleRepository.CountAsync().Returns(12);
 
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
 
         //Act
         var result = await moduleController.Create(testModule);
@@ -165,10 +170,11 @@ public class ModuleControllerTests
         };
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         mockModuleRepository.CountAsync().Returns(3);
 
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
         moduleController.ModelState.AddModelError("Name", "The module name is required");
 
         //Act
@@ -206,11 +212,12 @@ public class ModuleControllerTests
 
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         mockModuleRepository.GetModuleByIdAsync(1).Returns(existingModule);
         mockModuleRepository.UpdateAsync(existingModule).Returns(true);
 
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
 
 
         //Act
@@ -245,11 +252,12 @@ public class ModuleControllerTests
 
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         mockModuleRepository.GetModuleByIdAsync(1).Returns(testModule);
         mockModuleRepository.DeleteAsync(1).Returns(true);
 
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
 
 
         //Act
@@ -278,11 +286,12 @@ public class ModuleControllerTests
 
         var mockModuleRepository = Substitute.For<IModuleRepository>();
         var mockLogger = Substitute.For<ILogger<ModuleController>>();
+        var mockTaskAttemptLogRepository = Substitute.For<ITaskAttemptLogRepository>();
 
         mockModuleRepository.GetModuleByIdAsync(1).Returns(testModule);
         mockModuleRepository.DeleteAsync(1).Returns(false);
 
-        var moduleController = new ModuleController(mockModuleRepository, mockLogger);
+        var moduleController = new ModuleController(mockModuleRepository, mockTaskAttemptLogRepository, mockLogger);
 
 
         //Act

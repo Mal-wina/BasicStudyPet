@@ -14,4 +14,6 @@ public interface ITaskAttemptLogRepository
 
     public Task<bool> AlreadySolvedAsync(string userId, int taskId);
 
+    public Task<Dictionary<int, bool>> GetTaskStatusesAsync(string userId, List<int> taskIds);
+
 }
