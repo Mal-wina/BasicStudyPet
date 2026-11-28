@@ -20,6 +20,8 @@
   padding: 18px 12px;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .sidebar-top {
@@ -176,17 +178,18 @@
     position: fixed;
     top: 12px;
     left:12px;
-    transition: left 0.3s;
     background-color: #1D1B38;
     color: #F1D79C;
     border: 1px solid #6A4779;
     border-radius: 5px;
     padding: 8px 10px;
     font-size: 22px;
+    z-index: 1001;
+
   }
 
   .mobile-menu.open {
-    left: 180px;
+    display: none;
   }
 
   .sidebar {
