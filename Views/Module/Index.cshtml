@@ -5,29 +5,33 @@
 }
 
 <section class="modules-page">
-        <div class="modules-page-header">
-            <h1>Modules</h1>
-        </div>
+    <div class="modules-page-header">
+        <h1>Modules</h1>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Module" asp-action="Create" class="all-buttons">Add Module</a>
+        }
+    </div>
 
-        <div class="modules-grid">
+    <div class="modules-grid">
 
-            @{
-                int moduleNumber = 1;
-            }
+        @{
+            int moduleNumber = 1;
+        }
 
-            @foreach (var module in Model)
-            {
-                <a asp-controller="Module" asp-action="Details" asp-route-id="@module.Id" class="module-card">
+        @foreach (var module in Model)
+        {
+            <a asp-controller="Module" asp-action="Details" asp-route-id="@module.Id" class="module-card">
             
 
-                    <span class="module-number">@moduleNumber</span>
-                    <i class="bi bi-code-slash"></i>
-                    <p>@module.Name</p>
-                </a>
+                <span class="module-number">@moduleNumber</span>
+                <i class="bi bi-code-slash"></i>
+                <p>@module.Name</p>
+            </a>
 
-                moduleNumber++;
-            }
+            moduleNumber++;
+        }
         
-        </div>
+    </div>
         
-    </section>
+</section>
