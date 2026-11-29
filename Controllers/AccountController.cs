@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace BasicStudyPet.Controllers;
 
+// Adapted from the course demo "Demo-ShopSecurity" by Baifan Zhou (ITPE3200, OsloMet).
 public class AccountController : Controller
 {
     private readonly UserManager<User> _userManager;
@@ -18,6 +19,7 @@ public class AccountController : Controller
         _signInManager = signInManager;
         _logger = logger;
     }
+
 
     [AllowAnonymous]
     [HttpGet]
