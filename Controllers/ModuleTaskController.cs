@@ -192,6 +192,12 @@ public class ModuleTaskController : Controller
             await PopulateDropdowns();
             return View(model);
         }
+        if (duplicate == true)
+        {
+            ModelState.AddModelError("SortOrder", "This question number already exists in this module.");
+            await PopulateDropdowns();
+            return View(model);
+        }
 
         var task = new ModuleTask
         {
@@ -310,9 +316,16 @@ public class ModuleTaskController : Controller
         var duplicate = await _moduleTaskRepository.SortOrderExistsAsync(
             existing.ModuleId, model.SortOrder, existing.Id);
 
+
         if (duplicate == null)
         {
             ModelState.AddModelError(string.Empty, "Could not check the question number. Please try again.");
+            await PopulateDropdowns();
+            return View(model);
+        }
+        if (duplicate == true)
+        {
+            ModelState.AddModelError("SortOrder", "This question number already exists in this module.");
             await PopulateDropdowns();
             return View(model);
         }
