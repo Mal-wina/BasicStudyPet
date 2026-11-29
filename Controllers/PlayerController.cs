@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using BasicStudyPet.DAL.Repositories;
-using SQLitePCL;
 
 namespace BasicStudyPet.Controllers;
 

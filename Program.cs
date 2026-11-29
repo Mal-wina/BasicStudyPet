@@ -6,11 +6,13 @@ using Serilog;
 using Serilog.Events; // Required for LogEventLevel
 using Microsoft.AspNetCore.Identity;
 using BasicStudyPet.Models;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
 builder.Services.AddDbContext<StudyPetDbContext>(options =>
 {

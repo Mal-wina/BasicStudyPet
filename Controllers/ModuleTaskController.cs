@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using BasicStudyPet.ViewModels;
 using BasicStudyPet.DAL.Repositories;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 namespace BasicStudyPet.Controllers;
 
 [Authorize]
@@ -38,18 +37,6 @@ public class ModuleTaskController : Controller
         _achievements = achievements;
         _questService = questService;
         _streakService = streakService;
-    }
-    public async Task<IActionResult> Details(int id)
-    {
-        var task = await _moduleTaskRepository.GetTaskWithOptionsAsync(id);
-
-
-        if (task == null)
-        {
-            _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", id);
-            return NotFound();
-        }
-        return View(task);
     }
 
 
@@ -198,11 +185,10 @@ public class ModuleTaskController : Controller
 
         var duplicate = await _moduleTaskRepository.SortOrderExistsAsync(
             model.ModuleId, model.SortOrder);
-        
-        if (duplicate)
-        {
-            ModelState.AddModelError("SortOrder", "This question number already exists in this module.");
 
+        if (duplicate == null)
+        {
+            ModelState.AddModelError(string.Empty, "Could not check the question number. Please try again.");
             await PopulateDropdowns();
             return View(model);
         }
@@ -323,11 +309,10 @@ public class ModuleTaskController : Controller
 
         var duplicate = await _moduleTaskRepository.SortOrderExistsAsync(
             existing.ModuleId, model.SortOrder, existing.Id);
-        
-        if (duplicate)
-        {
-            ModelState.AddModelError("SortOrder", "This question number already exists in this module.");
 
+        if (duplicate == null)
+        {
+            ModelState.AddModelError(string.Empty, "Could not check the question number. Please try again.");
             await PopulateDropdowns();
             return View(model);
         }

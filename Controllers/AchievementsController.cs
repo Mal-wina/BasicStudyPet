@@ -4,7 +4,6 @@ using BasicStudyPet.Enums;
 using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace BasicStudyPet.Controllers
@@ -55,7 +54,7 @@ namespace BasicStudyPet.Controllers
             if (!string.IsNullOrWhiteSpace(searchString))
             {
                 achievements = achievements
-                .Where(a => a.Achievement.Name.Contains(searchString));
+                .Where(a => a.Achievement.Name.Contains(searchString, StringComparison.OrdinalIgnoreCase));
             }
 
             if (achievementTypes != null && achievementTypes.Any())
