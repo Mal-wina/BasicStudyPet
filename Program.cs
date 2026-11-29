@@ -7,6 +7,7 @@ using Serilog.Events; // Required for LogEventLevel
 using Microsoft.AspNetCore.Identity;
 using BasicStudyPet.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,10 @@ builder.Services.AddDbContext<StudyPetDbContext>(options =>
 {
     options.UseSqlite(
         builder.Configuration["ConnectionStrings:StudyPetDbContextConnection"]);
+
+    // Harmless on a fresh database, so we hide this specific warning.
+    options.ConfigureWarnings(w =>
+        w.Ignore(RelationalEventId.NonTransactionalMigrationOperationWarning));
 });
 
 
