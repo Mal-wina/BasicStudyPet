@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using BasicStudyPet.ViewModels;
 using BasicStudyPet.DAL.Repositories;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 namespace BasicStudyPet.Controllers;
 
 [Authorize]
@@ -195,6 +196,17 @@ public class ModuleTaskController : Controller
             return View(model);
         }
 
+        var duplicate = await _moduleTaskRepository.SortOrderExistsAsync(
+            model.ModuleId, model.SortOrder);
+        
+        if (duplicate)
+        {
+            ModelState.AddModelError("SortOrder", "This question number already exists in this module.");
+
+            await PopulateDropdowns();
+            return View(model);
+        }
+
         var task = new ModuleTask
         {
             ModuleId = model.ModuleId,
@@ -308,6 +320,18 @@ public class ModuleTaskController : Controller
             _logger.LogError("[ModuleTaskController] Task not found for TaskId {TaskId}", model.Id);
             return NotFound();
         }
+
+        var duplicate = await _moduleTaskRepository.SortOrderExistsAsync(
+            existing.ModuleId, model.SortOrder, existing.Id);
+        
+        if (duplicate)
+        {
+            ModelState.AddModelError("SortOrder", "This question number already exists in this module.");
+
+            await PopulateDropdowns();
+            return View(model);
+        }
+
 
         existing.DifficultyId = model.DifficultyId;
         existing.Question = model.Question;
