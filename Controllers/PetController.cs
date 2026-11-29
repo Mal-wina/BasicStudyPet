@@ -71,7 +71,6 @@ public class PetController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreatePetViewModel vm)
     {
         if (!ModelState.IsValid)
@@ -130,7 +129,6 @@ public class PetController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id,
     [Required(ErrorMessage = "The name is required")]
     [RegularExpression(@"[a-zA-ZæøåÆØÅ ]{3,20}", ErrorMessage = "The name must be letters between 3 and 20 characters long")]
@@ -191,7 +189,6 @@ public class PetController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var pet = await _petRepository.GetPetByIdAsync(id);
@@ -220,7 +217,6 @@ public class PetController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> FeedPet(int petId, string? returnUrl)
     {
         var userId = _userManager.GetUserId(User)!;

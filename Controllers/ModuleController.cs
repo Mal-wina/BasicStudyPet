@@ -63,18 +63,18 @@ public class ModuleController : Controller
     {
         var moduleCount = await _moduleRepository.CountAsync();
 
-
         if (moduleCount == null)
         {
-
             _logger.LogWarning("[ModuleController] Failed to get moduleCount");
-            return RedirectToAction("Index", "Home");
+            ModelState.AddModelError(string.Empty, "Could not check the number of modules. Please try again.");
+            return View();
         }
 
         if (moduleCount >= 12)
         {
             _logger.LogInformation("[ModuleController] Maximum number of modules has been reached");
-            return RedirectToAction("Index", "Home");
+            ModelState.AddModelError(string.Empty, "Can not exceed maximum of 12 modules.");
+            return View();
         }
 
 
@@ -95,7 +95,7 @@ public class ModuleController : Controller
         if (moduleCount >= 12)
         {
             ModelState.AddModelError("", "The maximum number of modules is 12.");
-            _logger.LogWarning("[ModuleController] Maximum number of modules has been reached");
+            _logger.LogInformation("[ModuleController] Maximum number of modules has been reached");
             return View(module);
         }
         if (!ModelState.IsValid)
