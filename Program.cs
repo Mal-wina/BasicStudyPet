@@ -92,6 +92,8 @@ using (var scope = app.Services.CreateScope())
 
 app.UseRouting();
 
+app.UseSession();
+
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -221,7 +221,7 @@ public class PetController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> FeedPet(int petId)
+    public async Task<IActionResult> FeedPet(int petId, string? returnUrl)
     {
         var userId = _userManager.GetUserId(User)!;
         var pet = await _petRepository.GetPetByIdAsync(petId);
@@ -259,7 +259,11 @@ public class PetController : Controller
                 await _achievementService.CheckAchievementsAsync(userId, AchievementType.PetWeight);
                 break;
         }
-
+        /* not throwing the user back to dashboard after feeding from other pages */
+        if (Url.IsLocalUrl(returnUrl))
+        {
+            return LocalRedirect(returnUrl!);
+        }
         return RedirectToAction("Index", "Home"); //satying on home page
     }
 
