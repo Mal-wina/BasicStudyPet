@@ -126,13 +126,6 @@ as part of a four-person development team.
 - Deployment, configuration and testing of a publicly
   accessible application demo.
 
-### Deployment and collaboration
-
-- Collaborative development using Git and GitHub.
-- Debugging and integration of application components.
-- Deployment and configuration of a publicly
-  accessible application demo.
-
 ## Technology stack
 
 | Layer | Technologies |
